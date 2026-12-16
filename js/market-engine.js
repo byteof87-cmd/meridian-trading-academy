@@ -43,7 +43,6 @@ window.Meridian.MarketEngine = (function () {
       const open = price;
       let close = open * (1 + pctMove);
 
-      // Occasional liquidity sweep wick
       const wickBoost = rand() > 0.88 ? 2.1 : 1.0;
       const range = Math.max(Math.abs(close - open), open * vol * 0.45);
       const upperWick = range * (0.2 + rand() * 0.75 * wickBoost);
@@ -76,48 +75,82 @@ window.Meridian.MarketEngine = (function () {
   }
 
   const SCENARIOS = {
-    btc_breakout: {
-      id: 'btc_breakout',
-      symbol: 'BTC/USD',
-      name: 'BTC/USD · Volatility Squeeze Breakout',
+    xau_london: {
+      id: 'xau_london',
+      symbol: 'XAU/USD',
+      blindTitle: 'XAU/USD · 4H · Session #101',
+      name: 'XAU/USD · London Open Breakout',
       timeframe: '4H',
       decimals: 2,
-      startPrice: 88200,
-      volatility: 0.013,
-      baseVolume: 4800,
-      seed: 104729,
+      startPrice: 2635.0,
+      volatility: 0.0068,
+      baseVolume: 28000,
+      seed: 44811,
       initialVisible: 120,
-      description: 'Prolonged Bollinger compression followed by high-volume expansion.',
+      contractSize: 100,
+      lotUnitLabel: 'oz',
+      spread: 0.35,
+      commissionPerUnit: 0.04,
+      dataType: 'Synthetic Multi-Regime',
       regimes: [
-        { until: 0.25, drift: 0.0014, volMult: 1.0 },
-        { until: 0.45, drift: -0.0010, volMult: 0.85 },
-        { until: 0.62, drift: 0.0002, volMult: 0.42 },
-        { until: 0.86, drift: 0.0028, volMult: 1.35 },
-        { until: 1.00, drift: -0.0007, volMult: 1.05 }
+        { until: 0.30, drift: 0.0007, volMult: 0.85 },
+        { until: 0.56, drift: -0.0001, volMult: 0.55 },
+        { until: 0.82, drift: 0.0019, volMult: 1.25 },
+        { until: 1.00, drift: -0.0004, volMult: 0.9 }
       ]
     },
-    nvda_pullback: {
-      id: 'nvda_pullback',
-      symbol: 'NVDA',
-      name: 'NVDA · Uptrend EMA 20 Pullback',
-      timeframe: '1D',
+    xau_cpi: {
+      id: 'xau_cpi',
+      symbol: 'XAU/USD',
+      blindTitle: 'XAU/USD · 15M · Session #102',
+      name: 'XAU/USD · High-Volatility News Sweep',
+      timeframe: '15M',
       decimals: 2,
-      startPrice: 124.5,
-      volatility: 0.016,
-      baseVolume: 380000,
-      seed: 22911,
+      startPrice: 2668.0,
+      volatility: 0.0085,
+      baseVolume: 42000,
+      seed: 91207,
       initialVisible: 120,
-      description: 'Strong institutional uptrend with clean pullbacks into dynamic moving averages.',
+      contractSize: 100,
+      lotUnitLabel: 'oz',
+      spread: 0.55,
+      commissionPerUnit: 0.04,
+      dataType: 'Synthetic Event Archetype',
       regimes: [
-        { until: 0.35, drift: 0.0022, volMult: 0.95 },
-        { until: 0.56, drift: -0.0015, volMult: 0.8 },
-        { until: 0.85, drift: 0.0025, volMult: 1.1 },
-        { until: 1.00, drift: 0.0005, volMult: 0.9 }
+        { until: 0.38, drift: 0.0004, volMult: 0.7 },
+        { until: 0.55, drift: 0.0014, volMult: 1.65 },
+        { until: 0.78, drift: -0.0018, volMult: 1.4 },
+        { until: 1.00, drift: 0.0006, volMult: 0.95 }
+      ]
+    },
+    xau_range: {
+      id: 'xau_range',
+      symbol: 'XAU/USD',
+      blindTitle: 'XAU/USD · 1H · Session #103',
+      name: 'XAU/USD · Range Compression & S/R Flip',
+      timeframe: '1H',
+      decimals: 2,
+      startPrice: 2610.0,
+      volatility: 0.0075,
+      baseVolume: 24000,
+      seed: 71933,
+      initialVisible: 120,
+      contractSize: 100,
+      lotUnitLabel: 'oz',
+      spread: 0.30,
+      commissionPerUnit: 0.04,
+      dataType: 'Synthetic Multi-Regime',
+      regimes: [
+        { until: 0.32, drift: 0.0009, volMult: 0.95 },
+        { until: 0.60, drift: -0.0002, volMult: 0.65 },
+        { until: 0.85, drift: 0.0018, volMult: 1.2 },
+        { until: 1.00, drift: 0.0002, volMult: 0.85 }
       ]
     },
     eurusd_sweep: {
       id: 'eurusd_sweep',
       symbol: 'EUR/USD',
+      blindTitle: 'EUR/USD · 1H · Session #201',
       name: 'EUR/USD · Liquidity Sweep & Reversal',
       timeframe: '1H',
       decimals: 4,
@@ -126,7 +159,11 @@ window.Meridian.MarketEngine = (function () {
       baseVolume: 92000,
       seed: 8831,
       initialVisible: 120,
-      description: 'Range-bound FX pair with stop-hunt sweeps above equal highs.',
+      contractSize: 100000,
+      lotUnitLabel: 'units',
+      spread: 0.00012,
+      commissionPerUnit: 0.00003,
+      dataType: 'Synthetic Multi-Regime',
       regimes: [
         { until: 0.30, drift: 0.0004, volMult: 0.8 },
         { until: 0.55, drift: 0.0008, volMult: 1.1 },
@@ -135,9 +172,107 @@ window.Meridian.MarketEngine = (function () {
         { until: 1.00, drift: 0.0005, volMult: 0.85 }
       ]
     },
+    gbpusd_trap: {
+      id: 'gbpusd_trap',
+      symbol: 'GBP/USD',
+      blindTitle: 'GBP/USD · 1H · Session #202',
+      name: 'GBP/USD · Bear Trap & Reclaim',
+      timeframe: '1H',
+      decimals: 4,
+      startPrice: 1.2680,
+      volatility: 0.0036,
+      baseVolume: 78000,
+      seed: 64321,
+      initialVisible: 120,
+      contractSize: 100000,
+      lotUnitLabel: 'units',
+      spread: 0.00016,
+      commissionPerUnit: 0.00003,
+      dataType: 'Synthetic Multi-Regime',
+      regimes: [
+        { until: 0.35, drift: -0.0005, volMult: 0.9 },
+        { until: 0.57, drift: -0.0014, volMult: 1.35 },
+        { until: 0.84, drift: 0.0012, volMult: 1.1 },
+        { until: 1.00, drift: 0.0002, volMult: 0.8 }
+      ]
+    },
+    btc_breakout: {
+      id: 'btc_breakout',
+      symbol: 'BTC/USD',
+      blindTitle: 'BTC/USD · 4H · Session #301',
+      name: 'BTC/USD · Volatility Squeeze Breakout',
+      timeframe: '4H',
+      decimals: 2,
+      startPrice: 88200,
+      volatility: 0.013,
+      baseVolume: 4800,
+      seed: 104729,
+      initialVisible: 120,
+      contractSize: 1,
+      lotUnitLabel: 'BTC',
+      spread: 18.0,
+      commissionPerUnit: 12.0,
+      dataType: 'Synthetic Multi-Regime',
+      regimes: [
+        { until: 0.25, drift: 0.0014, volMult: 1.0 },
+        { until: 0.45, drift: -0.0010, volMult: 0.85 },
+        { until: 0.62, drift: 0.0002, volMult: 0.42 },
+        { until: 0.86, drift: 0.0028, volMult: 1.35 },
+        { until: 1.00, drift: -0.0007, volMult: 1.05 }
+      ]
+    },
+    btc_blowoff: {
+      id: 'btc_blowoff',
+      symbol: 'BTC/USD',
+      blindTitle: 'BTC/USD · 4H · Session #302',
+      name: 'BTC/USD · Parabolic Exhaustion & Distribution',
+      timeframe: '4H',
+      decimals: 2,
+      startPrice: 84500,
+      volatility: 0.015,
+      baseVolume: 6100,
+      seed: 33981,
+      initialVisible: 120,
+      contractSize: 1,
+      lotUnitLabel: 'BTC',
+      spread: 20.0,
+      commissionPerUnit: 12.0,
+      dataType: 'Synthetic Multi-Regime',
+      regimes: [
+        { until: 0.42, drift: 0.0024, volMult: 1.1 },
+        { until: 0.58, drift: 0.0032, volMult: 1.55 },
+        { until: 0.82, drift: -0.0022, volMult: 1.3 },
+        { until: 1.00, drift: -0.0006, volMult: 0.9 }
+      ]
+    },
+    nvda_pullback: {
+      id: 'nvda_pullback',
+      symbol: 'NVDA',
+      blindTitle: 'NVDA · 1D · Session #401',
+      name: 'NVDA · Uptrend EMA 20 Pullback',
+      timeframe: '1D',
+      decimals: 2,
+      startPrice: 124.5,
+      volatility: 0.016,
+      baseVolume: 380000,
+      seed: 22911,
+      initialVisible: 120,
+      contractSize: 1,
+      lotUnitLabel: 'shares',
+      spread: 0.04,
+      commissionPerUnit: 0.005,
+      dataType: 'Synthetic Multi-Regime',
+      regimes: [
+        { until: 0.35, drift: 0.0022, volMult: 0.95 },
+        { until: 0.56, drift: -0.0015, volMult: 0.8 },
+        { until: 0.85, drift: 0.0025, volMult: 1.1 },
+        { until: 1.00, drift: 0.0005, volMult: 0.9 }
+      ]
+    },
     spy_channel: {
       id: 'spy_channel',
       symbol: 'SPY',
+      blindTitle: 'SPY · 4H · Session #402',
       name: 'SPY · Institutional Trend Channel',
       timeframe: '4H',
       decimals: 2,
@@ -146,7 +281,11 @@ window.Meridian.MarketEngine = (function () {
       baseVolume: 510000,
       seed: 55109,
       initialVisible: 120,
-      description: 'Steady higher-highs and higher-lows structure with shallow retracements.',
+      contractSize: 1,
+      lotUnitLabel: 'shares',
+      spread: 0.03,
+      commissionPerUnit: 0.005,
+      dataType: 'Synthetic Multi-Regime',
       regimes: [
         { until: 0.40, drift: 0.0011, volMult: 0.85 },
         { until: 0.54, drift: -0.0009, volMult: 0.9 },
@@ -154,32 +293,48 @@ window.Meridian.MarketEngine = (function () {
         { until: 1.00, drift: -0.0003, volMult: 0.8 }
       ]
     },
-    xau_range: {
-      id: 'xau_range',
-      symbol: 'XAU/USD',
-      name: 'XAU/USD · Range Compression & S/R Flip',
-      timeframe: '4H',
+    nas100_open: {
+      id: 'nas100_open',
+      symbol: 'US100',
+      blindTitle: 'US100 · 15M · Session #403',
+      name: 'US100 · NY Open Trend Expansion',
+      timeframe: '15M',
       decimals: 2,
-      startPrice: 2610.0,
-      volatility: 0.0075,
-      baseVolume: 24000,
-      seed: 71933,
+      startPrice: 21150.0,
+      volatility: 0.0052,
+      baseVolume: 35000,
+      seed: 77412,
       initialVisible: 120,
-      description: 'Gold consolidating between clear supply and demand levels before trend continuation.',
+      contractSize: 1,
+      lotUnitLabel: 'contracts',
+      spread: 1.50,
+      commissionPerUnit: 0.50,
+      dataType: 'Synthetic Multi-Regime',
       regimes: [
-        { until: 0.32, drift: 0.0009, volMult: 0.95 },
-        { until: 0.60, drift: -0.0002, volMult: 0.65 },
-        { until: 0.85, drift: 0.0018, volMult: 1.2 },
-        { until: 1.00, drift: 0.0002, volMult: 0.85 }
+        { until: 0.36, drift: 0.0002, volMult: 0.65 },
+        { until: 0.55, drift: -0.0012, volMult: 1.1 },
+        { until: 0.85, drift: 0.0020, volMult: 1.25 },
+        { until: 1.00, drift: 0.0003, volMult: 0.85 }
       ]
     }
   };
 
   function getScenarioBars(scenarioId, customSeed) {
-    const cfg = SCENARIOS[scenarioId] || SCENARIOS.btc_breakout;
+    const cfg = SCENARIOS[scenarioId] || SCENARIOS.xau_london;
+    let regimes = cfg.regimes;
+    if (customSeed !== undefined) {
+      const r = mulberry32(customSeed);
+      regimes = [
+        { until: 0.28, drift: (r() - 0.48) * 0.003, volMult: 0.75 + r() * 0.5 },
+        { until: 0.55, drift: (r() - 0.50) * 0.003, volMult: 0.55 + r() * 0.7 },
+        { until: 0.82, drift: (r() - 0.46) * 0.004, volMult: 0.85 + r() * 0.7 },
+        { until: 1.00, drift: (r() - 0.50) * 0.002, volMult: 0.80 + r() * 0.4 }
+      ];
+    }
     const merged = Object.assign({}, cfg, {
       count: 220,
-      seed: customSeed !== undefined ? customSeed : cfg.seed
+      seed: customSeed !== undefined ? customSeed : cfg.seed,
+      regimes
     });
     return {
       meta: merged,

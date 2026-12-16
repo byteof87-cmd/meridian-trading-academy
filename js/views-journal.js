@@ -9,7 +9,7 @@ window.Meridian.Views.Journal = (function () {
   function groupStats(trades, key) {
     const map = {};
     trades.forEach(t => {
-      const k = t[key] || 'Other';
+      const k = t[key] || 'Unrecorded';
       if (!map[k]) map[k] = { name: k, count: 0, wins: 0, sumR: 0, sumPnl: 0 };
       map[k].count += 1;
       if (t.pnl > 0) map[k].wins += 1;
@@ -23,6 +23,7 @@ window.Meridian.Views.Journal = (function () {
     const Store = window.Meridian.Store;
     const state = Store.getState();
     const stats = Store.getStats();
+    const coach = Store.getCoachInsights();
 
     const setups = ['ALL', ...Array.from(new Set(state.trades.map(t => t.setup)))];
     const filtered = state.trades.filter(t => {
@@ -33,19 +34,28 @@ window.Meridian.Views.Journal = (function () {
     });
 
     const setupBreakdown = groupStats(state.trades, 'setup');
-    const emotionBreakdown = groupStats(state.trades, 'emotion');
+    const emotionBreakdown = groupStats(state.trades, 'preEmotion');
 
     container.innerHTML = `
       <div class="view-header">
         <div>
           <h1 class="view-title">Trade Journal &amp; Execution Audit</h1>
-          <p class="view-subtitle">Isolate your highest-expectancy setups and eliminate emotional leaks.</p>
+          <p class="view-subtitle">Process is graded independently of P&amp;L using the 8-factor discipline rubric.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap;">
           <button class="btn btn-sm" id="jrn-export-csv">Export CSV</button>
           <button class="btn btn-primary btn-sm" id="jrn-add-btn">+ Log Trade</button>
         </div>
       </div>
+
+      <section class="card" style="margin-bottom:18px; border-color:rgba(217,160,54,0.3);">
+        <div class="card-header" style="margin-bottom:8px;">
+          <h3 class="card-title">Behavioral Coach Summary</h3>
+          <span class="badge badge-accent mono">Avg Discipline: ${stats.disciplineScore.toFixed(0)}%</span>
+        </div>
+        <p style="font-size:13.5px; margin-bottom:6px;">${coach.bullets.join(' ')}</p>
+        <p class="muted" style="font-size:12.5px;"><strong>${coach.assignment}</strong></p>
+      </section>
 
       <div class="grid-3" style="margin-bottom: 18px;">
         <section class="card">
@@ -69,7 +79,7 @@ window.Meridian.Views.Journal = (function () {
                   </div>
                 </div>
               `;
-            }).join('') || '<p class="muted">No data yet.</p>'}
+            }).join('') || '<p class="muted">No trades logged yet.</p>'}
           </div>
         </section>
 
@@ -87,7 +97,7 @@ window.Meridian.Views.Journal = (function () {
                   </div>
                 </div>
               `;
-            }).join('') || '<p class="muted">No data yet.</p>'}
+            }).join('') || '<p class="muted">No trades logged yet.</p>'}
           </div>
         </section>
       </div>
@@ -124,7 +134,7 @@ window.Meridian.Views.Journal = (function () {
                 <th>Entry → Exit</th>
                 <th>R-Mult</th>
                 <th>P&amp;L</th>
-                <th>Grade</th>
+                <th>Discipline</th>
                 <th>Action</th>
               </tr>
             </thead>
@@ -135,14 +145,14 @@ window.Meridian.Views.Journal = (function () {
                   <td><strong>${t.symbol}</strong></td>
                   <td><span class="badge ${t.side === 'LONG' ? 'badge-bull' : 'badge-bear'}">${t.side}</span></td>
                   <td>${t.setup}</td>
-                  <td><span class="badge ${['FOMO', 'Revenge'].includes(t.emotion) ? 'badge-bear' : 'badge-neutral'}">${t.emotion}</span></td>
+                  <td><span class="badge ${['FOMO', 'Revenge', 'Anxious', 'Unrecorded'].includes(t.preEmotion) ? 'badge-bear' : 'badge-neutral'}">${t.preEmotion}</span></td>
                   <td class="mono muted">${t.entry} → ${t.exit}</td>
                   <td class="mono ${t.rMultiple >= 0 ? 'text-bull' : 'text-bear'}">${t.rMultiple >= 0 ? '+' : ''}${Number(t.rMultiple).toFixed(2)}R</td>
                   <td class="mono ${t.pnl >= 0 ? 'text-bull' : 'text-bear'}">${t.pnl >= 0 ? '+' : ''}$${Number(t.pnl).toFixed(2)}</td>
-                  <td><span class="badge badge-accent">${t.grade}</span></td>
+                  <td><span class="badge ${t.disciplineScore >= 85 ? 'badge-bull' : (t.disciplineScore >= 65 ? 'badge-accent' : 'badge-bear')}">${t.grade} (${t.disciplineScore}%)</span></td>
                   <td><button class="btn btn-ghost btn-sm jrn-del-btn" data-id="${t.id}" title="Delete trade">Delete</button></td>
                 </tr>
-              `).join('') : '<tr><td colspan="10" class="muted">No trades match current filters.</td></tr>'}
+              `).join('') : '<tr><td colspan="10" class="muted">No trades logged yet.</td></tr>'}
             </tbody>
           </table>
         </div>
@@ -182,17 +192,18 @@ window.Meridian.Views.Journal = (function () {
         <form id="log-trade-form" style="display:flex; flex-direction:column; gap:12px;">
           <div class="grid-equal-2">
             <div class="field"><label class="field-label">Date</label><input name="date" type="date" class="input mono" value="${new Date().toISOString().slice(0, 10)}" required /></div>
-            <div class="field"><label class="field-label">Symbol</label><input name="symbol" type="text" class="input mono" placeholder="BTC/USD" value="NVDA" required /></div>
+            <div class="field"><label class="field-label">Symbol</label><input name="symbol" type="text" class="input mono" placeholder="XAU/USD" value="XAU/USD" required /></div>
             <div class="field"><label class="field-label">Side</label><select name="side" class="select"><option value="LONG">LONG</option><option value="SHORT">SHORT</option></select></div>
-            <div class="field"><label class="field-label">Setup</label><select name="setup" class="select"><option>EMA Pullback</option><option>S/R Flip</option><option>Liquidity Sweep</option><option>Volatility Squeeze</option><option>Breakout</option><option>Mean Reversion</option></select></div>
-            <div class="field"><label class="field-label">Entry Price</label><input name="entry" type="number" step="any" class="input mono" value="140.00" required /></div>
-            <div class="field"><label class="field-label">Exit Price</label><input name="exit" type="number" step="any" class="input mono" value="144.00" required /></div>
+            <div class="field"><label class="field-label">Setup</label><select name="setup" class="select"><option>EMA Pullback</option><option>S/R Flip</option><option>Liquidity Sweep</option><option>Volatility Squeeze</option><option>Breakout</option><option>Mean Reversion</option><option>No Setup / Impulse</option></select></div>
+            <div class="field"><label class="field-label">Entry Price</label><input name="entry" type="number" step="any" class="input mono" value="2640.00" required /></div>
+            <div class="field"><label class="field-label">Exit Price</label><input name="exit" type="number" step="any" class="input mono" value="2660.00" required /></div>
             <div class="field"><label class="field-label">Risk ($)</label><input name="riskAmount" type="number" step="any" class="input mono" value="1000" required /></div>
             <div class="field"><label class="field-label">Net P&amp;L ($)</label><input name="pnl" type="number" step="any" class="input mono" value="2000" required /></div>
-            <div class="field"><label class="field-label">Emotion State</label><select name="emotion" class="select"><option>Calm</option><option>Disciplined</option><option>FOMO</option><option>Revenge</option><option>Hesitant</option></select></div>
-            <div class="field"><label class="field-label">Execution Grade</label><select name="grade" class="select"><option>A</option><option>B</option><option>C</option></select></div>
+            <div class="field"><label class="field-label">Pre-Trade Emotion</label><select name="preEmotion" class="select"><option>Calm</option><option>Focused</option><option>Anxious</option><option>FOMO</option><option>Revenge</option><option>Unrecorded</option></select></div>
+            <div class="field"><label class="field-label">SL Defined Before Entry?</label><select name="slDefined" class="select"><option value="yes">Yes</option><option value="no">No</option></select></div>
           </div>
-          <div class="field"><label class="field-label">Notes</label><textarea name="notes" class="textarea" rows="2" placeholder="What went well or what to improve?"></textarea></div>
+          <div class="field"><label class="field-label">Trade Thesis</label><input name="notes" class="input" type="text" placeholder="Why did you enter this trade?" /></div>
+          <div class="field"><label class="field-label">Post-Trade Review</label><input name="postReviewNote" class="input" type="text" placeholder="Execution lesson..." /></div>
           <div style="display:flex; justify-content:flex-end; gap:8px; margin-top:6px;">
             <button type="button" class="btn btn-ghost" id="modal-cancel-btn">Cancel</button>
             <button type="submit" class="btn btn-primary">Save Trade</button>
@@ -213,8 +224,7 @@ window.Meridian.Views.Journal = (function () {
       const fd = new FormData(e.target);
       const riskAmount = parseFloat(fd.get('riskAmount')) || 1000;
       const pnl = parseFloat(fd.get('pnl')) || 0;
-      const emotion = fd.get('emotion');
-      window.Meridian.Store.addTrade({
+      const saved = window.Meridian.Store.addTrade({
         date: fd.get('date'),
         symbol: fd.get('symbol'),
         side: fd.get('side'),
@@ -224,23 +234,25 @@ window.Meridian.Views.Journal = (function () {
         riskAmount,
         pnl,
         rMultiple: +(pnl / riskAmount).toFixed(2),
-        emotion,
-        grade: fd.get('grade'),
+        preEmotion: fd.get('preEmotion'),
+        slDefined: fd.get('slDefined') === 'yes',
         notes: fd.get('notes'),
-        source: 'manual',
-        disciplined: !['FOMO', 'Revenge'].includes(emotion)
+        postReviewNote: fd.get('postReviewNote'),
+        followedExitPlan: true,
+        source: 'manual'
       });
       closeModal();
-      window.Meridian.App.toast('Trade logged to journal!', 'bull');
+      window.Meridian.App.toast(`Trade saved · Discipline Grade ${saved.grade} (${saved.disciplineScore}%)`, 'bull');
       render(container);
     });
   }
 
   function exportCSV(trades) {
-    const headers = ['Date', 'Symbol', 'Side', 'Setup', 'Emotion', 'Entry', 'Exit', 'Risk($)', 'P&L($)', 'R-Multiple', 'Grade', 'Notes'];
+    const headers = ['Date', 'Symbol', 'Side', 'Setup', 'Emotion', 'Entry', 'Exit', 'Risk($)', 'P&L($)', 'R-Multiple', 'Discipline(%)', 'Grade', 'Notes', 'Review'];
     const rows = trades.map(t => [
-      t.date, t.symbol, t.side, t.setup, t.emotion, t.entry, t.exit, t.riskAmount, t.pnl, t.rMultiple, t.grade,
-      '"' + String(t.notes || '').replace(/"/g, '""') + '"'
+      t.date, t.symbol, t.side, t.setup, t.preEmotion, t.entry, t.exit, t.riskAmount, t.pnl, t.rMultiple, t.disciplineScore, t.grade,
+      '"' + String(t.notes || '').replace(/"/g, '""') + '"',
+      '"' + String(t.postReviewNote || '').replace(/"/g, '""') + '"'
     ].join(','));
     const csv = [headers.join(','), ...rows].join('\n');
     const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });

@@ -33,8 +33,8 @@ window.Meridian.Views.Academy = (function () {
     container.innerHTML = `
       <div class="view-header">
         <div>
-          <h1 class="view-title">Trading Mastery Academy</h1>
-          <p class="view-subtitle">20 structured lessons taking you from order mechanics to institutional liquidity &amp; variance mastery.</p>
+          <h1 class="view-title">Trading Academy</h1>
+          <p class="view-subtitle">20 structured lessons from order-book mechanics to probability, liquidity, and systems execution.</p>
         </div>
         <div class="badge badge-accent mono" style="font-size:12.5px; padding:6px 12px;">
           ${doneCount} / ${total} Completed
@@ -51,7 +51,7 @@ window.Meridian.Views.Academy = (function () {
           `).join('')}
         </div>
         <div style="width: 240px; max-width: 100%;">
-          <input id="academy-search" class="input" type="search" placeholder="Search concepts (e.g. RSI, FVG, R-multiple)..." value="${searchQuery.replace(/"/g, '&quot;')}" />
+          <input id="academy-search" class="input" type="search" placeholder="Search concepts (e.g. RSI, FVG, XAU)..." value="${searchQuery.replace(/"/g, '&quot;')}" />
         </div>
       </div>
 
@@ -63,16 +63,16 @@ window.Meridian.Views.Academy = (function () {
             <article class="card lesson-card ${isDone ? 'completed' : ''}">
               <div>
                 <div style="display:flex; justify-content:space-between; align-items:center; gap:8px; margin-bottom:10px;">
-                  <span class="badge badge-accent">Tier ${l.tier} · ${l.tierLabel}</span>
+                  <span class="badge badge-accent">Level ${l.tier} · ${l.tierLabel}</span>
                   ${isDone
-                    ? `<span class="badge badge-bull">✓ Mastered${qScore ? ` (${qScore.best}/${qScore.total})` : ''}</span>`
+                    ? `<span class="badge badge-bull">✓ Completed${qScore ? ` (${qScore.best}/${qScore.total})` : ''}</span>`
                     : `<span class="mono muted" style="font-size:11.5px;">${l.duration}</span>`}
                 </div>
-                <h3 style="font-size:16px; margin-bottom:7px;">${l.title}</h3>
-                <p class="muted" style="font-size:13px; line-height:1.5;">${l.summary}</p>
+                <h3 style="font-size:16.5px; margin-bottom:7px;">${l.title}</h3>
+                <p class="muted" style="font-size:13.5px; line-height:1.55;">${l.summary}</p>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border-subtle);">
-                <span class="mono muted" style="font-size:11px;">+75 XP · 3-Q Check</span>
+                <span class="mono muted" style="font-size:11px;">+75 XP · Worked Example + Quiz</span>
                 <button class="btn btn-sm ${isDone ? '' : 'btn-primary'} open-lesson-btn" data-id="${l.id}">
                   ${isDone ? 'Review Lesson' : 'Start Lesson →'}
                 </button>
@@ -132,15 +132,15 @@ window.Meridian.Views.Academy = (function () {
           </div>
         </div>
 
-        <article class="card" style="display:flex; flex-direction:column; gap:18px;">
+        <article class="card lesson-article" style="display:flex; flex-direction:column; gap:22px;">
           <div>
             <div style="display:flex; flex-wrap:wrap; align-items:center; gap:8px; margin-bottom:10px;">
-              <span class="badge badge-accent">Tier ${lesson.tier} · ${lesson.tierLabel}</span>
+              <span class="badge badge-accent">Level ${lesson.tier} · ${lesson.tierLabel}</span>
               <span class="badge badge-neutral mono">${lesson.duration}</span>
               ${isDone ? '<span class="badge badge-bull">✓ Completed</span>' : ''}
             </div>
-            <h1 class="view-title">${lesson.title}</h1>
-            <p class="view-subtitle" style="margin-top:8px;">${lesson.summary}</p>
+            <h1 class="view-title" style="font-size:26px;">${lesson.title}</h1>
+            <p class="view-subtitle" style="margin-top:8px; font-size:15px;">${lesson.summary}</p>
           </div>
 
           <div class="diagram-box">
@@ -150,14 +150,25 @@ window.Meridian.Views.Academy = (function () {
           ${lesson.sections.map(s => `
             <section class="reader-section">
               <h3>${s.heading}</h3>
-              <p>${s.body}</p>
+              <p class="reader-prose">${s.body}</p>
               ${s.bullets ? `
-                <ul class="reader-bullets">
+                <ul class="reader-bullets reader-prose">
                   ${s.bullets.map(b => `<li>${b}</li>`).join('')}
                 </ul>
               ` : ''}
             </section>
           `).join('')}
+
+          <div class="grid-equal-2">
+            <div class="card" style="background:var(--info-soft); border-color:rgba(56,189,248,0.30);">
+              <h4 style="color:var(--info); margin-bottom:8px;">Worked Trade Example</h4>
+              <p class="reader-prose" style="font-size:14px;">${lesson.workedExample}</p>
+            </div>
+            <div class="card" style="background:var(--accent-soft); border-color:rgba(217,160,54,0.32);">
+              <h4 style="color:var(--accent); margin-bottom:8px;">When This Concept Fails</h4>
+              <p class="reader-prose" style="font-size:14px;">${lesson.failureCase}</p>
+            </div>
+          </div>
 
           <div class="grid-equal-2">
             <div class="card" style="background:var(--bull-soft); border-color:rgba(16,185,129,0.28);">
@@ -174,10 +185,10 @@ window.Meridian.Views.Academy = (function () {
             </div>
           </div>
 
-          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--border-subtle);">
             <div>
-              <strong>Apply this immediately:</strong>
-              <span class="muted"> Launch the Trading Lab pre-loaded with ${lesson.labPreset.indicators.join(', ')}.</span>
+              <strong>Practical Assignment:</strong>
+              <span class="muted"> Launch the Trading Lab with ${lesson.labPreset.indicators.join(', ')} and execute 1 disciplined setup.</span>
             </div>
             <button class="btn btn-primary" id="btn-practice-in-lab">
               Practice This Concept in Trading Lab →
@@ -187,13 +198,13 @@ window.Meridian.Views.Academy = (function () {
 
         <section class="card" id="lesson-quiz-card">
           <div class="card-header">
-            <h3 class="card-title">Mastery Check Quiz (3 Questions)</h3>
+            <h3 class="card-title">Scenario-Based Mastery Check (3 Questions)</h3>
             <span class="muted" style="font-size:12px;">Score 2/3 or higher to complete lesson (+75 XP)</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px;">
             ${lesson.quiz.map((qObj, qi) => `
               <div class="quiz-question" data-q="${qi}">
-                <div style="font-weight:600;">${qi + 1}. ${qObj.q}</div>
+                <div style="font-weight:600; font-size:14.5px;">${qi + 1}. ${qObj.q}</div>
                 <div style="display:flex; flex-direction:column; gap:7px;">
                   ${qObj.options.map((opt, oi) => `
                     <label class="quiz-option">
@@ -202,7 +213,7 @@ window.Meridian.Views.Academy = (function () {
                     </label>
                   `).join('')}
                 </div>
-                <div class="quiz-feedback hidden muted" style="font-size:12.5px;"></div>
+                <div class="quiz-feedback hidden muted" style="font-size:13px;"></div>
               </div>
             `).join('')}
           </div>
@@ -266,8 +277,8 @@ window.Meridian.Views.Academy = (function () {
       const summaryEl = document.getElementById('quiz-result-summary');
       if (score >= 2) {
         Store.completeLesson(lesson.id, score, lesson.quiz.length);
-        summaryEl.innerHTML = `<span class="text-bull">Passed ${score}/${lesson.quiz.length} · Lesson Mastered!</span>`;
-        App.toast(`Lesson "${lesson.title}" mastered! (+75 XP)`, 'bull');
+        summaryEl.innerHTML = `<span class="text-bull">Passed ${score}/${lesson.quiz.length} · Lesson Completed!</span>`;
+        App.toast(`Lesson "${lesson.title}" completed! (+75 XP)`, 'bull');
       } else {
         summaryEl.innerHTML = `<span class="text-bear">Scored ${score}/${lesson.quiz.length} · Review explanations and try again (2/3 required).</span>`;
         App.toast('Score 2/3 or higher to complete this lesson.', 'bear');

@@ -1077,6 +1077,44 @@ canvas {
 }
 
 /* Modal & Toast */
+.reader-prose {
+  font-size: 15.5px;
+  line-height: 1.72;
+}
+
+.demo-banner {
+  background: var(--accent-soft);
+  border-bottom: 1px solid rgba(217, 160, 54, 0.35);
+  padding: 8px 20px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  font-size: 13px;
+}
+
+.mission-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 6px 10px;
+  border-radius: var(--radius-sm);
+  background: var(--bg-base);
+  border: 1px solid var(--border-subtle);
+  font-size: 12.5px;
+  cursor: pointer;
+}
+
+.mission-row:hover {
+  border-color: var(--accent);
+}
+
+.lab-fullscreen {
+  grid-template-columns: 1fr !important;
+}
+
 .modal-root {
   position: fixed;
   inset: 0;

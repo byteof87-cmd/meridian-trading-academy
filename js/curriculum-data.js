@@ -6,18 +6,15 @@ window.Meridian.Curriculum = (function () {
     { tier: 2, label: 'Developing', subtitle: 'Indicators, Momentum & Patterns' },
     { tier: 3, label: 'Intermediate', subtitle: 'Risk, Expectancy & Sizing' },
     { tier: 4, label: 'Advanced', subtitle: 'Liquidity, Order Flow & MTF' },
-    { tier: 5, label: 'Master', subtitle: 'Playbooks, Psychology & Variance' }
+    { tier: 5, label: 'Systems & Execution', subtitle: 'Playbooks, Psychology & Variance' }
   ];
 
   const LESSONS = [
     // ---------------- TIER 1: BEGINNER ----------------
     {
-      id: 'L1',
-      tier: 1,
-      tierLabel: 'Beginner',
+      id: 'L1', tier: 1, tierLabel: 'Beginner',
       title: 'Market Mechanics, Bid/Ask Spread & Order Types',
-      duration: '8 min',
-      diagramType: 'order_book',
+      duration: '8 min', diagramType: 'order_book',
       summary: 'How liquidity, bid/ask spreads, market orders, limit orders, and stop orders actually execute on an order book.',
       sections: [
         {
@@ -34,96 +31,94 @@ window.Meridian.Curriculum = (function () {
           body: 'Using the wrong order type leaks edge through slippage. Limit orders control your exact fill price (maker), whereas market and stop-market orders guarantee execution (taker) at the cost of crossing the spread.'
         }
       ],
+      workedExample: 'XAU/USD quotes Bid $2,640.00 / Ask $2,640.35 (spread $0.35). Placing a Buy Limit at $2,638.00 waits for sellers to come to you; a Market Buy fills immediately at $2,640.35 and starts -$0.35 per oz.',
+      failureCase: 'Using a Stop-Limit exit during a CPI news gap: price jumps from $2,642 straight to $2,635, skipping your $2,640 limit—leaving you trapped in a losing position.',
       rules: [
-        'Use Limit orders when entering at planned levels or taking profit into liquidity.',
-        'Always place a hard Stop-Loss order in the book—never rely on mental stops.',
-        'Avoid trading illiquid hours when spreads widen dramatically.'
+        'Use Limit orders when entering at planned pullback levels or taking profit into liquidity.',
+        'Always place a hard Stop-Market order for protection—never rely on mental stops.',
+        'Avoid trading illiquid rollover hours when spreads widen 3x–5x.'
       ],
       pitfalls: [
         'Using market orders during thin liquidity or news spikes, suffering severe slippage.',
-        'Confusing a Stop-Limit with a Stop-Market on exits (a Stop-Limit can fail to fill during a gap).'
+        'Confusing a Stop-Limit with a Stop-Market on exits.'
       ],
-      labPreset: { scenarioId: 'spy_channel', indicators: ['SR'] },
+      labPreset: { scenarioId: 'xau_london', indicators: ['SR'] },
       quiz: [
         {
-          q: 'Which order type guarantees price but does NOT guarantee immediate execution?',
+          q: 'Which order type guarantees fill price (or better) but does NOT guarantee execution?',
           options: ['Market Order', 'Limit Order', 'Stop-Market Order'],
           answerIdx: 1,
-          explanation: 'A Limit Order only fills at your specified price or better; if price never reaches it, it stays unfilled.'
+          explanation: 'A Limit Order only executes at your specified price or better; if price never reaches it, it remains unfilled.'
         },
         {
-          q: 'What does the Bid-Ask spread represent?',
-          options: ['Broker overnight financing fee', 'Difference between highest buyer bid and lowest seller ask', 'Daily ATR volatility range'],
+          q: 'In XAU/USD quoting $2,640.00 / $2,640.40, what happens immediately when you click Market Buy?',
+          options: ['You fill at $2,640.00 with zero cost', 'You fill at $2,640.40, starting -$0.40/oz down due to the spread', 'Your order waits in the book until a seller lowers their ask'],
           answerIdx: 1,
-          explanation: 'The spread is the gap between the best available buy price (Bid) and sell price (Ask).'
+          explanation: 'Market buyers cross the spread and hit the Ask ($2,640.40), while the immediate exit Bid is $2,640.00.'
         },
         {
-          q: 'Why is a Stop-Market preferred over a Stop-Limit for protective stop-losses?',
-          options: ['It pays zero commission', 'It guarantees an exit even if price gaps past your trigger', 'It always fills at a better price'],
+          q: 'Why is a Stop-Market usually preferred over a Stop-Limit for protective stop-losses?',
+          options: ['It eliminates spread costs', 'It prioritizes guaranteed exit even if price gaps past your trigger', 'It always fills at your exact trigger price'],
           answerIdx: 1,
-          explanation: 'In fast markets, price can skip past a Stop-Limit price leaving you trapped in a losing trade.'
+          explanation: 'In fast markets, price can gap past a Stop-Limit price leaving the order unfilled and losses unbounded.'
         }
       ]
     },
     {
-      id: 'L2',
-      tier: 1,
-      tierLabel: 'Beginner',
+      id: 'L2', tier: 1, tierLabel: 'Beginner',
       title: 'Reading Candlesticks, Wicks & Rejection',
-      duration: '9 min',
-      diagramType: 'candlestick',
-      summary: 'Decode buyer-seller battles inside every candle: body size, wick rejection, pin bars, and engulfing momentum.',
+      duration: '9 min', diagramType: 'candlestick',
+      summary: 'Decode buyer-seller battles inside every candle: body size, wick rejection, and why location determines whether a pin bar has edge.',
       sections: [
         {
           heading: 'Anatomy of a Candlestick',
-          body: 'A single candlestick compresses four data points—Open, High, Low, Close—into a visual story of control. A large body shows conviction; long wicks reveal failed pushes and aggressive rejection.',
+          body: 'A single candlestick compresses four data points—Open, High, Low, Close—into an auction summary. A large body reflects directional conviction; long wicks reveal failed pushes and aggressive counter-flow.',
           bullets: [
-            'Upper wick = buyers pushed higher, but sellers overwhelmed them before the close.',
+            'Upper wick = buyers probed higher, but sellers overwhelmed them before the close.',
             'Lower wick = sellers drove price down, but buyers absorbed supply and reclaimed the level.'
           ]
         },
         {
-          heading: 'Context Beats Pattern Names',
-          body: 'A hammer candle in the middle of a choppy range is noise. That same hammer sweeping a major support level on high volume is a high-probability rejection signal.'
+          heading: 'Context Determines Edge—Not Pattern Names',
+          body: 'A hammer candle in the middle of a choppy range has near-random expectancy (~50%). That same hammer sweeping a major higher-timeframe support level on rising volume is statistically stronger because resting demand and trapped shorts align—yet it still fails roughly 35%–45% of the time, requiring a hard stop.'
         }
       ],
+      workedExample: 'XAU/USD drops into $2,620 support, wicks down to $2,614, and closes the 4H candle at $2,623. Entry Long at $2,623, Stop-Loss below the wick at $2,612 ($11 risk), Target $2,645 (+2.0R).',
+      failureCase: 'A textbook bullish pin bar forms in the middle of a steep 1H downtrend without touching any prior demand level. Sellers absorb the bounce on the very next candle and drive price through the wick low.',
       rules: [
         'Wait for the candle to close before acting on a rejection wick.',
-        'Only trade pin bars and engulfing candles at key structural levels.'
+        'Only trade pin bars and engulfing candles at key structural levels with clear invalidation.'
       ],
       pitfalls: [
-        'Memorizing 30 obscure candlestick names without reading location or volume.',
-        'Entering mid-candle before the close, only to watch a reversal wick vanish.'
+        'Memorizing obscure candle names without checking trend, location, or volume.',
+        'Entering mid-candle before the close, only to watch the rejection wick disappear.'
       ],
       labPreset: { scenarioId: 'eurusd_sweep', indicators: ['SR'] },
       quiz: [
         {
-          q: 'What does a long lower wick at a major support level typically indicate?',
-          options: ['Sellers are in complete control', 'Buyers absorbed selling pressure and rejected lower prices', 'Zero trading volume occurred'],
+          q: 'A 4H candle prints a long lower wick at $2,614 and closes at $2,623, but the prior 3 candles were weak inside a sideways range. Why is this setup lower quality?',
+          options: ['Long lower wicks are always bearish', 'Without a key structural level or trend context, single-candle shapes lack directional edge', '4H candles cannot show institutional absorption'],
           answerIdx: 1,
-          explanation: 'A long lower wick shows price probed lower, found strong demand, and closed back up near the highs.'
+          explanation: 'Candle shape alone is weak; edge comes from rejection occurring at an established support/liquidity level.'
         },
         {
-          q: 'When should a candlestick reversal pattern be confirmed?',
-          options: ['Halfway through the candle formation', 'Only after the candle closes', 'Before the candle opens'],
-          answerIdx: 1,
-          explanation: 'Intracandle shapes change constantly; only the close locks in the final auction outcome.'
+          q: 'Why do disciplined traders wait for a candle close before entering on a pin bar?',
+          options: ['Intracandle price action can erase a wick before the period finishes', 'Brokers disallow entries during an open candle', 'Spread is always zero at candle close'],
+          answerIdx: 0,
+          explanation: 'A sharp reversal wick at minute 45 of an hour can turn into a full red breakdown bar by minute 60.'
         },
         {
-          q: 'What makes a Bullish Engulfing candle most reliable?',
-          options: ['Occurring after an extended rally', 'Forming at key support with expanding volume', 'Having a tiny body and huge upper wick'],
+          q: 'If you enter Long on a bullish engulfing candle at support, where does logical thesis invalidation sit?',
+          options: ['At the midpoint of the engulfing body', 'Below the swing/engulfing low where buyers proved they lost control', 'At a fixed 10-pip distance regardless of volatility'],
           answerIdx: 1,
-          explanation: 'Location at support plus volume confirms real institutional participation.'
+          explanation: 'If price breaks below the low of the engulfing structure, the buyer absorption thesis is invalidated.'
         }
       ]
     },
     {
-      id: 'L3',
-      tier: 1,
-      tierLabel: 'Beginner',
+      id: 'L3', tier: 1, tierLabel: 'Beginner',
       title: 'Market Structure: Trends & Break of Structure (BOS)',
-      duration: '10 min',
-      diagramType: 'bos_structure',
+      duration: '10 min', diagramType: 'bos_structure',
       summary: 'Identify uptrends (HH/HL), downtrends (LH/LL), Break of Structure (BOS), and Change of Character (CHoCH).',
       sections: [
         {
@@ -131,58 +126,57 @@ window.Meridian.Curriculum = (function () {
           body: 'Before adding any indicator, read swing structure. An uptrend is defined by Higher Highs (HH) and Higher Lows (HL). A downtrend prints Lower Highs (LH) and Lower Lows (LL).',
           bullets: [
             'Break of Structure (BOS): price closes beyond the prior trend swing high/low, confirming continuation.',
-            'Change of Character (CHoCH): price breaks the most recent counter-trend swing, warning of a potential reversal.'
+            'Change of Character (CHoCH): price breaks the most recent counter-trend swing, warning of a potential shift.'
           ]
         },
         {
           heading: 'Trading With the Dominant Impulse',
-          body: 'Pullbacks inside an uptrend feel scary in real time, yet they offer the highest reward-to-risk entries when aligned with the higher-low structure.'
+          body: 'Pullbacks inside an uptrend feel uncomfortable in real time, yet they offer cleaner reward-to-risk entries when aligned with the higher-low structure.'
         }
       ],
+      workedExample: 'NVDA prints HH at $135, pulls back to HL at $129, then closes above $135 (BOS). Waiting for the next pullback to $134 with SL at $128.50 targets $145 (+2.0R).',
+      failureCase: 'Wick-only breakouts: price pokes $0.30 above the prior HH intrabar, then closes back below it. Treating a wick poke as BOS leads to buying the exact top of a bull trap.',
       rules: [
         'Require a candle body close—not just a wick—to confirm a valid Break of Structure.',
         'Longs belong at Higher Lows; shorts belong at Lower Highs.'
       ],
       pitfalls: [
-        'Shorting every green candle in a strong uptrend because it "looks too high".',
-        'Mistaking a minor 1-minute pullback for a full higher-timeframe trend reversal.'
+        'Shorting every green candle in a strong uptrend because it "looks expensive".',
+        'Mistaking a minor 5-minute pullback for a full Daily trend reversal.'
       ],
       labPreset: { scenarioId: 'nvda_pullback', indicators: ['EMA20', 'EMA50'] },
       quiz: [
         {
-          q: 'Which sequence defines a healthy uptrend?',
+          q: 'Which sequence objectively defines a healthy uptrend?',
           options: ['Lower Highs and Lower Lows', 'Higher Highs and Higher Lows', 'Equal Highs and Lower Lows'],
           answerIdx: 1,
-          explanation: 'Uptrends are characterized by consecutive Higher Highs (HH) and Higher Lows (HL).'
+          explanation: 'Uptrends require consecutive Higher Highs (HH) and Higher Lows (HL).'
         },
         {
           q: 'What does a Change of Character (CHoCH) signal?',
-          options: ['Guaranteed 10x rally', 'First structural crack suggesting the current trend may be shifting', 'Market is closed'],
+          options: ['Guaranteed multi-week trend reversal', 'First structural crack suggesting the current trend may be shifting', 'A continuation breakout'],
           answerIdx: 1,
-          explanation: 'A CHoCH breaks the protective swing point of the current trend, signaling caution or potential reversal.'
+          explanation: 'A CHoCH breaks the protective swing point of the current trend, signaling caution or potential reversal—not certainty.'
         },
         {
           q: 'Why is a candle close preferred over a wick for confirming BOS?',
-          options: ['Wicks often represent liquidity sweeps or fakeouts', 'Closes are calculated differently by brokers', 'Wicks are ignored by computers'],
+          options: ['Wicks often represent brief liquidity sweeps or fakeouts', 'Closes use different price feeds', 'Wicks are excluded from volume'],
           answerIdx: 0,
           explanation: 'A close beyond structure proves sustained acceptance rather than a brief stop-run.'
         }
       ]
     },
     {
-      id: 'L4',
-      tier: 1,
-      tierLabel: 'Beginner',
+      id: 'L4', tier: 1, tierLabel: 'Beginner',
       title: 'Support, Resistance & Role Reversal (S/R Flips)',
-      duration: '9 min',
-      diagramType: 'sr_flip',
+      duration: '9 min', diagramType: 'sr_flip',
       summary: 'Draw horizontal zones instead of thin lines, grade level strength, and trade the classic Support-to-Resistance flip.',
       sections: [
         {
           heading: 'Zones, Not Laser Lines',
           body: 'Institutional orders cluster across price bands, not exact penny ticks. Treat Support and Resistance as zones anchored by multiple swing reactions.',
           bullets: [
-            'Fresh levels with clean, decisive departures hold more unfilled orders.',
+            'Fresh levels with decisive departures hold more unfilled resting orders.',
             'Levels tested 5+ times weaken as resting liquidity gets absorbed.'
           ]
         },
@@ -191,8 +185,10 @@ window.Meridian.Curriculum = (function () {
           body: 'When resistance finally breaks with conviction, trapped sellers and sidelined buyers create demand on the retest—turning old resistance into new support.'
         }
       ],
+      workedExample: 'XAU/USD rejects $2,625 twice, then closes a 4H bar at $2,634. On the pullback to $2,626, buyers defend the flip. Long $2,626, SL $2,616 ($10 risk), TP $2,648 (+2.2R).',
+      failureCase: 'Buying the 5th test of a flat support shelf while price makes Lower Highs into it (descending triangle). Resting bids are exhausted and support snaps.',
       rules: [
-        'Focus on the 2–3 cleanest horizontal levels visible on your chart, not 15 minor lines.',
+        'Focus on the 2–3 cleanest horizontal zones visible on your chart.',
         'Trade S/R flips after a decisive breakout close and calm pullback.'
       ],
       pitfalls: [
@@ -202,35 +198,32 @@ window.Meridian.Curriculum = (function () {
       labPreset: { scenarioId: 'xau_range', indicators: ['SR'] },
       quiz: [
         {
-          q: 'What happens to a support level after it is tested repeatedly in quick succession?',
-          options: ['It becomes infinitely stronger', 'Resting buy orders get absorbed, increasing breakdown risk', 'It automatically turns into an EMA'],
+          q: 'What happens to a support level after it is tested 5+ times in quick succession?',
+          options: ['It becomes progressively stronger', 'Resting buy orders get absorbed, increasing breakdown risk', 'It automatically converts into a moving average'],
           answerIdx: 1,
           explanation: 'Each test consumes resting demand; eventually sellers overwhelm the remaining bids.'
         },
         {
-          q: 'What is an S/R Flip?',
-          options: ['Switching brokers', 'Broken resistance acting as new support (or vice versa)', 'Reversing position size mid-trade'],
-          answerIdx: 1,
-          explanation: 'Once resistance breaks decisively, a retest from above often finds buyers at the former ceiling.'
+          q: 'What creates an S/R Flip?',
+          options: ['A broken ceiling being retested from above and defended as new support', 'Two moving averages crossing', 'Changing chart timeframes'],
+          answerIdx: 0,
+          explanation: 'Once resistance breaks decisively, a retest from above often attracts buyers at the former ceiling.'
         },
         {
           q: 'Why should S/R be drawn as zones rather than single-pixel lines?',
-          options: ['Canvas rendering is blurry', 'Orders cluster across a price band', 'Single lines are illegal in futures'],
-          answerIdx: 1,
-          explanation: 'Participants place orders around levels, creating a reaction zone rather than an exact tick.'
+          options: ['Orders cluster across a price band', 'Single lines distort RSI calculations', 'Exchanges round all fills to whole dollars'],
+          answerIdx: 0,
+          explanation: 'Market participants place orders around levels, creating a reaction zone rather than an exact tick.'
         }
       ]
     },
 
     // ---------------- TIER 2: DEVELOPING ----------------
     {
-      id: 'L5',
-      tier: 2,
-      tierLabel: 'Developing',
+      id: 'L5', tier: 2, tierLabel: 'Developing',
       title: 'Moving Averages & Dynamic Trend Alignment',
-      duration: '9 min',
-      diagramType: 'ema_trend',
-      summary: 'Use EMA 20, 50, and 200 to measure trend health, spot dynamic pullback zones, and avoid mean-reversion traps.',
+      duration: '9 min', diagramType: 'ema_trend',
+      summary: 'Use EMA 20, 50, and 200 to measure trend health, spot dynamic pullback zones, and avoid mean-reversion whipsaws.',
       sections: [
         {
           heading: 'EMA 20 vs 50 vs 200',
@@ -246,179 +239,178 @@ window.Meridian.Curriculum = (function () {
           body: 'Golden Crosses and Death Crosses lag severely. Instead, watch whether the 20 > 50 > 200 EMAs are fanned out smoothly (healthy trend) or tangled horizontally (choppy range—stand aside).'
         }
       ],
+      workedExample: 'NVDA trends above rising EMA 20 ($138) and EMA 50 ($132). Price pulls back to $138.20 on light volume and prints a bullish close. Long $138.40, SL $136.00, TP $143.20 (+2.0R).',
+      failureCase: 'Buying an EMA 20/50 bullish crossover when both averages are flat inside a 3-week sideways range. Price immediately reverses back below both EMAs.',
       rules: [
         'Avoid trend-following EMA setups when the 20 and 50 EMAs are flat and intertwined.',
-        'Combine an EMA 20 pullback with a horizontal S/R level for high-confluence entries.'
+        'Combine an EMA 20 pullback with a horizontal S/R level for stronger confluence.'
       ],
       pitfalls: [
-        'Buying every EMA crossover in a sideways market (whipsaw death by a thousand cuts).',
+        'Buying every EMA crossover in a sideways market (whipsaw losses).',
         'Treating an EMA as a guaranteed brick wall instead of waiting for price action confirmation.'
       ],
       labPreset: { scenarioId: 'nvda_pullback', indicators: ['EMA20', 'EMA50', 'EMA200'] },
       quiz: [
         {
           q: 'What does it mean when EMA 20, 50, and 200 are flat and crossing repeatedly?',
-          options: ['Explosive uptrend', 'Range-bound / choppy market where trend systems underperform', 'Guaranteed breakdown'],
+          options: ['Explosive institutional uptrend', 'Range-bound / choppy regime where trend systems underperform', 'Imminent volatility squeeze'],
           answerIdx: 1,
-          explanation: 'Tangled, flat moving averages signal equilibrium and chop—bad conditions for trend-following.'
+          explanation: 'Tangled, flat moving averages signal equilibrium and chop—poor conditions for trend-following.'
         },
         {
-          q: 'Why do traders prefer EMAs over SMAs for active pullback entries?',
-          options: ['EMAs react faster to recent price changes', 'SMAs cannot be plotted on 4H charts', 'EMAs predict exact earnings dates'],
+          q: 'Why do active swing traders prefer EMAs over SMAs for pullback entries?',
+          options: ['EMAs weight recent prices more heavily, reducing lag', 'SMAs cannot be calculated on intraday bars', 'EMAs automatically adjust for spread'],
           answerIdx: 0,
-          explanation: 'Exponential weighting reduces lag on recent candles.'
+          explanation: 'Exponential weighting reacts faster to recent price shifts.'
         },
         {
-          q: 'What creates "confluence" on an EMA 20 pullback?',
-          options: ['The EMA 20 aligns with a prior horizontal S/R flip zone', 'Adding 6 more oscillators', 'Trading on 20x leverage'],
+          q: 'What creates stronger confluence on an EMA 20 pullback?',
+          options: ['The EMA 20 aligns with a prior horizontal S/R flip zone', 'Adding three additional oscillators', 'Tightening the stop-loss to 0.2× ATR'],
           answerIdx: 0,
-          explanation: 'When dynamic support (EMA) overlaps static support (S/R zone), more participants act at the same area.'
+          explanation: 'When dynamic support (EMA) overlaps static structure (S/R zone), more participants act at the same area.'
         }
       ]
     },
     {
-      id: 'L6',
-      tier: 2,
-      tierLabel: 'Developing',
+      id: 'L6', tier: 2, tierLabel: 'Developing',
       title: 'Volume, RSI & Momentum Divergence',
-      duration: '10 min',
-      diagramType: 'rsi_divergence',
-      summary: 'Read volume confirmation on breakouts and spot hidden/regular RSI divergences without falling for overbought myths.',
+      duration: '10 min', diagramType: 'rsi_divergence',
+      summary: 'Read volume confirmation on breakouts and spot RSI divergences at key levels without falling for overbought myths.',
       sections: [
         {
           heading: 'Volume Is the Fuel Gauge',
-          body: 'Price shows direction; volume reveals conviction. Breakouts accompanied by 1.5x–2x average volume have institutional sponsorship, while low-volume breakouts frequently snap back into the range.'
+          body: 'Price shows direction; volume reveals participation. Breakouts accompanied by 1.5x–2x average volume have stronger sponsorship, while low-volume breakouts frequently snap back into the range.'
         },
         {
           heading: 'RSI Myths vs Reality',
-          body: 'RSI > 70 does NOT mean "short immediately". In powerful uptrends, RSI stays between 50 and 85 for weeks. Use RSI primarily for regime filtering (staying above 40 in uptrends) and spotting momentum divergence at major S/R extremes.',
+          body: 'RSI > 70 does NOT mean "short immediately". In powerful uptrends, RSI stays between 50 and 85 for extended runs. Use RSI primarily for regime filtering and spotting momentum divergence at major S/R extremes.',
           bullets: [
             'Bearish Divergence: Price makes a Higher High, RSI makes a Lower High (momentum fading).',
             'Bullish Divergence: Price makes a Lower Low, RSI makes a Higher Low (selling exhausting).'
           ]
         }
       ],
+      workedExample: 'BTC/USD pushes to $94,200 (new high) while 4H RSI prints 64 vs prior peak 76 at resistance. Short on breakdown below $93,600, SL $94,600, TP $91,600 (+2.0R).',
+      failureCase: 'Shorting a bearish RSI divergence in the middle of a parabolic breakout before any structural Lower Low forms—RSI simply resets and makes a higher peak.',
       rules: [
-        'Only trade RSI divergence when price is simultaneously at a higher-timeframe S/R level.',
+        'Only act on RSI divergence when price is simultaneously at a higher-timeframe S/R level.',
         'Look for volume expansion on breakouts and volume contraction on healthy pullbacks.'
       ],
       pitfalls: [
-        'Shorting solely because RSI hit 75 during a breakout.',
+        'Shorting purely because RSI crossed above 70.',
         'Trading divergence blindly against a runaway trend without a structural break.'
       ],
       labPreset: { scenarioId: 'btc_breakout', indicators: ['EMA20', 'RSI'] },
       quiz: [
         {
           q: 'What defines a classic Bearish RSI Divergence?',
-          options: ['Price makes a Lower Low while RSI makes a Lower Low', 'Price makes a Higher High while RSI prints a Lower High', 'RSI crosses above 50'],
+          options: ['Price prints a Lower Low while RSI prints a Lower Low', 'Price prints a Higher High while RSI prints a Lower High', 'RSI crosses above 50 on rising volume'],
           answerIdx: 1,
           explanation: 'Higher price highs on weaker RSI peaks indicate waning buying momentum.'
         },
         {
           q: 'What volume signature supports a healthy uptrend pullback?',
-          options: ['Volume spikes 3x on red pullback candles', 'Volume dries up on the pullback and expands on the bounce', 'Volume is irrelevant'],
+          options: ['Volume spikes 3x on red pullback candles', 'Volume dries up on the pullback and expands on the bounce', 'Volume drops to zero on the breakout'],
           answerIdx: 1,
           explanation: 'Declining volume during a retracement shows lack of aggressive selling.'
         },
         {
           q: 'Why is shorting purely because RSI > 70 dangerous?',
-          options: ['RSI can remain overbought throughout an entire strong uptrend', 'RSI only works on stocks', '70 actually means oversold'],
+          options: ['RSI can remain overbought throughout an entire strong uptrend', 'RSI only applies to equity markets', '70 indicates oversold conditions'],
           answerIdx: 0,
-          explanation: 'Strong momentum pushes RSI above 70 and keeps it there while price continues climbing.'
+          explanation: 'Strong momentum pushes RSI above 70 and keeps it elevated while price continues climbing.'
         }
       ]
     },
     {
-      id: 'L7',
-      tier: 2,
-      tierLabel: 'Developing',
+      id: 'L7', tier: 2, tierLabel: 'Developing',
       title: 'Volatility Cycles, ATR & Bollinger Squeezes',
-      duration: '9 min',
-      diagramType: 'bb_squeeze',
-      summary: 'Volatility alternates between compression and expansion. Use ATR for stops and Bollinger Bands to catch explosive squeezes.',
+      duration: '9 min', diagramType: 'bb_squeeze',
+      summary: 'Volatility alternates between compression and expansion. Use ATR for objective stops and Bollinger Bands to spot squeezes.',
       sections: [
         {
           heading: 'Volatility Mean-Reverts',
-          body: 'Periods of quiet, narrow-range consolidation (compression) inevitably give way to violent directional moves (expansion)—and vice versa. Bollinger Band width visually maps this cycle.'
+          body: 'Periods of quiet, narrow-range consolidation (compression) inevitably give way to directional expansion—and vice versa. Bollinger Band width visually maps this cycle.'
         },
         {
           heading: 'Average True Range (ATR)',
-          body: 'ATR measures how much an asset typically moves per bar. Placing a stop-loss tighter than 1× ATR invites random market noise to stop you out before your thesis even plays out.'
+          body: 'ATR measures how much an asset typically moves per bar. Placing a stop-loss tighter than 1× ATR invites normal market noise to stop you out before your thesis even plays out.'
         }
       ],
+      workedExample: 'XAU/USD 4H ATR(14) is $9.50. Entering Long at $2,635, you set SL at 1.5× ATR ($14.25 below = $2,620.75) and target 2R ($2,663.50), avoiding random intrabar noise.',
+      failureCase: 'Buying a Bollinger Squeeze breakout that lacks volume and immediately closes back inside the bands (head-fake)—often followed by a sharp move in the opposite direction.',
       rules: [
         'Use ATR (e.g., 1.2× to 1.5× ATR) to size stop distances objectively across different assets.',
-        'Watch for tight Bollinger Band squeezes near range highs/lows for explosive breakout setups.'
+        'Wait for a decisive candle close outside the squeeze box before committing.'
       ],
       pitfalls: [
-        'Using the exact same 10-pip or $1 stop-loss across assets with wildly different ATRs.',
+        'Using the exact same $5 or 10-pip stop-loss across assets with wildly different ATRs.',
         'Chasing a move after price has already expanded 3× ATR in one session.'
       ],
       labPreset: { scenarioId: 'btc_breakout', indicators: ['BB', 'MACD'] },
       quiz: [
         {
           q: 'What does a tight Bollinger Band "Squeeze" indicate?',
-          options: ['Low volatility compression that often precedes a sharp expansion', 'The asset is about to be delisted', 'RSI is at 50'],
+          options: ['Low volatility compression that often precedes directional expansion', 'Guaranteed upward breakout', 'Overbought exhaustion'],
           answerIdx: 0,
-          explanation: 'Volatility cycles between compression and expansion; narrow bands warn of an impending breakout.'
+          explanation: 'Volatility cycles between compression and expansion; narrow bands warn of an impending move, though direction must be confirmed.'
         },
         {
           q: 'How does ATR help with stop-loss placement?',
-          options: ['It predicts news headlines', 'It quantifies normal bar-to-bar noise so stops are not placed too tight', 'It doubles your leverage'],
+          options: ['It predicts central bank announcements', 'It quantifies normal bar-to-bar noise so stops are not placed inside routine fluctuation', 'It increases your reward-to-risk automatically'],
           answerIdx: 1,
           explanation: 'Setting stops beyond normal ATR noise prevents premature stop-outs.'
         },
         {
-          q: 'When is risk-to-reward usually worst?',
-          options: ['Inside a tight consolidation before breakout', 'After price has already moved 3× ATR vertically', 'On a calm retest of a broken level'],
+          q: 'When is reward-to-risk usually worst for a breakout entry?',
+          options: ['On a calm retest of a broken level', 'After price has already expanded 3× ATR vertically', 'Just outside a tight consolidation'],
           answerIdx: 1,
           explanation: 'Chasing extended 3× ATR moves leaves wide stop distances and poor reward-to-risk.'
         }
       ]
     },
     {
-      id: 'L8',
-      tier: 2,
-      tierLabel: 'Developing',
-      title: 'High-Probability Chart Patterns & Trap Failures',
-      duration: '10 min',
-      diagramType: 'bull_flag',
-      summary: 'Trade Bull Flags, Ascending Triangles, and Double Bottoms—plus how to profit when patterns fail and trap traders.',
+      id: 'L8', tier: 2, tierLabel: 'Developing',
+      title: 'Chart Patterns & How Failed Breakouts Create Traps',
+      duration: '10 min', diagramType: 'bull_flag',
+      summary: 'Trade Bull Flags, Ascending Triangles, and Double Bottoms—plus how to recognize when patterns fail and trap traders.',
       sections: [
         {
           heading: 'Why Patterns Work: Order Flow & Trapped Traders',
-          body: 'Patterns are not magic geometry; they represent human psychology. A Bull Flag is a brief profit-taking pause inside an aggressive impulse. An Ascending Triangle shows buyers stepping up at higher lows against a fixed supply ceiling.'
+          body: 'Patterns are not magic geometry; they represent positioning. A Bull Flag is a brief profit-taking pause inside an impulse. An Ascending Triangle shows buyers stepping up at higher lows against a fixed supply ceiling.'
         },
         {
-          heading: 'Failed Patterns Are Explosive',
-          body: 'When a textbook breakout fails immediately and closes back inside the pattern, everyone who bought the breakout is now trapped and forced to sell—fueling a sharp move in the opposite direction.'
+          heading: 'Failed Patterns Move Fast',
+          body: 'When a textbook breakout fails immediately and closes back inside the pattern, everyone who bought the breakout is now trapped and forced to liquidate—fueling a sharp move in the opposite direction.'
         }
       ],
+      workedExample: 'Bull Flag on NVDA: impulse $110→$119, shallow flag pullback to $116. Break above $118.50 triggers Long, SL $115.50 ($3 risk), TP $124.50 (+2.0R).',
+      failureCase: 'A "Bull Flag" that retraces 75% of the prior impulse on heavy red volume is not a flag—it is distribution.',
       rules: [
-        'Demand a strong impulse leg BEFORE a flag or triangle; continuation patterns need momentum.',
-        'When a clean breakout immediately fails back into the range, respect the trap and exit.'
+        'Demand a strong impulse leg BEFORE a flag or triangle; continuation patterns need prior momentum.',
+        'When a clean breakout immediately closes back inside the range, respect the trap and exit.'
       ],
       pitfalls: [
         'Forcing patterns onto random noise on 1-minute charts.',
-        'Buying inside the middle of a choppy range instead of at boundaries or confirmed breaks.'
+        'Buying inside the middle of a sideways range instead of at boundaries or confirmed breaks.'
       ],
       labPreset: { scenarioId: 'xau_range', indicators: ['EMA20', 'SR'] },
       quiz: [
         {
-          q: 'What gives a Bull Flag its continuation edge?',
-          options: ['A slow, shallow pullback on declining volume following a strong impulse', 'A violent crash on huge volume', 'A flat 200 EMA'],
+          q: 'What distinguishes a healthy Bull Flag from a bearish reversal?',
+          options: ['A shallow, orderly pullback on declining volume following a strong impulse', 'A 75% retracement on surging red volume', 'Flat moving averages across 30 bars'],
           answerIdx: 0,
           explanation: 'Orderly profit-taking on low volume shows sellers lack conviction against the prior impulse.'
         },
         {
-          q: 'Why can a "failed breakout" move so fast in the opposite direction?',
-          options: ['Trapped breakout traders liquidate their positions simultaneously', 'Exchanges reverse trades', 'Volume drops to zero'],
+          q: 'Why can a failed breakout move rapidly in the opposite direction?',
+          options: ['Trapped breakout traders liquidate their stops simultaneously', 'Exchanges widen spreads to 50%', 'Volume drops to zero'],
           answerIdx: 0,
-          explanation: 'Forced stop-outs from trapped breakout buyers add aggressive sell flow.'
+          explanation: 'Forced stop-outs from trapped breakout buyers add aggressive opposing order flow.'
         },
         {
-          q: 'In an Ascending Triangle, what are buyers doing?',
-          options: ['Making progressively Higher Lows into horizontal resistance', 'Making Lower Highs', 'Abandoning the asset'],
+          q: 'In an Ascending Triangle, what are buyers demonstrating?',
+          options: ['Progressively Higher Lows into horizontal resistance', 'Lower Highs into flat support', 'Decreasing participation at support'],
           answerIdx: 0,
           explanation: 'Higher lows demonstrate growing buyer urgency against a static resistance cap.'
         }
@@ -427,12 +419,9 @@ window.Meridian.Curriculum = (function () {
 
     // ---------------- TIER 3: INTERMEDIATE ----------------
     {
-      id: 'L9',
-      tier: 3,
-      tierLabel: 'Intermediate',
+      id: 'L9', tier: 3, tierLabel: 'Intermediate',
       title: 'Drawdown Asymmetry & The 1%–2% Risk Rule',
-      duration: '8 min',
-      diagramType: 'drawdown_curve',
+      duration: '8 min', diagramType: 'drawdown_curve',
       summary: 'Understand why a 50% loss requires a 100% gain to recover—and how capping risk per trade makes survival automatic.',
       sections: [
         {
@@ -446,18 +435,20 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Why 1% Risk Changes Everything',
-          body: 'If you risk 1% of equity per trade, even a brutal 8-trade losing streak leaves you with 92.3% of your capital—emotionally calm and mathematically ready to recover.'
+          body: 'If you risk 1% of equity per trade, even a brutal 8-trade losing streak leaves you with 92.3% of your capital—emotionally steady and mathematically ready to recover.'
         }
       ],
+      workedExample: '$50,000 account risking 1% ($500) per trade vs 10% ($5,000). After 5 consecutive losses: 1% risk leaves $47,549 (-4.9%); 10% risk leaves $29,524 (-41%, needing +69.4% to recover).',
+      failureCase: 'Risking 1% per trade across 5 highly correlated assets (e.g. Long BTC, ETH, SOL, NVDA, QQQ simultaneously)—a single macro selloff creates a -5% portfolio hit.',
       rules: [
         'Never risk more than 1%–2% of total account equity on a single trade idea.',
-        'Implement a daily max loss limit (e.g., -3R or -3%) that automatically ends your session.'
+        'Enforce a daily max loss limit (e.g., -3R or -3%) that ends your session.'
       ],
       pitfalls: [
         'Doubling position size after a loss to "make it back faster" (Martingale ruin).',
-        'Risking 10% per trade on a high-conviction idea—no single setup is guaranteed.'
+        'Risking 10% per trade on a "can’t miss" setup.'
       ],
-      labPreset: { scenarioId: 'btc_breakout', indicators: ['EMA20', 'SR'] },
+      labPreset: { scenarioId: 'xau_london', indicators: ['EMA20', 'SR'] },
       quiz: [
         {
           q: 'If your account drops by 50%, what percentage gain is required to return to breakeven?',
@@ -467,82 +458,78 @@ window.Meridian.Curriculum = (function () {
         },
         {
           q: 'After 10 consecutive losses risking 1% fixed fractional per trade, roughly how much capital remains?',
-          options: ['About 90.4%', '50%', '0%'],
+          options: ['About 90.4%', 'About 80.0%', 'About 50.0%'],
           answerIdx: 0,
           explanation: '0.99^10 ≈ 90.4%, keeping you firmly in the game.'
         },
         {
           q: 'What is the primary job of a daily max loss limit?',
-          options: ['Preventing emotional tilt from turning a bad day into a blown account', 'Increasing broker rebates', 'Forcing more trades'],
+          options: ['Preventing emotional tilt from turning a bad session into a blown account', 'Increasing monthly trade frequency', 'Improving win rate on individual trades'],
           answerIdx: 0,
           explanation: 'Circuit breakers stop revenge trading before catastrophic drawdowns occur.'
         }
       ]
     },
     {
-      id: 'L10',
-      tier: 3,
-      tierLabel: 'Intermediate',
+      id: 'L10', tier: 3, tierLabel: 'Intermediate',
       title: 'R-Multiples & Positive Expectancy Math',
-      duration: '10 min',
-      diagramType: 'r_multiple',
-      summary: 'Think in R-multiples instead of dollars. Calculate expectancy and see why a 40% win rate can still be wildly profitable.',
+      duration: '10 min', diagramType: 'r_multiple',
+      summary: 'Think in R-multiples instead of dollars. Calculate expectancy and see why a 40% win rate can still compound steadily.',
       sections: [
         {
           heading: 'Standardizing Performance with R',
           body: '1R equals your initial planned dollar risk on a trade. If you risk $500 and make $1,500, that is a +3R trade. Thinking in R removes account-size bias and exposes true execution quality.',
           bullets: [
             'Expectancy (R) = (Win% × Avg Win R) − (Loss% × Avg Loss R)',
-            'At 2:1 Reward-to-Risk, you only need a 33.4% win rate to break even.'
+            'At 2:1 Reward-to-Risk, breakeven win rate is 33.4%.'
           ]
         },
         {
           heading: 'Win Rate Is Vanity; Expectancy Is Sanity',
-          body: 'Many amateur traders chase an 80% win rate by taking tiny profits and letting losers run. One -6R loss erases six +1R wins. Asymmetric +2R to +3R winners let you be wrong more than half the time and still compound.'
+          body: 'Many beginners chase an 80% win rate by taking tiny profits and letting losers run. One -6R loss erases six +1R wins. Asymmetric +2R to +3R winners let you be wrong more than half the time and still profit.'
         }
       ],
+      workedExample: '40% Win Rate, Avg Win +2.5R, Avg Loss -1.0R: Expectancy = (0.40 × 2.5) − (0.60 × 1.0) = +0.40R/trade. Over 50 trades at 1% risk = +20R (+20%).',
+      failureCase: 'Cutting 2R winners early at +0.6R out of fear while letting losers hit -1.0R: at 45% win rate, Expectancy drops to (0.45 × 0.6) − (0.55 × 1.0) = -0.28R (losing system).',
       rules: [
         'Target setups with at least 2R potential to your primary target.',
         'Track every trade in R-multiples in your Trade Journal.'
       ],
       pitfalls: [
-        'Cutting winners early at +0.4R out of fear while letting losers hit full -1R.',
+        'Cutting winners early out of fear while letting losers hit full -1R.',
         'Evaluating a strategy after only 3 trades instead of a 30+ trade sample.'
       ],
       labPreset: { scenarioId: 'nvda_pullback', indicators: ['EMA20', 'SR'] },
       quiz: [
         {
-          q: 'If your Win Rate is 40%, Avg Win is +2.5R, and Avg Loss is -1R, what is your Expectancy?',
+          q: 'If Win Rate is 40%, Avg Win is +2.5R, and Avg Loss is -1R, what is your Expectancy?',
           options: ['+0.40R per trade', '-0.20R per trade', '+1.50R per trade'],
           answerIdx: 0,
           explanation: '(0.40 × 2.5) − (0.60 × 1.0) = 1.00 − 0.60 = +0.40R per trade.'
         },
         {
           q: 'What is the breakeven win rate when your Avg Win is 2R and Avg Loss is 1R?',
-          options: ['50%', '33.3%', '25%'],
+          options: ['50.0%', '33.3%', '25.0%'],
           answerIdx: 1,
           explanation: 'Breakeven Win% = 1 / (1 + R:R) = 1 / 3 = 33.3%.'
         },
         {
           q: 'Why does cutting winners early at +0.5R destroy a 2R system?',
-          options: ['It reduces Avg Win R below what your win rate can support', 'It increases exchange fees only', 'It lowers ATR'],
+          options: ['It shrinks Avg Win R below what your win rate can support', 'It doubles your stop-loss distance', 'It lowers asset ATR'],
           answerIdx: 0,
           explanation: 'Shrinking winners while keeping -1R losses turns positive expectancy negative.'
         }
       ]
     },
     {
-      id: 'L11',
-      tier: 3,
-      tierLabel: 'Intermediate',
+      id: 'L11', tier: 3, tierLabel: 'Intermediate',
       title: 'Dynamic Position Sizing Formula',
-      duration: '8 min',
-      diagramType: 'position_sizing',
-      summary: 'Calculate exact share/coin/lot quantity from your stop distance so every trade carries identical dollar risk.',
+      duration: '8 min', diagramType: 'position_sizing',
+      summary: 'Calculate exact units and Forex/Gold lots from your stop distance so every trade carries identical dollar risk.',
       sections: [
         {
           heading: 'Structure Dictates Stop; Risk Dictates Size',
-          body: 'Never pick an arbitrary share count like "100 shares" or "$5,000". First find where your trade thesis is invalidated (Stop Loss), then calculate position size so a stop-out equals your exact planned dollar risk.',
+          body: 'Never pick an arbitrary lot size like "1.00 lot" or "100 shares". First find where your trade thesis is invalidated (Stop Loss), then calculate position size so a stop-out equals your exact planned dollar risk.',
           bullets: [
             'Dollar Risk = Account Equity × Risk %',
             'Stop Distance = |Entry Price − Stop-Loss Price|',
@@ -551,46 +538,45 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Wide Stop = Smaller Size; Tight Stop = Larger Size',
-          body: 'Notice the elegance: volatile assets automatically get smaller position sizes, while tight structural setups get larger sizes—keeping your portfolio risk constant.'
+          body: 'Volatile setups automatically receive smaller position sizes, while tight structural setups receive larger sizes—keeping your portfolio risk constant.'
         }
       ],
+      workedExample: '$100,000 account, 1% risk ($1,000). XAU/USD Entry $2,640, SL $2,625 ($15 stop). Units = $1,000 / $15 = 66.67 oz = 0.67 Lots.',
+      failureCase: 'Widening your stop-loss after entry from $15 to $30 without reducing size—this instantly doubles your planned risk from 1% to 2%.',
       rules: [
-        'Always compute Units = (Equity × Risk%) / |Entry − SL| before clicking Buy or Sell.',
-        'Account for commissions and spread on ultra-tight stops.'
+        'Always compute Units = (Equity × Risk%) / |Entry − SL| before placing an order.',
+        'Include spread and commissions when sizing ultra-tight stops.'
       ],
       pitfalls: [
-        'Widening your stop-loss after entry without reducing size—this secretly multiplies your risk.',
-        'Using fixed dollar notional ($10k per trade) regardless of volatility.'
+        'Widening your stop-loss after entry.',
+        'Using fixed lot sizes regardless of stop distance.'
       ],
-      labPreset: { scenarioId: 'spy_channel', indicators: ['EMA20'] },
+      labPreset: { scenarioId: 'xau_london', indicators: ['EMA20'] },
       quiz: [
         {
-          q: 'Account = $50,000, Risk = 1% ($500), Entry = $100, Stop = $95. How many shares should you buy?',
-          options: ['500 shares', '100 shares', '50 shares'],
+          q: 'Account = $50,000, Risk = 1% ($500), Entry = $100, Stop = $95. How many units should you buy?',
+          options: ['500 units', '100 units', '50 units'],
           answerIdx: 1,
-          explanation: 'Stop distance = $5. Units = $500 / $5 = 100 shares.'
+          explanation: 'Stop distance = $5. Units = $500 / $5 = 100 units.'
         },
         {
           q: 'If you double your stop distance while keeping Dollar Risk constant, what happens to Position Size?',
-          options: ['It doubles', 'It halves', 'It stays the same'],
+          options: ['It doubles', 'It halves', 'It stays identical'],
           answerIdx: 1,
           explanation: 'Units = Risk / Distance; doubling the denominator halves the position size.'
         },
         {
-          q: 'Which comes FIRST when planning a trade?',
-          options: ['Choosing random leverage', 'Identifying structural invalidation (Stop Loss) on the chart', 'Picking how much money you want to make'],
+          q: 'Which decision comes FIRST when planning a trade?',
+          options: ['Choosing random leverage', 'Identifying structural invalidation (Stop Loss) on the chart', 'Deciding how much profit you want'],
           answerIdx: 1,
           explanation: 'Chart structure defines the stop; the stop + risk budget then determines position size.'
         }
       ]
     },
     {
-      id: 'L12',
-      tier: 3,
-      tierLabel: 'Intermediate',
+      id: 'L12', tier: 3, tierLabel: 'Intermediate',
       title: 'Structural Stops, Scaling Out & Trailing',
-      duration: '9 min',
-      diagramType: 'trailing_stop',
+      duration: '9 min', diagramType: 'trailing_stop',
       summary: 'Place stops where your thesis breaks, know when to move to breakeven, and trail behind swing lows to capture runners.',
       sections: [
         {
@@ -599,34 +585,36 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Managing Winners Without Choking Them',
-          body: 'Moving your stop to breakeven too early (at +0.5R) turns winning trades into scratches. Wait until price achieves +1R or breaks a fresh structural swing before removing risk, or scale out 50% at +2R and trail the rest behind Higher Lows.'
+          body: 'Moving your stop to breakeven too early (at +0.4R) turns winning trades into scratches. Wait until price achieves +1R or breaks a fresh structural swing before removing risk, or scale out 50% at +2R and trail the rest.'
         }
       ],
+      workedExample: 'Long XAU/USD at $2,630, SL $2,620 ($10 = 1R), TP $2,660 (3R). Price reaches $2,650 (+2R) and prints a Higher Low at $2,641. Close 50% (+2R locked) and trail SL to $2,640 (+1R locked).',
+      failureCase: 'Moving SL to breakeven the moment price hits +0.5R. Price routinely retests the breakout zone, stops you out at $0, and rallies +3R without you.',
       rules: [
         'Never move a stop-loss further away from entry once in a trade.',
-        'Only trail stops behind newly confirmed swing highs/lows or a moving average.'
+        'Only trail stops behind newly confirmed swing highs/lows.'
       ],
       pitfalls: [
-        'Moving to breakeven after a tiny bounce, getting wicked out, and watching price hit 4R without you.',
-        'Placing stops at obvious round numbers ($100.00) where stop hunts cluster.'
+        'Moving to breakeven prematurely out of anxiety.',
+        'Placing stops at obvious round numbers ($2,600.00) where stop hunts cluster.'
       ],
       labPreset: { scenarioId: 'nvda_pullback', indicators: ['EMA20', 'EMA50'] },
       quiz: [
         {
           q: 'Where should a protective stop-loss be placed?',
-          options: ['At an arbitrary round dollar amount', 'Beyond the structural point that invalidates your thesis', 'Directly at entry'],
+          options: ['At an arbitrary round dollar number', 'Beyond the structural point that invalidates your thesis', 'Directly at your entry price'],
           answerIdx: 1,
           explanation: 'Your stop marks where the setup is objectively wrong.'
         },
         {
-          q: 'What is a major risk of moving your stop to breakeven at +0.3R?',
-          options: ['Normal pullback noise will stop you out of eventual big winners', 'Your broker charges extra', 'It increases your risk'],
+          q: 'What is the main risk of moving your stop to breakeven at +0.3R?',
+          options: ['Routine pullback noise stops you out of eventual big winners', 'It increases your initial dollar risk', 'It widens the bid-ask spread'],
           answerIdx: 0,
           explanation: 'Trades need room to breathe before a structural shift locks in breakeven.'
         },
         {
-          q: 'Which rule is non-negotiable in risk management?',
-          options: ['Never widen a stop-loss on a losing trade', 'Always take profit at 1R', 'Never use trailing stops'],
+          q: 'Which risk rule is non-negotiable?',
+          options: ['Never widen a stop-loss on a losing trade', 'Always close 100% at +1R', 'Never use trailing stops'],
           answerIdx: 0,
           explanation: 'Widening a stop turns a controlled -1R loss into an unbounded loss.'
         }
@@ -635,34 +623,33 @@ window.Meridian.Curriculum = (function () {
 
     // ---------------- TIER 4: ADVANCED ----------------
     {
-      id: 'L13',
-      tier: 4,
-      tierLabel: 'Advanced',
+      id: 'L13', tier: 4, tierLabel: 'Advanced',
       title: 'Liquidity Pools, Equal Highs & Stop Sweeps',
-      duration: '11 min',
-      diagramType: 'liquidity_sweep',
-      summary: 'See where retail stops cluster above equal highs and below equal lows—and how smart money engineers sweeps before reversing.',
+      duration: '11 min', diagramType: 'liquidity_sweep',
+      summary: 'See where stops cluster above equal highs and below equal lows—and how sweeps trap breakout traders before reversing.',
       sections: [
         {
           heading: 'Why Equal Highs & Lows Are Magnets',
-          body: 'Large institutions need massive counterparty liquidity to fill orders without moving price against themselves. Clusters of stop-losses sitting just above obvious Equal Highs (buy stops) or below Equal Lows (sell stops) provide that exact liquidity.',
+          body: 'Large participants need counterparty liquidity to fill size without excessive slippage. Clusters of stop-losses sitting above Equal Highs (buy stops) or below Equal Lows (sell stops) provide that liquidity.',
           bullets: [
             'Buy-Side Liquidity (BSL): resting above swing highs and double tops.',
             'Sell-Side Liquidity (SSL): resting below swing lows and double bottoms.'
           ]
         },
         {
-          heading: 'Trading the Sweep (Turtle Soup)',
-          body: 'Wait for price to spike through the obvious level, trigger the stops, and immediately close back inside the prior range with strong displacement. Your stop goes just beyond the sweep wick.'
+          heading: 'Trading the Sweep (Reclaim)',
+          body: 'Wait for price to spike through the obvious level, trigger the stops, and close back inside the prior range with displacement. Your stop goes just beyond the sweep wick.'
         }
       ],
+      workedExample: 'EUR/USD prints equal highs at 1.0580. London open spikes to 1.0596, then closes the 1H candle back at 1.0572. Short 1.0572, SL 1.0600 (28 pips), TP 1.0502 (+2.5R).',
+      failureCase: 'Assuming every break of equal highs is a sweep during a strong macro trend—if price consolidates above 1.0580 instead of reclaiming inside, it is a genuine breakout.',
       rules: [
         'Do not enter a sweep reversal until price reclaims the swept level on a candle close.',
-        'Avoid placing your own stop-loss right at obvious equal highs/lows—give it buffer.'
+        'Give your own stops ATR buffer beyond obvious equal highs/lows.'
       ],
       pitfalls: [
-        'Stepping in front of a true breakout assuming every break is a sweep.',
-        'Entering before the reclaim candle closes.'
+        'Fading a real trend breakout before any reclaim candle closes.',
+        'Entering while the sweep candle is still spiking.'
       ],
       labPreset: { scenarioId: 'eurusd_sweep', indicators: ['SR', 'RSI'] },
       quiz: [
@@ -674,36 +661,35 @@ window.Meridian.Curriculum = (function () {
         },
         {
           q: 'What confirms a valid Liquidity Sweep reversal?',
-          options: ['Price pierces the level and closes decisively back inside the prior range', 'Price keeps trending away on huge volume', 'RSI hits 50'],
+          options: ['Price pierces the level and closes decisively back inside the prior range', 'Price consolidates cleanly above the broken high for 4 bars', 'Volume drops during the spike'],
           answerIdx: 0,
           explanation: 'A rapid reclaim after a wick sweep proves stops were harvested rather than a true breakout.'
         },
         {
-          q: 'Why do institutions target stop clusters?',
-          options: ['They need concentrated counterparty liquidity to fill large size', 'They want to help retail traders', 'To test their internet connection'],
+          q: 'Why do large participants target stop clusters?',
+          options: ['They need concentrated counterparty liquidity to fill large orders', 'Stop orders pay lower exchange fees', 'To trigger moving average crossovers'],
           answerIdx: 0,
-          explanation: 'Stop-losses become market orders that absorb large institutional entries.'
+          explanation: 'Stop-losses become market orders that absorb large opposing entries.'
         }
       ]
     },
     {
-      id: 'L14',
-      tier: 4,
-      tierLabel: 'Advanced',
+      id: 'L14', tier: 4, tierLabel: 'Advanced',
       title: 'Order Blocks, Supply/Demand & Fair Value Gaps',
-      duration: '11 min',
-      diagramType: 'fvg_imbalance',
-      summary: 'Locate institutional footprints: displacement candles, Fair Value Gaps (imbalances), and unmitigated supply/demand zones.',
+      duration: '11 min', diagramType: 'fvg_imbalance',
+      summary: 'Locate displacement candles, Fair Value Gaps (imbalances), and unmitigated supply/demand zones.',
       sections: [
         {
           heading: 'Imbalance & Displacement',
-          body: 'When buyers overwhelm sellers violently, price leaves behind a 3-candle Fair Value Gap (FVG)—where Candle 1’s high does not overlap Candle 3’s low. Markets frequently retrace into this inefficiency to rebalance before continuing.'
+          body: 'When buyers overwhelm sellers violently, price leaves behind a 3-candle Fair Value Gap (FVG)—where Candle 1’s high does not overlap Candle 3’s low. Markets often retrace into this inefficiency to rebalance before continuing.'
         },
         {
           heading: 'Order Blocks (Origin of the Move)',
-          body: 'An Order Block is the final opposing candle right before a violent displacement move that breaks structure. Unfilled institutional limit orders often sit there awaiting a first retest.'
+          body: 'An Order Block is the final opposing candle right before a violent displacement move that breaks structure. Unfilled limit orders often sit there awaiting a first retest.'
         }
       ],
+      workedExample: 'XAU/USD displaces from $2,620 to $2,642 leaving an FVG between $2,624 and $2,630. Limit Buy at $2,628, SL $2,619 ($9 risk), TP $2,648 (+2.2R).',
+      failureCase: 'Marking an FVG inside a flat, low-momentum range that did NOT break structure—price slices straight through it.',
       rules: [
         'Only mark FVGs and Order Blocks that caused a clear Break of Structure.',
         'Prioritize fresh, unmitigated zones—once filled, a zone loses potency.'
@@ -716,32 +702,29 @@ window.Meridian.Curriculum = (function () {
       quiz: [
         {
           q: 'How is a bullish 3-candle Fair Value Gap (FVG) defined?',
-          options: ['A gap between Candle 1 High and Candle 3 Low across an impulsive Candle 2', 'Three consecutive doji candles', 'Two red candles at support'],
+          options: ['A gap between Candle 1 High and Candle 3 Low across an impulsive Candle 2', 'Three consecutive doji candles at support', 'Two bearish candles followed by an inside bar'],
           answerIdx: 0,
           explanation: 'The non-overlapping space between Candle 1’s high and Candle 3’s low marks price inefficiency.'
         },
         {
-          q: 'Which Order Blocks carry the highest probability?',
-          options: ['Ones that precede a strong displacement and Break of Structure', 'Ones inside flat chop', 'Zones already tested 4 times'],
+          q: 'Which Order Blocks carry higher reliability?',
+          options: ['Ones that precede strong displacement and a Break of Structure', 'Ones inside flat, overlapping chop', 'Zones already mitigated 3 times'],
           answerIdx: 0,
-          explanation: 'Displacement + BOS proves genuine institutional sponsorship originated at that zone.'
+          explanation: 'Displacement + BOS proves genuine directional sponsorship originated at that zone.'
         },
         {
           q: 'What happens to a supply/demand zone after price revisits and reacts off it once?',
-          options: ['Resting orders are partially consumed, making future touches weaker', 'It becomes 10x stronger', 'It disappears from history'],
+          options: ['Resting orders are partially consumed, making subsequent touches weaker', 'It doubles in strength', 'It converts into a Fair Value Gap'],
           answerIdx: 0,
           explanation: 'Fresh (first-touch) zones hold the most unfilled orders.'
         }
       ]
     },
     {
-      id: 'L15',
-      tier: 4,
-      tierLabel: 'Advanced',
+      id: 'L15', tier: 4, tierLabel: 'Advanced',
       title: 'Multi-Timeframe (MTF) Top-Down Execution',
-      duration: '10 min',
-      diagramType: 'mtf_pyramid',
-      summary: 'Align Higher Timeframe bias, Key Level structure, and Lower Timeframe execution triggers for surgical entries.',
+      duration: '10 min', diagramType: 'mtf_pyramid',
+      summary: 'Align Higher Timeframe bias, Key Level structure, and Lower Timeframe execution triggers for tighter stops.',
       sections: [
         {
           heading: 'The 3-Timeframe Framework',
@@ -757,43 +740,42 @@ window.Meridian.Curriculum = (function () {
           body: 'When HTF is bullish and price pulls into a Daily demand zone, drop to the 15m/5m chart and wait for a bullish CHoCH before entering—combining HTF targets with LTF stop precision.'
         }
       ],
+      workedExample: '4H XAU/USD is bullish pulling into $2,625 support. On 15M, price prints a bullish CHoCH at $2,627. Entry $2,627, SL $2,622 ($5 stop instead of $15 4H stop), targeting 4H high $2,652 (+5R).',
+      failureCase: 'Buying a 5M bullish CHoCH directly beneath a major 4H resistance ceiling—price stalls immediately at the HTF wall.',
       rules: [
         'Never take an LTF trade directly into an opposing HTF S/R wall.',
         'Keep your HTF bias clear before looking for LTF triggers.'
       ],
       pitfalls: [
         'Flip-flopping bias every 5 minutes based on micro-candles.',
-        'Using 6 different timeframes and getting analysis paralysis.'
+        'Using 6 different timeframes and suffering analysis paralysis.'
       ],
       labPreset: { scenarioId: 'spy_channel', indicators: ['EMA20', 'EMA50', 'SR'] },
       quiz: [
         {
           q: 'In a top-down workflow, what is the Higher Timeframe (HTF) used for?',
-          options: ['Dominant trend bias and major S/R levels', 'Micro-second scalping entries', 'Changing account currency'],
+          options: ['Dominant trend bias and major S/R targets', 'Calculating tick-level spread', 'Placing 1-minute scalp stops'],
           answerIdx: 0,
           explanation: 'HTF sets the directional roadmap and major liquidity targets.'
         },
         {
           q: 'What is the main advantage of dropping to an LTF trigger at an HTF zone?',
-          options: ['Tighter structural stop-loss and higher R:R', 'Zero risk of loss', 'Guaranteed 100% win rate'],
+          options: ['Tighter structural stop-loss and improved reward-to-risk', 'Eliminating losing streaks', 'Avoiding spread costs'],
           answerIdx: 0,
           explanation: 'Entering on an LTF confirmation at an HTF level compresses stop distance while targeting HTF swings.'
         },
         {
           q: 'What causes analysis paralysis in MTF trading?',
-          options: ['Checking too many conflicting timeframes without assigned roles', 'Using 2–3 structured timeframes', 'Writing a pre-market plan'],
+          options: ['Checking too many conflicting timeframes without assigned roles', 'Assigning Bias / Setup / Trigger roles to 3 timeframes', 'Writing a pre-market plan'],
           answerIdx: 0,
-          explanation: 'Assigning clear roles (Bias / Setup / Trigger) to 3 timeframes keeps decisions crisp.'
+          explanation: 'Assigning clear roles to 3 timeframes keeps decisions crisp.'
         }
       ]
     },
     {
-      id: 'L16',
-      tier: 4,
-      tierLabel: 'Advanced',
+      id: 'L16', tier: 4, tierLabel: 'Advanced',
       title: 'Macro Catalysts, Correlations & Trading Sessions',
-      duration: '9 min',
-      diagramType: 'sessions_flow',
+      duration: '9 min', diagramType: 'sessions_flow',
       summary: 'Time your execution around London/NY liquidity windows, respect CPI/FOMC event risk, and avoid hidden correlation traps.',
       sections: [
         {
@@ -802,53 +784,52 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Hidden Correlation Risk',
-          body: 'Opening simultaneous longs in BTC, ETH, NVDA, and QQQ is not 4 independent 1% bets—they often move as one correlated risk-on trade. If tech/macro sells off, all four stop out together for a -4% hit.'
+          body: 'Opening simultaneous longs in XAU/USD, EUR/USD, and GBP/USD against USD is not 3 independent 1% bets—if the US Dollar spikes, all three stop out together for a -3% hit.'
         }
       ],
+      workedExample: 'Before US CPI at 08:30 EST, XAU/USD spread widens from $0.35 to $1.50+. Standing aside until 08:45 lets the initial spike settle and reveals the true directional structure.',
+      failureCase: 'Holding a tight $4 Gold stop through FOMC—slippage fills your stop $12 worse than planned, turning a -1R loss into -3R.',
       rules: [
-        'Cap total correlated portfolio exposure (e.g., max 2%–3% combined across correlated assets).',
+        'Cap total correlated portfolio exposure (max 2%–3% combined across USD-correlated pairs).',
         'Check the economic calendar (CPI, NFP, FOMC) before holding tight-stop positions.'
       ],
       pitfalls: [
-        'Taking 5 simultaneous trades on correlated pairs thinking you are diversified.',
-        'Trading low-volume mid-day lunch chop where fakeouts dominate.'
+        'Taking 4 simultaneous USD-short trades thinking you are diversified.',
+        'Trading low-volume mid-day chop where fakeouts dominate.'
       ],
-      labPreset: { scenarioId: 'eurusd_sweep', indicators: ['EMA20', 'MACD'] },
+      labPreset: { scenarioId: 'xau_cpi', indicators: ['EMA20', 'MACD'] },
       quiz: [
         {
-          q: 'Why is holding 4 simultaneous 1%-risk longs in highly correlated tech/crypto assets risky?',
-          options: ['They can all stop out together, creating a 4% correlated loss', 'It reduces commission', 'Correlations never affect price'],
+          q: 'Why is holding 3 simultaneous 1%-risk longs in XAU/USD, EUR/USD, and GBP/USD risky?',
+          options: ['A sharp USD rally can stop all three out together for a 3% correlated loss', 'It reduces broker margin requirements', 'FX and Gold never correlate'],
           answerIdx: 0,
-          explanation: 'High correlation turns separate positions into a single concentrated bet.'
+          explanation: 'High correlation turns separate USD-short positions into a single concentrated bet.'
         },
         {
-          q: 'When do institutional volume and directional expansion typically peak for US/FX markets?',
-          options: ['New York open & London/NY overlap', 'Late Friday afternoon', 'Sunday midnight'],
+          q: 'When do institutional volume and directional expansion typically peak for FX and Gold?',
+          options: ['London / New York session overlap', 'Late Friday afternoon', 'Sunday Asian open'],
           answerIdx: 0,
           explanation: 'The London/NY overlap concentrates global liquidity and macro order flow.'
         },
         {
-          q: 'How should a trader handle major scheduled catalysts like FOMC or CPI?',
-          options: ['Reduce size or stand aside until post-release volatility settles', 'Increase leverage 10x right before the print', 'Delete stop-losses'],
+          q: 'How should a disciplined trader handle major scheduled catalysts like FOMC or CPI?',
+          options: ['Reduce size or stand aside until post-release volatility settles', 'Widen leverage right before the print', 'Remove stop-losses temporarily'],
           answerIdx: 0,
           explanation: 'News spikes widen spreads and cause severe slippage across stops.'
         }
       ]
     },
 
-    // ---------------- TIER 5: MASTER ----------------
+    // ---------------- TIER 5: SYSTEMS & EXECUTION ----------------
     {
-      id: 'L17',
-      tier: 5,
-      tierLabel: 'Master',
+      id: 'L17', tier: 5, tierLabel: 'Systems & Execution',
       title: 'Building an A+ Trading Playbook',
-      duration: '10 min',
-      diagramType: 'playbook_system',
-      summary: 'Codify 2–3 repeatable A+ setups with exact entry criteria, invalidation rules, and grading rubrics so every trade is measurable.',
+      duration: '10 min', diagramType: 'playbook_system',
+      summary: 'Codify 2–3 repeatable setups with exact entry criteria, invalidation rules, and process grading.',
       sections: [
         {
           heading: 'From Discretionary Guessing to a Playbook',
-          body: 'Elite traders do not trade "everything that moves". They specialize in 2–3 well-defined setups (e.g., EMA 20 Pullback, Liquidity Sweep Reclaim, Volatility Squeeze Breakout) with written checklists.',
+          body: 'Consistent operators do not trade "everything that moves". They specialize in 2–3 well-defined setups (e.g., EMA 20 Pullback, Liquidity Sweep Reclaim, Volatility Squeeze Breakout) with written checklists.',
           bullets: [
             'Context: What market regime does this setup require?',
             'Trigger: What exact candle/structure event gets you in?',
@@ -857,47 +838,46 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Grading Execution Separately From Outcome',
-          body: 'A Grade-A trade can still lose (variance), and a Grade-C FOMO trade can accidentally make money (luck). Grade your process A/B/C independently of P&L.'
+          body: 'A Grade-A+ trade can still lose (variance), and a Grade-F FOMO trade can accidentally make money (luck). Grade your process A+ through F independently of P&L.'
         }
       ],
+      workedExample: 'You risk 1%, set SL before entry, document an EMA Pullback thesis, and exit cleanly at SL for -$1,000 (-1R). Outcome: Loss. Execution Grade: A+ (100% Discipline).',
+      failureCase: 'Scoring a lucky +2R FOMO trade as "good" encourages repeating oversized impulse entries until a -4R loss wipes out weeks of work.',
       rules: [
         'Require at least 3 of 4 checklist items before entering any trade.',
-        'Tag every trade in your Journal with its exact Setup and Execution Grade.'
+        'Grade process and rule adherence—never P&L.'
       ],
       pitfalls: [
-        'Rewarding yourself for a lucky FOMO win—it reinforces bad habits that blow up later.',
-        'Constantly changing strategies after 2 normal losses.'
+        'Rewarding yourself for a lucky FOMO win.',
+        'Abandoning a playbook after 2 normal losses.'
       ],
       labPreset: { scenarioId: 'nvda_pullback', indicators: ['EMA20', 'EMA50', 'SR'] },
       quiz: [
         {
-          q: 'Why must Execution Grade (A/B/C) be tracked separately from Dollar P&L?',
-          options: ['Good process can lose due to variance, and bad process can win by luck', 'P&L does not matter over 1,000 trades', 'Grades are only for beginners'],
+          q: 'Why must Execution Grade (A+ to F) be scored separately from Dollar P&L?',
+          options: ['Good process can lose due to variance, and bad process can win by luck', 'P&L is irrelevant over 500 trades', 'Grading only applies to losing trades'],
           answerIdx: 0,
           explanation: 'Separating process from short-term outcome prevents reinforcing lucky bad habits.'
         },
         {
-          q: 'How many core setups do most consistent master traders focus on?',
-          options: ['2 to 3 deeply mastered setups', '25 unrelated setups simultaneously', 'None—pure intuition'],
+          q: 'How many core setups do most consistent operators focus on?',
+          options: ['2 to 3 deeply mastered setups', '15–20 unrelated setups simultaneously', 'Zero—pure intuition'],
           answerIdx: 0,
           explanation: 'Depth and repetition in 2–3 setups builds reliable pattern recognition and clean data.'
         },
         {
-          q: 'What happens when a market is NOT in your playbook’s required regime?',
-          options: ['Sitting in cash is the highest-EV decision', 'Force trades anyway to stay busy', 'Double your risk'],
+          q: 'What should you do when price action is NOT in your playbook’s required regime?',
+          options: ['Sitting in cash is the highest-EV decision', 'Trade half-size anyway to stay active', 'Switch timeframes until something looks tradable'],
           answerIdx: 0,
           explanation: 'Edge only exists in specific regimes; cash is an active position.'
         }
       ]
     },
     {
-      id: 'L18',
-      tier: 5,
-      tierLabel: 'Master',
+      id: 'L18', tier: 5, tierLabel: 'Systems & Execution',
       title: 'Trading Psychology, Tilt & Circuit Breakers',
-      duration: '10 min',
-      diagramType: 'psychology_loop',
-      summary: 'Defeat FOMO, revenge trading, and overconfidence using pre-committed rules and emotional state tagging.',
+      duration: '10 min', diagramType: 'psychology_loop',
+      summary: 'Defeat FOMO, revenge trading, and overconfidence using pre-committed rules and honest emotional tagging.',
       sections: [
         {
           heading: 'The Tilt Spiral',
@@ -905,16 +885,18 @@ window.Meridian.Curriculum = (function () {
           bullets: [
             'FOMO: Chasing an extended move because you feel left behind.',
             'Revenge: Trading immediately after a loss to "erase" the red number.',
-            'Euphoria: Sizing up recklessly after a big winning streak.'
+            'Euphoria: Sizing up recklessly after a winning streak.'
           ]
         },
         {
           heading: 'Engineering Discipline Externally',
-          body: 'Willpower fails under stress. Use hard rules: 2 consecutive losses = mandatory 30-minute walk; -3R daily loss = platform locked until tomorrow; tag your emotional state before every entry.'
+          body: 'Willpower fails under stress. Use hard rules: 2 consecutive losses = mandatory 30-minute break; -3R daily loss = platform locked until tomorrow; tag your emotional state honestly before every entry.'
         }
       ],
+      workedExample: 'You take two -1R losses in the morning (-2R). Instead of doubling size to 2% to "make it back," you trigger your mandatory 30-minute walk rule and protect the rest of your week.',
+      failureCase: 'Allowing "just one more trade" after hitting your -3R daily limit—statistics across retail journals show post-limit trades carry sharply negative expectancy.',
       rules: [
-        'Never trade when tagged as FOMO, Revenge, Bored, or Exhausted.',
+        'Never trade when tagged as FOMO, Revenge, or Anxious.',
         'Step away for the day after hitting your -3R daily circuit breaker.'
       ],
       pitfalls: [
@@ -925,31 +907,28 @@ window.Meridian.Curriculum = (function () {
       quiz: [
         {
           q: 'What is the most effective defense against a Tilt / Revenge trading spiral?',
-          options: ['Pre-committed hard daily loss circuit breakers', 'Staring harder at the 1-minute chart', 'Doubling size to recover quickly'],
+          options: ['Pre-committed hard daily loss circuit breakers', 'Dropping down to the 1-minute chart for faster recovery', 'Increasing risk per trade to recover in one win'],
           answerIdx: 0,
           explanation: 'Automatic stop-trading rules remove decision-making when emotion impairs judgment.'
         },
         {
-          q: 'Why do traders often blow up right after a big winning streak?',
-          options: ['Overconfidence leads to abandoning position-sizing limits', 'Markets stop moving', 'Commissions double'],
+          q: 'Why do traders often suffer large drawdowns right after a winning streak?',
+          options: ['Overconfidence leads to abandoning position-sizing limits', 'Markets stop respecting support and resistance', 'Spreads widen for profitable accounts'],
           answerIdx: 0,
           explanation: 'Euphoria breeds sloppiness and oversized risk right before a normal regime shift.'
         },
         {
-          q: 'What should you do when you miss an A+ entry and price has already run 2R?',
-          options: ['Let it go and wait for the next pullback or setup', 'Market buy immediately at the top', 'Short it out of spite'],
+          q: 'What is the disciplined response when you miss an A+ entry and price has already run +2R?',
+          options: ['Let it go and wait for the next pullback or setup', 'Enter at market with a wider stop', 'Fade the move immediately'],
           answerIdx: 0,
-          explanation: 'There is always another trade; chasing ruins R:R and feeds FOMO.'
+          explanation: 'There is always another setup; chasing ruins R:R and feeds FOMO.'
         }
       ]
     },
     {
-      id: 'L19',
-      tier: 5,
-      tierLabel: 'Master',
+      id: 'L19', tier: 5, tierLabel: 'Systems & Execution',
       title: 'Variance, Losing Streaks & Risk of Ruin',
-      duration: '10 min',
-      diagramType: 'monte_carlo',
+      duration: '10 min', diagramType: 'monte_carlo',
       summary: 'Even a +0.4R edge experiences 6–8 loss streaks over 100 trades. Use Monte Carlo thinking to survive variance.',
       sections: [
         {
@@ -962,84 +941,85 @@ window.Meridian.Curriculum = (function () {
         },
         {
           heading: 'Monte Carlo Stress Testing',
-          body: 'Before trusting any strategy with real capital, simulate 100+ randomized sequences of its win rate and R:R in the Risk & Edge Tools tab to see your 10th-percentile worst-case drawdown.'
+          body: 'Before trusting any strategy with real capital, simulate 100+ randomized sequences of its win rate and R:R in the Risk & Edge Tools tab to inspect your 10th-percentile worst-case drawdown.'
         }
       ],
+      workedExample: '45% Win Rate, 2:1 R:R (+0.35R expectancy). At 1% risk, 10th-percentile drawdown in Monte Carlo stays around 12%; at 4% risk, 10th-percentile drawdown exceeds 40%.',
+      failureCase: 'Abandoning a validated +0.35R strategy after 6 consecutive losses—right before the positive expectancy mean-reverts.',
       rules: [
-        'Size your risk per trade so your 10th-percentile Monte Carlo drawdown stays under 15%–20%.',
-        'Never abandon a validated edge just because of a normal 4-trade losing streak.'
+        'Size risk per trade so your 10th-percentile Monte Carlo drawdown stays under 15%–20%.',
+        'Never abandon a validated edge because of a normal statistical losing streak.'
       ],
       pitfalls: [
         'Assuming backtested average returns happen smoothly in a straight line.',
-        'Using Kelly Criterion at full leverage (Full Kelly has brutal drawdowns; use Quarter-Kelly or 0.5%–1.5%).'
+        'Using Full Kelly sizing (use 0.5%–1.5% fixed fractional instead).'
       ],
       labPreset: { scenarioId: 'btc_breakout', indicators: ['BB', 'RSI'] },
       quiz: [
         {
           q: 'Over 100 trades with a 50% win rate, how likely is a streak of 5+ consecutive losses?',
-          options: ['Almost impossible (<1%)', 'Very common (>80% chance over 100 trials)', 'Impossible if using EMAs'],
+          options: ['Under 5% chance', 'Very common (>80% chance over 100 trials)', 'Impossible with a positive profit factor'],
           answerIdx: 1,
-          explanation: 'Random clustering guarantees multi-loss streaks even in coin-flip or positive-EV systems.'
+          explanation: 'Random clustering guarantees multi-loss streaks even in positive-EV systems.'
         },
         {
-          q: 'What does Monte Carlo simulation reveal that a simple average expectancy hides?',
-          options: ['The range of drawdowns and losing streaks caused by trade-order randomness', 'Exact future prices', 'Broker tax rates'],
+          q: 'What does Monte Carlo simulation reveal that average expectancy hides?',
+          options: ['The range of drawdowns and losing streaks caused by trade-order randomness', 'Exact future market prices', 'Optimal indicator periods'],
           answerIdx: 0,
           explanation: 'Shuffling trade order exposes worst-case drawdown paths.'
         },
         {
           q: 'Why do professionals rarely trade Full Kelly sizing?',
-          options: ['Full Kelly produces massive, psychologically unlivable drawdowns', 'Kelly only works in blackjack', 'It requires 0% win rate'],
+          options: ['Full Kelly produces massive, psychologically unlivable drawdowns', 'Kelly only applies to options', 'It requires a 90% win rate'],
           answerIdx: 0,
-          explanation: 'Fractional Kelly (or 0.5%–1.5% fixed risk) captures most growth with far smoother equity curves.'
+          explanation: 'Fractional sizing (0.5%–1.5% risk) captures steady growth with far smoother equity curves.'
         }
       ]
     },
     {
-      id: 'L20',
-      tier: 5,
-      tierLabel: 'Master',
+      id: 'L20', tier: 5, tierLabel: 'Systems & Execution',
       title: 'Execution Auditing & Compounding Your Edge',
-      duration: '11 min',
-      diagramType: 'audit_loop',
+      duration: '11 min', diagramType: 'audit_loop',
       summary: 'Run weekly journal reviews: isolate your highest-expectancy setups, cut emotional leaks, and scale capital systematically.',
       sections: [
         {
           heading: 'Your Journal Is Your Proprietary Edge',
-          body: 'Most traders lose money not because they lack a good setup, but because 20% of their impulsive trades erase 80% of their disciplined profits. Auditing your journal by Setup and Emotion exposes those leaks in minutes.'
+          body: 'Most traders lose money not because they lack a good setup, but because 20% of their impulsive trades erase 80% of their disciplined profits. Auditing your journal by Setup, Emotion, and Discipline Score exposes those leaks.'
         },
         {
-          heading: 'The Quarterly Scaling Protocol',
-          body: 'Only scale dollar risk up after completing 30+ Grade-A/B trades with positive expectancy and controlled drawdown. Scale down by 50% during any drawdown exceeding 10% until equity recovers.'
+          heading: 'The Scaling Protocol',
+          body: 'Only scale dollar risk up after completing 30+ Grade-A/B trades with positive expectancy and controlled drawdown. Halve risk during any drawdown exceeding 10% until equity recovers.'
         }
       ],
+      workedExample: 'Journal audit shows EMA Pullbacks earned +14R across 18 trades, while Impulse/FOMO trades lost -9R across 7 trades. Eliminating FOMO trades alone doubles net return.',
+      failureCase: 'Skipping journal reviews during losing weeks (avoidance bias)—the exact moments when auditing mistakes is most valuable.',
       rules: [
-        'Review your Trade Journal every weekend: cut your worst-performing setup or emotion tag.',
-        'Scale risk up slowly after proven consistency; cut risk immediately during drawdowns.'
+        'Review your Trade Journal every weekend: eliminate your worst-performing setup or emotion tag.',
+        'Scale risk up slowly after 30+ disciplined trades; cut risk in half during drawdowns > 10%.'
       ],
       pitfalls: [
-        'Ignoring journal reviews when losing (avoidance bias).',
-        'Scaling up 3x overnight after one lucky week.'
+        'Ignoring journal reviews during drawdowns.',
+        'Doubling position size overnight after one lucky week.'
       ],
       labPreset: { scenarioId: 'spy_channel', indicators: ['EMA20', 'EMA50', 'MACD'] },
       quiz: [
         {
-          q: 'What is usually the fastest way for an intermediate trader to become profitable?',
-          options: ['Eliminating their worst emotional/impulsive trades (FOMO/Revenge)', 'Adding 5 more indicators', 'Switching timeframes every day'],
+          q: 'What is usually the fastest way for a developing trader to turn net-positive?',
+          options: ['Eliminating their worst emotional/impulsive trades (FOMO/Revenge)', 'Adding 4 more indicators to the chart', 'Switching to a 1-minute timeframe'],
           answerIdx: 0,
           explanation: 'Removing negative-EV impulse trades immediately boosts net expectancy.'
         },
         {
-          q: 'When should you scale your dollar risk per trade upward?',
-          options: ['After a sample of 30+ disciplined trades showing positive expectancy', 'After 1 big win', 'During a 15% drawdown to recover faster'],
+          q: 'When should you scale your risk per trade upward?',
+          options: ['After a sample of 30+ disciplined trades showing positive expectancy', 'After 2 consecutive winning trades', 'During a 15% drawdown to recover faster'],
           answerIdx: 0,
           explanation: 'Scale into strength backed by a statistically meaningful sample.'
         },
         {
-          q: 'What should you do during a drawdown > 10%?',
-          options: ['Temporarily halve your risk per trade until you regain rhythm', 'Double your risk per trade', 'Stop using stop-losses'],
+          q: 'What is the disciplined response during a drawdown exceeding 10%?',
+          options: ['Temporarily halve your risk per trade until execution stabilizes', 'Double risk per trade to recover quickly', 'Remove stop-losses on strong convictions'],
           answerIdx: 0,
-          explanation: 'De-risking protects capital and confidence until execution stabilizes.'
+          explanation: 'De-risking protects capital and confidence until rhythm returns.'
         }
       ]
     }

@@ -85,17 +85,27 @@
       <div class="sidebar-footer">
         <div class="xp-card">
           <div class="xp-card-top">
-            <span id="sidebar-rank-name" class="xp-rank">Tier 1 · Apprentice</span>
+            <span id="sidebar-rank-name" class="xp-rank">Level 1 · Apprentice</span>
             <span id="sidebar-xp-val" class="mono muted">0 XP</span>
           </div>
           <div class="progress-track" aria-label="Rank XP progress">
             <div id="sidebar-xp-bar" class="progress-fill" style="width: 0%"></div>
           </div>
-          <div id="sidebar-xp-next" class="xp-next muted">Next rank in 250 XP</div>
+          <div id="sidebar-xp-next" class="xp-next muted">Next: Chartist (250 XP)</div>
         </div>
 
-        <button id="btn-reset-demo" class="btn btn-ghost btn-sm btn-full" title="Reset paper account, lessons, and journal to default demo state">
-          Reset Demo Data
+        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
+          <button id="btn-export-backup" class="btn btn-ghost btn-sm" title="Download progress & journal JSON backup">Export</button>
+          <button id="btn-import-backup" class="btn btn-ghost btn-sm" title="Restore progress from JSON backup">Import</button>
+          <input id="backup-import-input" type="file" accept=".json,application/json" class="hidden" />
+        </div>
+
+        <button id="btn-toggle-demo" class="btn btn-sm btn-full" title="Explore pre-loaded demo stats or return to your clean personal account">
+          Explore Demo Account
+        </button>
+
+        <button id="btn-reset-demo" class="btn btn-ghost btn-sm btn-full" title="Reset personal account and re-open onboarding">
+          Reset Account
         </button>
       </div>
     </aside>
@@ -109,7 +119,8 @@
             <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
 
-          <div id="market-tape" class="market-tape" aria-label="Simulated live market ticker">
+          <span class="badge badge-neutral mono" style="font-size:10px; flex-shrink:0;" title="Simulated market prices for educational practice">SIMULATED</span>
+          <div id="market-tape" class="market-tape" aria-label="Simulated market ticker">
             <!-- Populated by app.js -->
           </div>
         </div>
@@ -129,6 +140,12 @@
           </button>
         </div>
       </header>
+
+      <!-- Demo Account Banner -->
+      <div id="demo-banner" class="demo-banner hidden">
+        <span><strong>Demo Account Mode:</strong> Viewing sample trades &amp; stats. Your personal progress is safely preserved.</span>
+        <button id="btn-exit-demo" class="btn btn-sm btn-primary">Return to My Account</button>
+      </div>
 
       <!-- Active View Container -->
       <main id="app-main" class="app-main" tabindex="-1">

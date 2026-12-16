@@ -1,34 +1,25 @@
 # MERIDIAN — Trading Mastery & Execution Terminal
 
-An interactive, zero-dependency trading education and paper-trading web application designed to take traders from **Beginner** market mechanics to **Master** statistical edge and risk execution.
+**Make your mistakes with virtual money.**
+Learn how markets work, practice trading on interactive charts, and discover the mistakes holding you back. Build your skills through structured lessons, realistic simulations, and personalized performance reviews.
 
-## Features
+**Learn. Practice. Review. Improve.**
 
-1. **Overview Dashboard**: Mastery rank progress ring, 6-KPI performance strip (Equity, Net P&L, Win Rate, Profit Factor, Expectancy in R, Discipline Score), Equity Curve canvas, and Next Recommended Lesson.
-2. **Trading Mastery Academy (20 Lessons, 5 Tiers)**:
-   - **Tier 1 (Beginner)**: Order Mechanics, Candlesticks, Market Structure (BOS/CHoCH), S/R Flips.
-   - **Tier 2 (Developing)**: EMAs, Volume & RSI Divergence, ATR & Bollinger Squeezes, Chart Patterns & Traps.
-   - **Tier 3 (Intermediate)**: Drawdown Asymmetry, R-Multiples & Expectancy, Dynamic Position Sizing, Structural Stops.
-   - **Tier 4 (Advanced)**: Liquidity Pools & Stop Sweeps, Order Blocks & FVGs, Multi-Timeframe Execution, Macro & Sessions.
-   - **Tier 5 (Master)**: Trading Playbooks, Psychology & Tilt Circuit Breakers, Variance & Risk of Ruin, Execution Auditing.
-   - Each lesson includes custom SVG concept diagrams, actionable rules, common traps, a 3-question Mastery Check quiz, and a **"Practice This Concept in Trading Lab"** launcher.
-3. **Interactive Trading Lab**: Bar-by-bar OHLCV market replay across 5 curated scenarios (plus randomized market generation), technical overlays (`EMA 20/50/200`, `Bollinger Bands`, `S/R Zones`, `RSI`, `MACD`), dynamic risk-based position sizing, live SL/TP simulation, and automatic Trade Journal logging.
-4. **Risk & Edge Tools**: Position Size & Fee Calculator, Interactive Win-Rate × R:R Expectancy Heatmap, and a 100-Path × 100-Trade Monte Carlo Variance Simulator.
-5. **Trade Journal & Execution Audit**: Filterable trade ledger, Setup & Emotion analytics, manual `+ Log Trade` modal, and CSV export.
-6. **Pattern Drills**: 12 interactive chart-reading drills (`LONG` / `SHORT` / `WAIT`) with bar-by-bar future reveal and institutional explanations.
+## What's Inside (v2.0)
 
-## Keyboard Shortcuts
-
-- `1` – `6`: Switch between Overview, Academy, Trading Lab, Risk & Edge, Trade Journal, and Pattern Drills.
-- `Space`: Step +1 bar forward when in the Trading Lab.
-- `Esc`: Close open modals or mobile navigation drawer.
+- **Clean Onboarding & Demo Mode**: Every new user starts with 0 XP, 0 trades, and their chosen virtual balance—or can toggle **Explore Demo Account** at any time without losing personal progress.
+- **Today's Training & 6-Skill Assessment**: Daily training missions, personalized skill breakdown, and a live **Behavioral Trading Coach** that audits post-loss sizing, missing theses, and emotional leaks.
+- **Trading Academy (20 Lessons, 5 Levels)**: Includes custom SVG diagrams, concrete Worked Examples, When This Concept Fails callouts, scenario-based quizzes, and 1-click **Practice This Concept in Trading Lab**.
+- **Blind Pattern Drills (18 Curated + Procedural Generator)**: 3 difficulty modes (`Beginner Guided`, `Intermediate Blind`, `Advanced Execution Plan`) with separated first-attempt vs. revision accuracy.
+- **Interactive Trading Lab**: 10 synthetic multi-regime scenarios (including 3 `XAU/USD` Gold sessions), Blind Mode, Market & Pending Limit orders, Forex/Gold Lot sizing, spread & commission deduction, interactive H-Line drawing, Full-Screen chart mode, and a **Prop Firm Challenge** tracker (`$10k–$200k`).
+- **8-Factor Discipline Grading**: Every closed trade triggers a Post-Trade Review scoring process adherence (`0–100%`, `A+`–`F`) independently of P&L.
+- **Risk & Edge Tools**: Position Size Calculator, Expectancy Heatmap, and 100-Path Monte Carlo Simulator.
+- **JSON Backup & Restore**: Export and import your full progress anytime.
 
 ## Running Locally
-
-Because this app uses zero build steps, serve the directory with Python:
 
 ```bash
 python -m http.server 8765
 ```
 
-Then open `http://localhost:8765` in your browser.
+Open `http://localhost:8765` in your browser.

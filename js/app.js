@@ -4,11 +4,11 @@ window.Meridian.App = (function () {
   let currentView = 'dashboard';
 
   const TAPE_ASSETS = [
+    { symbol: 'XAU/USD', price: 2658.40, decimals: 2, chg: 0.74 },
+    { symbol: 'EUR/USD', price: 1.0542, decimals: 4, chg: -0.22 },
     { symbol: 'BTC/USD', price: 92480.0, decimals: 2, chg: 1.84 },
     { symbol: 'NVDA', price: 141.25, decimals: 2, chg: 2.31 },
-    { symbol: 'EUR/USD', price: 1.0542, decimals: 4, chg: -0.22 },
-    { symbol: 'SPY', price: 604.80, decimals: 2, chg: 0.56 },
-    { symbol: 'XAU/USD', price: 2658.40, decimals: 2, chg: 0.74 }
+    { symbol: 'SPY', price: 604.80, decimals: 2, chg: 0.56 }
   ];
 
   function renderTape() {
@@ -39,7 +39,9 @@ window.Meridian.App = (function () {
   }
 
   function updateChromeStats() {
+    const state = window.Meridian.Store.getState();
     const stats = window.Meridian.Store.getStats();
+
     const eqEl = document.getElementById('topbar-equity');
     if (eqEl) eqEl.textContent = '$' + stats.equity.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 });
 
@@ -47,7 +49,7 @@ window.Meridian.App = (function () {
     if (rankEl) rankEl.textContent = stats.currentRank.name;
 
     const sideRank = document.getElementById('sidebar-rank-name');
-    if (sideRank) sideRank.textContent = `Tier ${stats.currentRank.tier} · ${stats.currentRank.name}`;
+    if (sideRank) sideRank.textContent = `Level ${stats.currentRank.tier} · ${stats.currentRank.name}`;
 
     const sideXp = document.getElementById('sidebar-xp-val');
     if (sideXp) sideXp.textContent = `${stats.xp} XP`;
@@ -59,7 +61,14 @@ window.Meridian.App = (function () {
     if (sideNext) {
       sideNext.textContent = stats.nextRank
         ? `Next: ${stats.nextRank.name} (${stats.nextRank.minXp - stats.xp} XP)`
-        : 'Master Operator Unlocked';
+        : 'Highest Rank Unlocked';
+    }
+
+    const demoBanner = document.getElementById('demo-banner');
+    const demoBtn = document.getElementById('btn-toggle-demo');
+    if (demoBanner) demoBanner.classList.toggle('hidden', state.mode !== 'demo');
+    if (demoBtn) {
+      demoBtn.textContent = state.mode === 'demo' ? 'Return to My Account' : 'Explore Demo Account';
     }
   }
 
@@ -92,6 +101,90 @@ window.Meridian.App = (function () {
     if (sb) sb.classList.remove('open');
     if (bd) bd.classList.remove('open');
     if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function openOnboardingModal() {
+    const modalRoot = document.getElementById('modal-root');
+    if (!modalRoot) return;
+    modalRoot.classList.remove('hidden');
+    modalRoot.innerHTML = `
+      <div class="modal-card" style="max-width:580px;">
+        <div style="margin-bottom:14px;">
+          <span class="badge badge-accent">WELCOME TO MERIDIAN</span>
+          <h2 style="font-size:22px; margin-top:8px;">Make your mistakes with virtual money.</h2>
+          <p class="muted" style="margin-top:4px; font-size:13.5px;">
+            Learn. Practice. Review. Improve. Every new account starts with <strong>0 XP</strong>, a clean journal, and your chosen virtual capital.
+          </p>
+        </div>
+
+        <form id="onboarding-form" style="display:flex; flex-direction:column; gap:12px;">
+          <div class="grid-equal-2">
+            <div class="field">
+              <label class="field-label" for="ob-name">Your Name</label>
+              <input id="ob-name" name="name" class="input" type="text" value="Trader" required />
+            </div>
+            <div class="field">
+              <label class="field-label" for="ob-level">Experience Level</label>
+              <select id="ob-level" name="level" class="select">
+                <option value="beginner">Complete Beginner</option>
+                <option value="some">Some Trading Experience</option>
+                <option value="intermediate">Intermediate Trader</option>
+                <option value="advanced">Advanced Trader</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="ob-market">Preferred Market</label>
+              <select id="ob-market" name="market" class="select">
+                <option value="xau_london">XAU/USD (Gold)</option>
+                <option value="eurusd_sweep">EUR/USD (Forex)</option>
+                <option value="btc_breakout">BTC/USD (Crypto)</option>
+                <option value="nvda_pullback">US Equities (NVDA / SPY)</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="ob-balance">Starting Virtual Balance</label>
+              <select id="ob-balance" name="startingBalance" class="select mono">
+                <option value="10000">$10,000</option>
+                <option value="25000">$25,000</option>
+                <option value="50000">$50,000</option>
+                <option value="100000" selected>$100,000</option>
+              </select>
+            </div>
+          </div>
+
+          <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:10px; margin-top:8px; padding-top:12px; border-top:1px solid var(--border-subtle);">
+            <button type="button" class="btn btn-ghost" id="ob-demo-btn">Explore Demo Account</button>
+            <button type="submit" class="btn btn-primary">Start My Clean Account →</button>
+          </div>
+        </form>
+      </div>
+    `;
+
+    const close = () => {
+      modalRoot.classList.add('hidden');
+      modalRoot.innerHTML = '';
+    };
+
+    document.getElementById('ob-demo-btn').addEventListener('click', () => {
+      window.Meridian.Store.enterDemoMode();
+      close();
+      toast('Loaded Demo Account with sample trades & stats.', 'bull');
+      navigate('dashboard');
+    });
+
+    document.getElementById('onboarding-form').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const fd = new FormData(e.target);
+      window.Meridian.Store.completeOnboarding({
+        name: fd.get('name'),
+        level: fd.get('level'),
+        market: fd.get('market'),
+        startingBalance: Number(fd.get('startingBalance'))
+      });
+      close();
+      toast('Clean personal account created! Start Today\'s Training.', 'bull');
+      navigate('dashboard');
+    });
   }
 
   function navigate(view, params) {
@@ -146,11 +239,61 @@ window.Meridian.App = (function () {
       navigate(currentView);
     });
 
-    document.getElementById('btn-reset-demo').addEventListener('click', () => {
-      Store.reset();
-      applyTheme(Store.getState().theme);
-      toast('Demo account, lessons, and journal reset to defaults.', 'bull');
+    document.getElementById('btn-toggle-demo').addEventListener('click', () => {
+      if (Store.getState().mode === 'demo') {
+        Store.exitDemoMode();
+        toast('Returned to your personal account.', 'bull');
+      } else {
+        Store.enterDemoMode();
+        toast('Switched to Demo Account.', 'bull');
+      }
       navigate(currentView);
+    });
+
+    document.getElementById('btn-exit-demo').addEventListener('click', () => {
+      Store.exitDemoMode();
+      toast('Returned to your personal account.', 'bull');
+      navigate(currentView);
+    });
+
+    document.getElementById('btn-reset-demo').addEventListener('click', () => {
+      Store.resetPersonalData();
+      applyTheme(Store.getState().theme);
+      toast('Account reset to clean slate.', 'bull');
+      navigate('dashboard');
+      openOnboardingModal();
+    });
+
+    document.getElementById('btn-export-backup').addEventListener('click', () => {
+      const json = Store.exportBackupJSON();
+      const blob = new Blob([json], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = 'meridian-backup.json';
+      a.click();
+      URL.revokeObjectURL(url);
+      toast('Exported MERIDIAN JSON backup.', 'bull');
+    });
+
+    const importInput = document.getElementById('backup-import-input');
+    document.getElementById('btn-import-backup').addEventListener('click', () => importInput.click());
+    importInput.addEventListener('change', (e) => {
+      const file = e.target.files[0];
+      if (!file) return;
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          Store.importBackupJSON(reader.result);
+          applyTheme(Store.getState().theme);
+          toast('Backup restored successfully!', 'bull');
+          navigate(currentView);
+        } catch (err) {
+          toast('Could not restore backup: invalid JSON format.', 'bear');
+        }
+      };
+      reader.readAsText(file);
+      importInput.value = '';
     });
 
     const menuBtn = document.getElementById('btn-mobile-menu');
@@ -166,7 +309,6 @@ window.Meridian.App = (function () {
       bd.addEventListener('click', closeMobileDrawer);
     }
 
-    // Global keyboard shortcuts (ignored inside inputs/selects/textareas)
     document.addEventListener('keydown', (e) => {
       const tag = document.activeElement ? document.activeElement.tagName : '';
       const isInput = ['INPUT', 'TEXTAREA', 'SELECT'].includes(tag) || (document.activeElement && document.activeElement.isContentEditable);
@@ -193,6 +335,9 @@ window.Meridian.App = (function () {
     });
 
     navigate('dashboard');
+    if (!state.onboarded) {
+      openOnboardingModal();
+    }
   }
 
   document.addEventListener('DOMContentLoaded', init);

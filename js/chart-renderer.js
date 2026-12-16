@@ -31,14 +31,18 @@ window.Meridian.Charts = (function () {
       this.decimals = 2;
       this.indicators = new Set();
       this.overlayPosition = null;
+      this.pendingOrder = null;
       this.previewOrder = null;
-      this.annotations = [];
+      this.userLines = [];
+      this.drawMode = false;
+      this._lastScale = null;
 
       this.viewCount = 72;
-      this.viewEnd = 0; // index of rightmost visible bar
+      this.viewEnd = 0;
       this.hoverIdx = null;
       this.hoverY = null;
       this.isDragging = false;
+      this.dragMoved = false;
       this.dragStartX = 0;
       this.dragStartEnd = 0;
 
@@ -59,6 +63,16 @@ window.Meridian.Charts = (function () {
       if (this._ro) this._ro.disconnect();
     }
 
+    setDrawMode(enabled) {
+      this.drawMode = Boolean(enabled);
+      this.canvas.style.cursor = this.drawMode ? 'cell' : 'crosshair';
+    }
+
+    clearUserLines() {
+      this.userLines = [];
+      this.render();
+    }
+
     _bindEvents() {
       const c = this.canvas;
       c.addEventListener('wheel', (e) => {
@@ -72,12 +86,15 @@ window.Meridian.Charts = (function () {
 
       c.addEventListener('mousedown', (e) => {
         this.isDragging = true;
+        this.dragMoved = false;
         this.dragStartX = e.clientX;
         this.dragStartEnd = this.viewEnd;
       });
 
       window.addEventListener('mousemove', (e) => {
         if (!this.isDragging) return;
+        if (Math.abs(e.clientX - this.dragStartX) > 4) this.dragMoved = true;
+        if (this.drawMode && !this.dragMoved) return;
         const rect = c.getBoundingClientRect();
         const plotW = Math.max(100, rect.width - 74);
         const pxPerBar = plotW / this.viewCount;
@@ -87,7 +104,17 @@ window.Meridian.Charts = (function () {
         this.render();
       });
 
-      window.addEventListener('mouseup', () => {
+      window.addEventListener('mouseup', (e) => {
+        if (this.isDragging && !this.dragMoved && this.drawMode && this._lastScale) {
+          const rect = c.getBoundingClientRect();
+          const y = e.clientY - rect.top;
+          const sc = this._lastScale;
+          if (y >= sc.padTop && y <= sc.padTop + sc.mainH) {
+            const price = sc.maxP - ((y - sc.padTop) / sc.mainH) * sc.pSpan;
+            this.userLines.push(+price.toFixed(this.decimals));
+            this.render();
+          }
+        }
         this.isDragging = false;
       });
 
@@ -145,8 +172,8 @@ window.Meridian.Charts = (function () {
         if (opts.decimals !== undefined) this.decimals = opts.decimals;
         if (opts.indicators) this.indicators = new Set(opts.indicators);
         if (opts.overlayPosition !== undefined) this.overlayPosition = opts.overlayPosition;
+        if (opts.pendingOrder !== undefined) this.pendingOrder = opts.pendingOrder;
         if (opts.previewOrder !== undefined) this.previewOrder = opts.previewOrder;
-        if (opts.annotations !== undefined) this.annotations = opts.annotations;
       }
       if (wasAtEnd) {
         this.viewEnd = Math.max(0, this.bars.length - 1);
@@ -160,9 +187,10 @@ window.Meridian.Charts = (function () {
       this.render();
     }
 
-    setPosition(pos, preview) {
+    setPosition(pos, preview, pending) {
       this.overlayPosition = pos || null;
       this.previewOrder = preview || null;
+      this.pendingOrder = pending || null;
       this.render();
     }
 
@@ -255,7 +283,7 @@ window.Meridian.Charts = (function () {
         }
       }
 
-      const activeLineRef = this.overlayPosition || this.previewOrder;
+      const activeLineRef = this.overlayPosition || this.pendingOrder || this.previewOrder;
       if (activeLineRef) {
         [activeLineRef.entry, activeLineRef.sl, activeLineRef.tp].forEach(p => {
           if (p && !isNaN(p)) {
@@ -269,13 +297,13 @@ window.Meridian.Charts = (function () {
       minP -= pPad;
       maxP += pPad;
       const pSpan = maxP - minP || 1;
+      this._lastScale = { padTop, mainH, minP, maxP, pSpan };
 
       const yOfPrice = (p) => padTop + (1 - (p - minP) / pSpan) * mainH;
       const stepX = plotW / n;
       const candleW = Math.max(2, Math.min(14, stepX * 0.66));
       const xOfLocal = (localIdx) => padLeft + (localIdx + 0.5) * stepX;
 
-      // Grid lines + Price Axis
       ctx.strokeStyle = C.grid;
       ctx.lineWidth = 1;
       ctx.font = '11px "JetBrains Mono", monospace';
@@ -291,7 +319,6 @@ window.Meridian.Charts = (function () {
         ctx.fillText(formatPrice(pVal, this.decimals), padLeft + plotW + 6, y + 4);
       }
 
-      // Support / Resistance zones
       if (srZones.length) {
         srZones.forEach(z => {
           if (z.price < minP || z.price > maxP) return;
@@ -308,9 +335,29 @@ window.Meridian.Charts = (function () {
         });
       }
 
-      // Position / Preview Risk & Reward shaded zones
-      const drawOrderOverlay = (ord, isPreview) => {
+      // User-drawn horizontal S/R lines
+      if (this.userLines.length) {
+        this.userLines.forEach(price => {
+          if (price < minP || price > maxP) return;
+          const ly = yOfPrice(price);
+          ctx.strokeStyle = C.info;
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([7, 3]);
+          ctx.beginPath();
+          ctx.moveTo(padLeft, ly);
+          ctx.lineTo(padLeft + plotW, ly);
+          ctx.stroke();
+          ctx.setLineDash([]);
+          ctx.fillStyle = C.info;
+          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.fillText('LINE ' + formatPrice(price, this.decimals), padLeft + 8, ly - 4);
+        });
+      }
+
+      const drawOrderOverlay = (ord, mode) => {
         if (!ord || !ord.entry) return;
+        const isPreview = mode === 'preview';
+        const isPending = mode === 'pending';
         const yEntry = yOfPrice(ord.entry);
         const ySL = ord.sl ? yOfPrice(ord.sl) : null;
         const yTP = ord.tp ? yOfPrice(ord.tp) : null;
@@ -343,15 +390,16 @@ window.Meridian.Charts = (function () {
           ctx.fillText(formatPrice(price, this.decimals), padLeft + plotW + 6, yVal + 3);
         };
 
-        drawPriceLine(yEntry, ord.entry, C.accent, isPreview ? 'EST ENTRY' : 'ENTRY');
+        const entryLbl = isPending ? 'LIMIT ' + ord.side : (isPreview ? 'EST ENTRY' : 'ENTRY');
+        drawPriceLine(yEntry, ord.entry, C.accent, entryLbl);
         if (ySL !== null) drawPriceLine(ySL, ord.sl, C.bear, 'SL');
         if (yTP !== null) drawPriceLine(yTP, ord.tp, C.bull, 'TP');
       };
 
-      if (this.overlayPosition) drawOrderOverlay(this.overlayPosition, false);
-      else if (this.previewOrder) drawOrderOverlay(this.previewOrder, true);
+      if (this.overlayPosition) drawOrderOverlay(this.overlayPosition, 'active');
+      else if (this.pendingOrder) drawOrderOverlay(this.pendingOrder, 'pending');
+      else if (this.previewOrder) drawOrderOverlay(this.previewOrder, 'preview');
 
-      // Volume Histogram (bottom 18% of main pane)
       const volMaxH = mainH * 0.18;
       for (let i = 0; i < n; i++) {
         const b = visible[i];
@@ -361,7 +409,6 @@ window.Meridian.Charts = (function () {
         ctx.fillRect(x - candleW / 2, padTop + mainH - vh, candleW, vh);
       }
 
-      // Bollinger Bands
       if (bb) {
         ctx.strokeStyle = 'rgba(56, 189, 248, 0.55)';
         ctx.lineWidth = 1.2;
@@ -380,7 +427,6 @@ window.Meridian.Charts = (function () {
         });
       }
 
-      // Candlesticks
       for (let i = 0; i < n; i++) {
         const b = visible[i];
         const x = xOfLocal(i);
@@ -404,7 +450,6 @@ window.Meridian.Charts = (function () {
         ctx.fillRect(x - candleW / 2, top, candleW, bodyH);
       }
 
-      // EMAs
       const drawLineSeries = (series, color) => {
         if (!series) return;
         ctx.strokeStyle = color;
@@ -426,7 +471,6 @@ window.Meridian.Charts = (function () {
       drawLineSeries(ema50, '#D9A036');
       drawLineSeries(ema200, '#A855F7');
 
-      // Current Close Price Tag
       const lastBar = visible[n - 1];
       const yLast = yOfPrice(lastBar.close);
       ctx.fillStyle = lastBar.close >= lastBar.open ? C.bull : C.bear;
@@ -435,7 +479,6 @@ window.Meridian.Charts = (function () {
       ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
       ctx.fillText(formatPrice(lastBar.close, this.decimals), padLeft + plotW + 6, yLast + 3.5);
 
-      // Lower Oscillator Pane (RSI or MACD)
       if (hasOsc) {
         const oscTop = padTop + mainH + oscGap;
         ctx.strokeStyle = C.grid;
@@ -521,7 +564,6 @@ window.Meridian.Charts = (function () {
         }
       }
 
-      // Time Labels on X axis
       ctx.fillStyle = C.text;
       ctx.font = '10px "JetBrains Mono", monospace';
       const labelStep = Math.max(1, Math.floor(n / 6));
@@ -530,7 +572,6 @@ window.Meridian.Charts = (function () {
         ctx.fillText(visible[i].time, Math.max(padLeft, x - 26), h - 6);
       }
 
-      // Crosshair
       if (this.hoverIdx !== null && this.hoverIdx >= startIdx && this.hoverIdx <= endIdx) {
         const localIdx = this.hoverIdx - startIdx;
         const cx = xOfLocal(localIdx);
@@ -574,7 +615,7 @@ window.Meridian.Charts = (function () {
     if (!points || points.length < 2) {
       ctx.fillStyle = C.text;
       ctx.font = '12.5px Inter, sans-serif';
-      ctx.fillText('Log trades to visualize your equity curve.', 20, h / 2);
+      ctx.fillText('Place simulated trades or log executions to plot your equity curve.', 18, h / 2);
       ctx.restore();
       return;
     }
@@ -596,7 +637,6 @@ window.Meridian.Charts = (function () {
     const xOf = (i) => padL + (i / (points.length - 1)) * plotW;
     const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
 
-    // Grid
     ctx.strokeStyle = C.grid;
     ctx.fillStyle = C.text;
     ctx.font = '10.5px "JetBrains Mono", monospace';
@@ -610,7 +650,6 @@ window.Meridian.Charts = (function () {
       ctx.fillText('$' + Math.round(val).toLocaleString(), 6, y + 3.5);
     }
 
-    // Starting baseline
     const startY = yOf(points[0].equity);
     ctx.strokeStyle = 'rgba(156, 163, 175, 0.35)';
     ctx.setLineDash([4, 4]);
@@ -623,7 +662,6 @@ window.Meridian.Charts = (function () {
     const lastEq = points[points.length - 1].equity;
     const lineCol = lastEq >= points[0].equity ? C.bull : C.bear;
 
-    // Fill area
     ctx.beginPath();
     ctx.moveTo(xOf(0), padT + plotH);
     points.forEach((p, i) => ctx.lineTo(xOf(i), yOf(p.equity)));
@@ -635,7 +673,6 @@ window.Meridian.Charts = (function () {
     ctx.fillStyle = grad;
     ctx.fill();
 
-    // Stroke curve
     ctx.strokeStyle = lineCol;
     ctx.lineWidth = 2.2;
     ctx.beginPath();
@@ -647,7 +684,6 @@ window.Meridian.Charts = (function () {
     });
     ctx.stroke();
 
-    // Points
     points.forEach((p, i) => {
       ctx.fillStyle = lineCol;
       ctx.beginPath();
@@ -700,7 +736,6 @@ window.Meridian.Charts = (function () {
     const xOf = (i) => padL + (i / steps) * plotW;
     const yOf = (v) => padT + (1 - (v - minV) / (maxV - minV)) * plotH;
 
-    // Grid
     ctx.strokeStyle = C.grid;
     ctx.fillStyle = C.text;
     ctx.font = '10.5px "JetBrains Mono", monospace';
@@ -714,7 +749,6 @@ window.Meridian.Charts = (function () {
       ctx.fillText('$' + Math.round(val).toLocaleString(), 6, y + 3.5);
     }
 
-    // 100 individual simulation paths
     ctx.strokeStyle = 'rgba(156, 163, 175, 0.14)';
     ctx.lineWidth = 1;
     paths.forEach(path => {
@@ -728,7 +762,6 @@ window.Meridian.Charts = (function () {
       ctx.stroke();
     });
 
-    // Highlighted percentiles
     const drawHighlight = (arr, color, label) => {
       ctx.strokeStyle = color;
       ctx.lineWidth = 2.4;
