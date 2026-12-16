@@ -115,8 +115,8 @@ window.Meridian.Views.Lab = (function () {
     container.innerHTML = `
       <div class="view-header" style="margin-bottom: 12px;">
         <div>
-          <h1 class="view-title">Interactive Trading Lab</h1>
-          <p class="view-subtitle">Synthetic multi-regime replay with spread/commission modeling, lot sizing, and 8-factor discipline grading.</p>
+          <h1 class="view-title">Interactive Simulated Market Replay</h1>
+          <p class="view-subtitle">Synthetic multi-regime market simulator with fee-inclusive lot sizing, pending orders, and anti-gaming discipline grading.</p>
         </div>
         <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
           <span class="badge badge-neutral" title="All replay price series are deterministic synthetic multi-regime data">${meta.dataType}</span>
@@ -232,6 +232,27 @@ window.Meridian.Views.Lab = (function () {
 
           <div class="grid-equal-2" style="gap:8px;">
             <div class="field">
+              <label class="field-label" for="lab-bias">Market Direction</label>
+              <select id="lab-bias" class="select">
+                <option value="Unsure / Guessing">Unsure / Guessing</option>
+                <option value="Uptrend (HH/HL)" selected>Uptrend (HH/HL)</option>
+                <option value="Downtrend (LH/LL)">Downtrend (LH/LL)</option>
+                <option value="Range Boundary">Range Boundary</option>
+              </select>
+            </div>
+            <div class="field">
+              <label class="field-label" for="lab-trigger">Entry Confirmation</label>
+              <select id="lab-trigger" class="select">
+                <option value="None / Impulse">None / Impulse</option>
+                <option value="S/R or EMA Retest" selected>S/R or EMA Retest</option>
+                <option value="Candle Close / Rejection">Candle Close / Rejection</option>
+                <option value="Breakout Close">Breakout Close</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="grid-equal-2" style="gap:8px;">
+            <div class="field">
               <label class="field-label" for="lab-setup">Playbook Setup</label>
               <select id="lab-setup" class="select">
                 <option value="No Setup / Impulse">No Setup / Impulse</option>
@@ -257,8 +278,8 @@ window.Meridian.Views.Lab = (function () {
           </div>
 
           <div class="field">
-            <label class="field-label" for="lab-notes">Pre-Trade Thesis (min 10 chars for full discipline)</label>
-            <input id="lab-notes" class="input" type="text" placeholder="Structure, trigger, and invalidation..." />
+            <label class="field-label" for="lab-notes">Pre-Trade Thesis (include level/structure &amp; invalidation)</label>
+            <input id="lab-notes" class="input" type="text" placeholder="e.g. Higher low holding EMA 20 support, invalidation below swing low..." />
           </div>
 
           <div id="lab-warning" class="warning-banner hidden"></div>
@@ -334,17 +355,24 @@ window.Meridian.Views.Lab = (function () {
     const sl = parseFloat(document.getElementById('lab-sl')?.value) || 0;
     const tp = parseFloat(document.getElementById('lab-tp')?.value) || 0;
     const rPct = parseFloat(document.getElementById('lab-risk-pct')?.value) || 0;
-    const riskDollars = equity * (rPct / 100);
+    const maxRiskDollars = equity * (rPct / 100);
     const stopDist = Math.abs(entry - sl);
-    const qty = stopDist > 0 ? riskDollars / stopDist : 0;
     const contractSize = (meta && meta.contractSize) || 1;
-    const lots = contractSize > 1 ? qty / contractSize : qty;
+    const feePerUnit = ((meta && meta.spread) || 0) + (((meta && meta.commissionPerUnit) || 0) * 2);
+    const rawQty = stopDist > 0 ? maxRiskDollars / (stopDist + feePerUnit) : 0;
+    let qty = rawQty;
+    let lots = rawQty;
+    if (contractSize > 1) {
+      lots = Math.floor((rawQty / contractSize) * 100) / 100;
+      qty = lots * contractSize;
+    }
     const spreadCost = qty * ((meta && meta.spread) || 0);
     const commCost = qty * ((meta && meta.commissionPerUnit) || 0) * 2;
+    const riskDollars = (qty * stopDist) + spreadCost + commCost;
     const rewardDist = Math.abs(tp - entry);
-    const rr = stopDist > 0 ? rewardDist / stopDist : 0;
-    const rewardDollars = Math.max(0, (riskDollars * rr) - spreadCost - commCost);
-    return { equity, entry, sl, tp, rPct, riskDollars, stopDist, qty, lots, contractSize, spreadCost, commCost, rr, rewardDollars };
+    const netReward = Math.max(0, (qty * rewardDist) - spreadCost - commCost);
+    const rr = riskDollars > 0 ? netReward / riskDollars : 0;
+    return { equity, entry, sl, tp, rPct, riskDollars, stopDist, qty, lots, contractSize, spreadCost, commCost, rr, rewardDollars: netReward };
   }
 
   function updateTicketPreview() {
@@ -586,6 +614,9 @@ window.Meridian.Views.Lab = (function () {
       pnl,
       rMultiple: rMult,
       setup: openPosition.setup,
+      marketBias: openPosition.marketBias,
+      entryTrigger: openPosition.entryTrigger,
+      chartAligned: openPosition.chartAligned,
       preEmotion: openPosition.preEmotion,
       notes: openPosition.notes,
       slDefined: true,
@@ -879,6 +910,19 @@ window.Meridian.Views.Lab = (function () {
         return;
       }
 
+      const marketBias = document.getElementById('lab-bias').value;
+      const entryTrigger = document.getElementById('lab-trigger').value;
+      const vis = getVisibleBars();
+      const ema20 = window.Meridian.MarketEngine.calcEMA(vis, 20);
+      const ema50 = window.Meridian.MarketEngine.calcEMA(vis, 50);
+      const e20 = ema20[ema20.length - 1];
+      const e50 = ema50[ema50.length - 1];
+      let chartAligned = true;
+      if (e20 && e50) {
+        if (marketBias === 'Uptrend (HH/HL)' && e20 < e50 * 0.995) chartAligned = false;
+        if (marketBias === 'Downtrend (LH/LL)' && e20 > e50 * 1.005) chartAligned = false;
+      }
+
       const payload = {
         symbol: meta.symbol,
         side: orderSide,
@@ -893,6 +937,9 @@ window.Meridian.Views.Lab = (function () {
         spreadCost: t.spreadCost,
         commCost: t.commCost,
         setup: document.getElementById('lab-setup').value,
+        marketBias,
+        entryTrigger,
+        chartAligned,
         preEmotion: document.getElementById('lab-emotion').value,
         notes: document.getElementById('lab-notes').value
       };

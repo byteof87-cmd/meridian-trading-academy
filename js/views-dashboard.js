@@ -14,18 +14,21 @@ window.Meridian.Views.Dashboard = (function () {
     const stats = Store.getStats();
     const skills = Store.getSkillScores();
     const coach = Store.getCoachInsights();
+    const milestones = Store.getReadinessMilestones();
     const dm = state.dailyMissions;
 
     const totalLessons = Curriculum.LESSONS.length;
     const completedCount = state.completedLessons.length;
     const pctMastery = Math.round((completedCount / totalLessons) * 100);
+
+    // For Complete Beginner, recommend Level 0 first; otherwise first incomplete lesson
     const nextLesson = Curriculum.LESSONS.find(l => !state.completedLessons.includes(l.id)) || Curriculum.LESSONS[0];
     const recentTrades = state.trades.slice(0, 5);
     const isBeginner = state.profile && state.profile.level === 'beginner';
 
     const missions = [
-      { label: 'Complete 1 Academy lesson', cur: Math.min(1, dm.lessons), target: 1, view: 'academy' },
-      { label: 'Solve 3 blind Pattern Drills', cur: Math.min(3, dm.drills), target: 3, view: 'drills' },
+      { label: 'Complete 1 Academy lesson (80%+ pass)', cur: Math.min(1, dm.lessons), target: 1, view: 'academy' },
+      { label: 'Solve 3 Pattern Drills', cur: Math.min(3, dm.drills), target: 3, view: 'drills' },
       { label: 'Execute 2 disciplined Lab trades', cur: Math.min(2, dm.disciplinedTrades), target: 2, view: 'lab' },
       { label: 'Complete 1 post-trade review', cur: Math.min(1, dm.reviewedTrades), target: 1, view: 'journal' }
     ];
@@ -35,6 +38,12 @@ window.Meridian.Views.Dashboard = (function () {
     const radius = 31;
     const circ = 2 * Math.PI * radius;
     const offset = circ - (pctMastery / 100) * circ;
+
+    const pfText = stats.profitFactor !== null ? stats.profitFactor.toFixed(2) : '—';
+    const pfSub = stats.profitFactor !== null ? `Max DD: ${stats.maxDrawdownPct.toFixed(2)}%` : `Need 5+ trades & 1+ loss`;
+    const expText = stats.expectancyR !== null ? `${stats.expectancyR >= 0 ? '+' : ''}${stats.expectancyR.toFixed(2)}R` : '—';
+    const expSub = stats.expectancyR !== null ? `Avg Win +${stats.avgWinR.toFixed(2)}R` : `Insufficient Data (${stats.totalTrades}/5)`;
+    const discText = stats.disciplineScore !== null ? `${stats.disciplineScore.toFixed(0)}%` : '—';
 
     const kpiHtml = `
       <section class="kpi-strip" aria-label="Account performance KPIs">
@@ -50,23 +59,23 @@ window.Meridian.Views.Dashboard = (function () {
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Win Rate</div>
-          <div class="kpi-val">${stats.winRate.toFixed(1)}%</div>
+          <div class="kpi-val">${stats.totalTrades > 0 ? stats.winRate.toFixed(1) + '%' : '—'}</div>
           <div class="kpi-sub">${stats.wins}W / ${stats.losses}L (${stats.totalTrades})</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Discipline Score</div>
-          <div class="kpi-val text-accent">${stats.disciplineScore.toFixed(0)}%</div>
+          <div class="kpi-val text-accent">${discText}</div>
           <div class="kpi-sub">8-Factor Process Rubric</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Profit Factor</div>
-          <div class="kpi-val">${stats.profitFactor.toFixed(2)}</div>
-          <div class="kpi-sub">Max DD: ${stats.maxDrawdownPct.toFixed(2)}%</div>
+          <div class="kpi-val">${pfText}</div>
+          <div class="kpi-sub">${pfSub}</div>
         </div>
         <div class="kpi-card">
           <div class="kpi-label">Expectancy</div>
-          <div class="kpi-val ${stats.expectancyR >= 0 ? 'text-bull' : 'text-bear'}">${stats.expectancyR >= 0 ? '+' : ''}${stats.expectancyR.toFixed(2)}R</div>
-          <div class="kpi-sub">Avg Win +${stats.avgWinR.toFixed(2)}R</div>
+          <div class="kpi-val ${stats.expectancyR !== null && stats.expectancyR >= 0 ? 'text-bull' : ''}">${expText}</div>
+          <div class="kpi-sub">${expSub}</div>
         </div>
       </section>
     `;
@@ -83,7 +92,6 @@ window.Meridian.Views.Dashboard = (function () {
         </div>
       </div>
 
-      <!-- Today's Training & Mastery Hero -->
       <section class="card hero-card">
         <div class="hero-left">
           <div class="hero-ring-wrap" aria-label="Curriculum mastery ${pctMastery}%">
@@ -104,7 +112,7 @@ window.Meridian.Views.Dashboard = (function () {
             <h2 style="margin-top: 6px; font-size: 18px;">${completedCount} of ${totalLessons} Lessons Completed</h2>
             <p class="muted" style="margin-top: 3px; font-size: 13px;">
               ${stats.nextRank
-                ? `Earn ${stats.nextRank.minXp - stats.xp} more XP through lessons, blind drills, and disciplined trades to reach <strong>${stats.nextRank.name}</strong>.`
+                ? `Earn ${stats.nextRank.minXp - stats.xp} more XP through lessons (80%+ quiz), drills, and disciplined trades to reach <strong>${stats.nextRank.name}</strong>.`
                 : 'Highest tier unlocked. Keep auditing your execution in the Journal.'}
             </p>
           </div>
@@ -126,22 +134,48 @@ window.Meridian.Views.Dashboard = (function () {
         <div style="display:flex; flex-direction:column; gap:18px;">
           <section class="card">
             <div class="card-header">
-              <h3 class="card-title">Personalized Skill Assessment</h3>
-              <span class="muted" style="font-size:12px;">Click a skill to train</span>
+              <h3 class="card-title">Skill Assessment</h3>
+              <span class="muted" style="font-size:12px;">Requires 5+ samples per skill</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:11px;">
               ${skills.map(sk => `
                 <div class="skill-row" data-sview="${sk.actionView}" style="cursor:pointer;">
                   <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
                     <span><strong>${sk.name}</strong></span>
-                    <span class="mono ${sk.score >= 70 ? 'text-bull' : (sk.score >= 40 ? 'text-accent' : 'muted')}">${sk.score}%</span>
+                    ${sk.score !== null
+                      ? `<span class="mono ${sk.score >= 70 ? 'text-bull' : (sk.score >= 40 ? 'text-accent' : 'text-bear')}">${sk.score}%</span>`
+                      : `<span class="mono muted" style="font-size:11.5px;">${sk.status}</span>`}
                   </div>
                   <div class="progress-track">
-                    <div class="progress-fill" style="width:${sk.score}%"></div>
+                    <div class="progress-fill" style="width:${sk.score !== null ? sk.score : 0}%"></div>
                   </div>
                 </div>
               `).join('')}
             </div>
+          </section>
+
+          <section class="card">
+            <div class="card-header">
+              <h3 class="card-title">Educational Readiness Milestones</h3>
+              <span class="badge badge-neutral">Practice Tracker</span>
+            </div>
+            <div style="display:flex; flex-direction:column; gap:10px;">
+              ${milestones.map(m => {
+                const pct = Math.min(100, Math.round((m.cur / m.target) * 100));
+                return `
+                  <div>
+                    <div style="display:flex; justify-content:space-between; font-size:12.5px; margin-bottom:4px;">
+                      <span>${m.label}</span>
+                      <span class="mono muted">${m.cur} / ${m.target}</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${pct}%"></div></div>
+                  </div>
+                `;
+              }).join('')}
+            </div>
+            <p class="muted" style="font-size:11.5px; margin-top:10px;">
+              Educational milestones measure study and rule-practice completion; they do not establish future profitability or readiness for live capital.
+            </p>
           </section>
 
           <section class="card">
@@ -159,7 +193,7 @@ window.Meridian.Views.Dashboard = (function () {
           <section class="card" style="border-color: rgba(217, 160, 54, 0.30);">
             <div class="card-header">
               <h3 class="card-title">Behavioral Trading Coach</h3>
-              <span class="badge badge-accent">Live Audit</span>
+              <span class="badge ${coach.hasEnoughData ? 'badge-accent' : 'badge-neutral'}">${coach.hasEnoughData ? 'Live Audit' : 'Need 5+ Trades'}</span>
             </div>
             <h4 style="font-size:14.5px; margin-bottom:8px;">${coach.headline}</h4>
             <ul class="reader-bullets" style="margin-bottom:12px; font-size:13px;">
@@ -173,7 +207,7 @@ window.Meridian.Views.Dashboard = (function () {
           <section class="card">
             <div class="card-header">
               <h3 class="card-title">Next Recommended Lesson</h3>
-              <span class="badge badge-accent">Level ${nextLesson.tier}</span>
+              <span class="badge badge-accent">Level ${nextLesson.tier} · ${nextLesson.tierLabel}</span>
             </div>
             <h4 style="font-size: 16px; margin-bottom: 6px;">${nextLesson.title}</h4>
             <p class="muted" style="font-size: 13px; margin-bottom: 14px;">${nextLesson.summary}</p>

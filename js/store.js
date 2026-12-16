@@ -1,7 +1,7 @@
 window.Meridian = window.Meridian || {};
 
 window.Meridian.Store = (function () {
-  const STORAGE_KEY = 'meridian_trading_v2';
+  const STORAGE_KEY = 'meridian_trading_v3';
 
   const RANKS = [
     { tier: 1, name: 'Apprentice', minXp: 0 },
@@ -11,33 +11,50 @@ window.Meridian.Store = (function () {
     { tier: 5, name: 'Systems Operator', minXp: 1700 }
   ];
 
+  const NONSENSE_RE = /\b(no idea|idk|dunno|random|guessing|just testing|testing|asdf|whatever|nothing|none)\b/i;
+  const PLAN_KEYWORD_RE = /(support|resist|ema|sma|trend|high|low|break|sweep|pullback|wick|volume|stop|level|range|retest|zone|target|atr|rsi|macd|diverg|fvg|block|flag|channel|bounce|reject|close|structure|invalid|liquidity|session|sl|tp|bos|choch)/i;
+
   function todayStr() {
     return new Date().toISOString().slice(0, 10);
+  }
+
+  function isValidThesis(notes) {
+    const clean = String(notes || '').trim();
+    if (clean.length < 15) return false;
+    if (NONSENSE_RE.test(clean)) return false;
+    return PLAN_KEYWORD_RE.test(clean);
   }
 
   function computeDisciplineScore(input) {
     const riskPct = Number(input.riskPct);
     const hasSL = Boolean(input.slDefined);
     const setup = String(input.setup || '');
-    const documentedSetup = Boolean(setup && setup !== 'No Setup / Impulse');
-    const notes = String(input.notes || '').trim();
-    const recordedThesis = notes.length >= 10;
+    const marketBias = String(input.marketBias || 'Structure');
+    const entryTrigger = String(input.entryTrigger || 'Confirmation');
+    const documentedSetup = Boolean(
+      setup &&
+      setup !== 'No Setup / Impulse' &&
+      marketBias !== 'Unsure / Guessing' &&
+      entryTrigger !== 'None / Impulse' &&
+      input.chartAligned !== false
+    );
+    const recordedThesis = isValidThesis(input.notes);
     const preEmotion = String(input.preEmotion || 'Unrecorded');
     const nonImpulsive = ['Calm', 'Focused', 'Disciplined'].includes(preEmotion);
     const dailyLossRespected = input.dailyLossRespected !== false;
     const followedExitPlan = input.followedExitPlan !== false;
     const postReviewNote = String(input.postReviewNote || '').trim();
-    const postReviewDone = postReviewNote.length >= 5;
+    const postReviewDone = postReviewNote.length >= 8 && !NONSENSE_RE.test(postReviewNote);
 
     const breakdown = {
       riskLimit: { label: 'Followed risk limit (<=2%)', weight: 20, met: !isNaN(riskPct) && riskPct > 0 && riskPct <= 2.0 },
       slDefined: { label: 'Stop-loss defined before entry', weight: 15, met: hasSL },
-      documentedSetup: { label: 'Followed documented setup', weight: 20, met: documentedSetup },
-      recordedThesis: { label: 'Recorded trade reasoning', weight: 10, met: recordedThesis },
+      documentedSetup: { label: 'Valid setup, bias & trigger aligned', weight: 20, met: documentedSetup },
+      recordedThesis: { label: 'Actionable structural thesis (15+ chars)', weight: 10, met: recordedThesis },
       nonImpulsive: { label: 'Calm / non-impulsive state', weight: 10, met: nonImpulsive },
       dailyLossRespected: { label: 'Respected daily loss rules', weight: 10, met: dailyLossRespected },
       followedExitPlan: { label: 'Followed exit plan', weight: 10, met: followedExitPlan },
-      postReviewDone: { label: 'Completed post-trade review', weight: 5, met: postReviewDone }
+      postReviewDone: { label: 'Meaningful post-trade review', weight: 5, met: postReviewDone }
     };
 
     let score = 0;
@@ -61,55 +78,61 @@ window.Meridian.Store = (function () {
         id: 'demo-1', date: '2026-12-08', symbol: 'XAU/USD', side: 'LONG',
         entry: 2632.00, exit: 2662.00, sl: 2617.00, tp: 2662.00, qty: 66, lots: 0.66,
         riskPct: 1.0, riskAmount: 990.00, pnl: 1980.00, rMultiple: 2.00,
-        setup: 'EMA Pullback', preEmotion: 'Calm',
-        notes: 'Clean pullback to EMA 20 at London open support.',
+        setup: 'EMA Pullback', marketBias: 'Uptrend (HH/HL)', entryTrigger: 'S/R or EMA Retest',
+        preEmotion: 'Calm',
+        notes: 'Clean pullback to EMA 20 support at London open with higher-low structure.',
         postReviewNote: 'Held cleanly to 2R target without micromanaging.',
-        slDefined: true, followedExitPlan: true, source: 'demo'
+        slDefined: true, followedExitPlan: true, chartAligned: true, source: 'demo'
       },
       {
         id: 'demo-2', date: '2026-12-09', symbol: 'BTC/USD', side: 'LONG',
         entry: 91200, exit: 90450, sl: 90450, tp: 93000, qty: 1.33, lots: 1.33,
         riskPct: 1.0, riskAmount: 997.50, pnl: -997.50, rMultiple: -1.00,
-        setup: 'Volatility Squeeze', preEmotion: 'Focused',
-        notes: 'Breakout above compression box with rising volume.',
-        postReviewNote: 'Valid thesis, stopped out cleanly at -1R. Good loss.',
-        slDefined: true, followedExitPlan: true, source: 'demo'
+        setup: 'Volatility Squeeze', marketBias: 'Range Boundary', entryTrigger: 'Breakout Close',
+        preEmotion: 'Focused',
+        notes: 'Breakout close above compression box with rising volume and SL below low.',
+        postReviewNote: 'Valid thesis, stopped out cleanly at -1R. Controlled loss.',
+        slDefined: true, followedExitPlan: true, chartAligned: true, source: 'demo'
       },
       {
         id: 'demo-3', date: '2026-12-10', symbol: 'EUR/USD', side: 'SHORT',
         entry: 1.0580, exit: 1.0505, sl: 1.0610, tp: 1.0505, qty: 333333, lots: 3.33,
         riskPct: 1.0, riskAmount: 1000.00, pnl: 2500.00, rMultiple: 2.50,
-        setup: 'Liquidity Sweep', preEmotion: 'Calm',
-        notes: 'Swept prior day equal highs and reclaimed range.',
+        setup: 'Liquidity Sweep', marketBias: 'Range Boundary', entryTrigger: 'Candle Close / Rejection',
+        preEmotion: 'Calm',
+        notes: 'Swept prior equal highs liquidity and closed back inside range.',
         postReviewNote: 'Patience on reclaim gave tight stop and 2.5R.',
-        slDefined: true, followedExitPlan: true, source: 'demo'
+        slDefined: true, followedExitPlan: true, chartAligned: true, source: 'demo'
       },
       {
         id: 'demo-4', date: '2026-12-11', symbol: 'SPY', side: 'LONG',
         entry: 604.20, exit: 601.10, sl: 601.10, tp: 609.00, qty: 645, lots: 645,
         riskPct: 3.0, riskAmount: 1999.50, pnl: -1999.50, rMultiple: -1.00,
-        setup: 'No Setup / Impulse', preEmotion: 'FOMO',
+        setup: 'No Setup / Impulse', marketBias: 'Unsure / Guessing', entryTrigger: 'None / Impulse',
+        preEmotion: 'FOMO',
         notes: 'Chased green bar.',
-        postReviewNote: 'Oversized 3% and chased extended candle. Never again.',
-        slDefined: true, followedExitPlan: false, source: 'demo'
+        postReviewNote: 'Oversized 3% and chased extended candle.',
+        slDefined: true, followedExitPlan: false, chartAligned: false, source: 'demo'
       },
       {
         id: 'demo-5', date: '2026-12-12', symbol: 'XAU/USD', side: 'LONG',
         entry: 2642.00, exit: 2675.00, sl: 2627.00, tp: 2675.00, qty: 66, lots: 0.66,
         riskPct: 1.0, riskAmount: 990.00, pnl: 2178.00, rMultiple: 2.20,
-        setup: 'S/R Flip', preEmotion: 'Focused',
-        notes: 'Former resistance held as support on retest.',
-        postReviewNote: 'Textbook S/R flip.',
-        slDefined: true, followedExitPlan: true, source: 'demo'
+        setup: 'S/R Flip', marketBias: 'Uptrend (HH/HL)', entryTrigger: 'S/R or EMA Retest',
+        preEmotion: 'Focused',
+        notes: 'Former resistance level held as support on retest with strong bounce.',
+        postReviewNote: 'Executed S/R flip plan cleanly.',
+        slDefined: true, followedExitPlan: true, chartAligned: true, source: 'demo'
       },
       {
         id: 'demo-6', date: '2026-12-14', symbol: 'NVDA', side: 'SHORT',
         entry: 141.00, exit: 137.40, sl: 143.00, tp: 137.40, qty: 500, lots: 500,
         riskPct: 1.0, riskAmount: 1000.00, pnl: 1800.00, rMultiple: 1.80,
-        setup: 'Mean Reversion', preEmotion: 'Calm',
-        notes: 'Bearish divergence at upper Bollinger band.',
+        setup: 'Mean Reversion', marketBias: 'Range Boundary', entryTrigger: 'Candle Close / Rejection',
+        preEmotion: 'Calm',
+        notes: 'Bearish RSI divergence at upper range resistance zone.',
         postReviewNote: 'Executed as planned.',
-        slDefined: true, followedExitPlan: true, source: 'demo'
+        slDefined: true, followedExitPlan: true, chartAligned: true, source: 'demo'
       }
     ];
     return raw.map(t => {
@@ -126,14 +149,16 @@ window.Meridian.Store = (function () {
 
   function createCleanPersonalState(opts) {
     const o = opts || {};
-    const bal = Number(o.startingBalance) || 100000;
+    const bal = Number(o.startingBalance) || 10000;
+    const lvl = o.level || 'beginner';
+    const drillMode = lvl === 'beginner' ? 'beginner' : (lvl === 'advanced' ? 'advanced' : 'intermediate');
     return {
       onboarded: Boolean(o.onboarded),
       mode: 'personal',
       theme: o.theme || 'dark',
       profile: {
         name: (o.name || 'Trader').trim() || 'Trader',
-        level: o.level || 'beginner',
+        level: lvl,
         market: o.market || 'xau_london',
         startingBalance: bal
       },
@@ -149,7 +174,7 @@ window.Meridian.Store = (function () {
         bestStreak: 0,
         seenIds: [],
         masteredIds: [],
-        mode: o.level === 'advanced' ? 'advanced' : 'intermediate'
+        mode: drillMode
       },
       dailyMissions: {
         date: todayStr(),
@@ -191,8 +216,8 @@ window.Meridian.Store = (function () {
       },
       startingBalance: 100000,
       accountBalance: +(100000 + demoPnl).toFixed(2),
-      completedLessons: ['L1', 'L2'],
-      quizScores: { L1: { best: 3, total: 3 }, L2: { best: 3, total: 3 } },
+      completedLessons: ['L0-1', 'L0-2', 'L1'],
+      quizScores: { 'L0-1': { best: 5, total: 5 }, 'L0-2': { best: 4, total: 5 }, L1: { best: 5, total: 5 } },
       drillStats: {
         firstAttempted: 3,
         firstCorrect: 2,
@@ -319,10 +344,7 @@ window.Meridian.Store = (function () {
 
   function resetPersonalData() {
     const cur = getState();
-    state = createCleanPersonalState({
-      onboarded: false,
-      theme: cur.theme
-    });
+    state = createCleanPersonalState({ onboarded: false, theme: cur.theme });
     save();
     return state;
   }
@@ -341,6 +363,9 @@ window.Meridian.Store = (function () {
       riskPct,
       slDefined: trade.slDefined !== undefined ? trade.slDefined : (Number(trade.sl) > 0),
       setup: trade.setup,
+      marketBias: trade.marketBias,
+      entryTrigger: trade.entryTrigger,
+      chartAligned: trade.chartAligned,
       notes: trade.notes,
       preEmotion: trade.preEmotion || trade.emotion || 'Unrecorded',
       dailyLossRespected: trade.dailyLossRespected !== false,
@@ -366,6 +391,9 @@ window.Meridian.Store = (function () {
       pnl: Number(trade.pnl) || 0,
       rMultiple: Number(trade.rMultiple) || 0,
       setup: trade.setup || 'No Setup / Impulse',
+      marketBias: trade.marketBias || 'Structure',
+      entryTrigger: trade.entryTrigger || 'Confirmation',
+      chartAligned: trade.chartAligned !== false,
       preEmotion: trade.preEmotion || trade.emotion || 'Unrecorded',
       emotion: trade.preEmotion || trade.emotion || 'Unrecorded',
       notes: trade.notes || '',
@@ -383,9 +411,9 @@ window.Meridian.Store = (function () {
     s.accountBalance = +(s.accountBalance + entry.pnl).toFixed(2);
 
     if (entry.disciplined) s.dailyMissions.disciplinedTrades += 1;
-    if ((entry.postReviewNote || '').trim().length >= 5) s.dailyMissions.reviewedTrades += 1;
+    if ((entry.postReviewNote || '').trim().length >= 8) s.dailyMissions.reviewedTrades += 1;
 
-    updatePropChallenge(entry.pnl);
+    updatePropChallenge();
     save();
     return entry;
   }
@@ -401,7 +429,7 @@ window.Meridian.Store = (function () {
     tr.grade = disc.grade;
     tr.disciplineBreakdown = disc.breakdown;
     tr.disciplined = disc.score >= 75;
-    if ((postReviewNote || '').trim().length >= 5) {
+    if ((postReviewNote || '').trim().length >= 8 && !NONSENSE_RE.test(postReviewNote)) {
       ensureDailyMissions(s);
       s.dailyMissions.reviewedTrades += 1;
     }
@@ -469,7 +497,7 @@ window.Meridian.Store = (function () {
 
   function startPropChallenge(accountSize) {
     const s = getState();
-    const size = Number(accountSize) || 100000;
+    const size = Number(accountSize) || 10000;
     s.propChallenge = {
       active: true,
       accountSize: size,
@@ -557,15 +585,15 @@ window.Meridian.Store = (function () {
 
     const totalTrades = trades.length;
     const winRate = totalTrades > 0 ? (wins / totalTrades) * 100 : 0;
-    const profitFactor = grossLoss > 0 ? grossWin / grossLoss : (grossWin > 0 ? 9.99 : 0);
+    // Honest null when insufficient sample (<5 trades or zero losses)
+    const profitFactor = (totalTrades >= 5 && grossLoss > 0) ? (grossWin / grossLoss) : null;
     const avgWinR = wins > 0 ? sumWinR / wins : 0;
     const avgLossR = losses > 0 ? sumLossR / losses : 0;
-    const expectancyR = totalTrades > 0 ? ((wins / totalTrades) * avgWinR) - ((losses / totalTrades) * avgLossR) : 0;
-    const disciplineScore = totalTrades > 0 ? (sumDisc / totalTrades) : 0;
+    const expectancyR = totalTrades >= 5 ? (((wins / totalTrades) * avgWinR) - ((losses / totalTrades) * avgLossR)) : null;
+    const disciplineScore = totalTrades > 0 ? (sumDisc / totalTrades) : null;
     const netPnl = s.accountBalance - s.startingBalance;
     const netReturnPct = s.startingBalance > 0 ? (netPnl / s.startingBalance) * 100 : 0;
 
-    // XP rewards learning & rule adherence—NOT raw trade count or lucky profit
     const xp =
       (s.completedLessons.length * 75) +
       (s.drillStats.firstCorrect * 30) +
@@ -612,7 +640,8 @@ window.Meridian.Store = (function () {
     const s = getState();
     const trades = s.trades || [];
     const ds = s.drillStats;
-    const drillAcc = ds.firstAttempted > 0 ? Math.round((ds.firstCorrect / ds.firstAttempted) * 100) : 0;
+    const hasTradeSample = trades.length >= 5;
+    const hasDrillSample = ds.firstAttempted >= 5;
 
     const lessonScore = (ids) => {
       const done = ids.filter(id => s.completedLessons.includes(id)).length;
@@ -620,54 +649,75 @@ window.Meridian.Store = (function () {
     };
 
     const avgBreakdown = (key) => {
-      if (!trades.length) return null;
+      if (!hasTradeSample) return null;
       const metCount = trades.filter(t => t.disciplineBreakdown && t.disciplineBreakdown[key] && t.disciplineBreakdown[key].met).length;
       return Math.round((metCount / trades.length) * 100);
     };
 
-    const riskMgmt = avgBreakdown('riskLimit') !== null
-      ? Math.round((avgBreakdown('riskLimit') * 0.6) + (lessonScore(['L9', 'L10', 'L11', 'L12']) * 0.4))
-      : lessonScore(['L9', 'L10', 'L11', 'L12']);
-
-    const tradeMgmt = avgBreakdown('followedExitPlan') !== null
-      ? Math.round((avgBreakdown('followedExitPlan') * 0.6) + (lessonScore(['L12', 'L17', 'L20']) * 0.4))
-      : lessonScore(['L12', 'L17', 'L20']);
-
-    const emoDisc = avgBreakdown('nonImpulsive') !== null
-      ? Math.round((avgBreakdown('nonImpulsive') * 0.65) + (lessonScore(['L18']) * 0.35))
-      : lessonScore(['L18']);
+    const drillAcc = hasDrillSample ? Math.round((ds.firstCorrect / ds.firstAttempted) * 100) : null;
 
     return [
-      { name: 'Market Structure', score: Math.round((lessonScore(['L3', 'L4', 'L13', 'L14']) * 0.6) + (drillAcc * 0.4)), actionView: 'academy' },
-      { name: 'Candlestick Reading', score: Math.round((lessonScore(['L2', 'L8']) * 0.5) + (drillAcc * 0.5)), actionView: 'drills' },
-      { name: 'Risk Management', score: riskMgmt, actionView: 'tools' },
-      { name: 'Entry Timing', score: ds.firstAttempted > 0 ? drillAcc : lessonScore(['L5', 'L6', 'L15']), actionView: 'drills' },
-      { name: 'Trade Management', score: tradeMgmt, actionView: 'lab' },
-      { name: 'Emotional Discipline', score: emoDisc, actionView: 'journal' }
+      {
+        name: 'Market Structure',
+        score: hasDrillSample ? Math.round((lessonScore(['L3', 'L4', 'L13', 'L14']) * 0.5) + (drillAcc * 0.5)) : null,
+        status: hasDrillSample ? null : `Insufficient Data (${ds.firstAttempted}/5 drills)`,
+        actionView: 'drills'
+      },
+      {
+        name: 'Candlestick Reading',
+        score: hasDrillSample ? Math.round((lessonScore(['L0-9', 'L2', 'L8']) * 0.5) + (drillAcc * 0.5)) : null,
+        status: hasDrillSample ? null : `Insufficient Data (${ds.firstAttempted}/5 drills)`,
+        actionView: 'drills'
+      },
+      {
+        name: 'Risk Management',
+        score: hasTradeSample ? Math.round((avgBreakdown('riskLimit') * 0.65) + (lessonScore(['L9', 'L10', 'L11']) * 0.35)) : null,
+        status: hasTradeSample ? null : `Insufficient Data (${trades.length}/5 trades)`,
+        actionView: 'lab'
+      },
+      {
+        name: 'Entry Timing',
+        score: hasDrillSample ? drillAcc : null,
+        status: hasDrillSample ? null : `Insufficient Data (${ds.firstAttempted}/5 drills)`,
+        actionView: 'drills'
+      },
+      {
+        name: 'Trade Management',
+        score: hasTradeSample ? Math.round((avgBreakdown('followedExitPlan') * 0.65) + (lessonScore(['L12', 'L17']) * 0.35)) : null,
+        status: hasTradeSample ? null : `Insufficient Data (${trades.length}/5 trades)`,
+        actionView: 'lab'
+      },
+      {
+        name: 'Emotional Discipline',
+        score: hasTradeSample ? Math.round((avgBreakdown('nonImpulsive') * 0.7) + (lessonScore(['L18']) * 0.3)) : null,
+        status: hasTradeSample ? null : `Insufficient Data (${trades.length}/5 trades)`,
+        actionView: 'journal'
+      }
     ];
   }
 
   function getCoachInsights() {
     const s = getState();
     const trades = s.trades || [];
-    if (!trades.length) {
-      return {
-        headline: 'Ready to build your baseline.',
-        bullets: [
-          'Complete Lesson 1 or 2 in the Academy to unlock your first core concepts.',
-          'Run 3 blind Pattern Drills to establish your Entry Timing score.',
-          'Place a 1%-risk simulated trade in the Trading Lab with a written thesis.'
-        ],
-        assignment: 'Complete 1 Academy lesson and 3 blind Pattern Drills today.'
-      };
-    }
 
     const bullets = [];
-    const noThesis = trades.filter(t => !t.notes || t.notes.trim().length < 10).length;
+    const noThesis = trades.filter(t => !isValidThesis(t.notes)).length;
     const oversized = trades.filter(t => Number(t.riskPct) > 2.0).length;
     const impulsive = trades.filter(t => ['FOMO', 'Revenge', 'Anxious', 'Unrecorded'].includes(t.preEmotion));
 
-    // Check post-loss sizing spikes
+    if (trades.length < 5) {
+      if (noThesis > 0) bullets.push(`${noThesis} trade(s) lacked a valid structural thesis (vague or missing).`);
+      if (oversized > 0) bullets.push(`${oversized} trade(s) exceeded the 2% risk cap.`);
+      return {
+        hasEnoughData: false,
+        headline: `Insufficient Data (${trades.length}/5 Closed Trades)`,
+        bullets: bullets.length
+          ? bullets
+          : ['Complete at least 5 simulated trades with structured pre-trade plans before evaluating behavioral patterns.'],
+        assignment: `Execute ${5 - trades.length} more documented simulated trade(s) in the Trading Lab.`
+      };
+    }
+
     const chrono = trades.slice().reverse();
     let postLossOversize = 0;
     for (let i = 1; i < chrono.length; i++) {
@@ -676,35 +726,39 @@ window.Meridian.Store = (function () {
       }
     }
 
-    if (postLossOversize > 0) {
-      bullets.push(`You increased position risk after a losing trade ${postLossOversize} time(s). Watch for revenge sizing.`);
-    }
-    if (oversized > 0) {
-      bullets.push(`${oversized} of your ${trades.length} trades exceeded the 2% risk limit.`);
-    }
-    if (noThesis > 0) {
-      bullets.push(`${noThesis} trade(s) were entered without a documented 10+ character thesis.`);
-    }
+    if (postLossOversize > 0) bullets.push(`You increased position risk after a losing trade ${postLossOversize} time(s). Watch for revenge sizing.`);
+    if (oversized > 0) bullets.push(`${oversized} of your ${trades.length} trades exceeded the 2% risk limit.`);
+    if (noThesis > 0) bullets.push(`${noThesis} trade(s) were entered without an actionable structural thesis.`);
     if (impulsive.length > 0) {
       const impR = impulsive.reduce((a, t) => a + (Number(t.rMultiple) || 0), 0);
-      bullets.push(`Trades tagged FOMO/Revenge/Unrecorded produced ${impR >= 0 ? '+' : ''}${impR.toFixed(2)}R total.`);
+      bullets.push(`Trades tagged FOMO/Revenge/Anxious/Unrecorded produced ${impR >= 0 ? '+' : ''}${impR.toFixed(2)}R total.`);
     }
-
     if (!bullets.length) {
-      bullets.push(`Strong execution: ${trades.length} trades logged with consistent <=2% risk and documented reasoning.`);
+      bullets.push(`Consistent process across ${trades.length} trades: <=2% risk and valid structural theses maintained.`);
     }
 
     const assignment = oversized > 0 || postLossOversize > 0
       ? 'Assignment: Complete your next 5 trades risking <= 1.0% with zero post-loss size increases.'
       : (noThesis > 0
-        ? 'Assignment: Write a clear setup & invalidation thesis before placing your next 5 trades.'
+        ? 'Assignment: Document market bias, confirmation, and invalidation before your next 5 trades.'
         : 'Assignment: Practice 5 blind Pattern Drills in Advanced mode to sharpen stop placement.');
 
     return {
+      hasEnoughData: true,
       headline: `Behavioral Audit (${trades.length} Trades Analyzed)`,
       bullets,
       assignment
     };
+  }
+
+  function getReadinessMilestones() {
+    const s = getState();
+    const stats = getStats();
+    return [
+      { label: 'Academy Lessons (80%+ pass)', cur: s.completedLessons.length, target: 30 },
+      { label: '1st-Try Blind Drills', cur: s.drillStats.firstAttempted, target: 20 },
+      { label: 'Disciplined Sim Trades (>=75%)', cur: stats.disciplinedCount, target: 25 }
+    ];
   }
 
   function exportBackupJSON() {
@@ -744,7 +798,9 @@ window.Meridian.Store = (function () {
     getStats,
     getSkillScores,
     getCoachInsights,
+    getReadinessMilestones,
     computeDisciplineScore,
+    isValidThesis,
     exportBackupJSON,
     importBackupJSON,
     RANKS

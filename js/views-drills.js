@@ -111,7 +111,7 @@ window.Meridian.Views.Drills = (function () {
     const canvas = document.getElementById('drill-chart-canvas');
     drillChart = new window.Meridian.Charts.CandlestickChart(canvas);
     const initialBars = drill.bars.slice(0, drill.revealStart);
-    drillChart.setData(initialBars, { decimals: 2, indicators: new Set(['EMA20']) });
+    drillChart.setData(initialBars, { decimals: drill.decimals || 2, indicators: new Set(['EMA20']) });
 
     container.querySelectorAll('[data-dmode]').forEach(btn => {
       btn.addEventListener('click', () => {
@@ -202,14 +202,14 @@ window.Meridian.Views.Drills = (function () {
     };
 
     if (reducedMotion) {
-      drillChart.setData(drill.bars, { decimals: 2, indicators: new Set(['EMA20']) });
+      drillChart.setData(drill.bars, { decimals: drill.decimals || 2, indicators: new Set(['EMA20']) });
       showFeedback();
       return;
     }
 
     revealTimer = setInterval(() => {
       cur += 1;
-      drillChart.setData(drill.bars.slice(0, cur), { decimals: 2, indicators: new Set(['EMA20']) });
+      drillChart.setData(drill.bars.slice(0, cur), { decimals: drill.decimals || 2, indicators: new Set(['EMA20']) });
       if (cur >= drill.bars.length) {
         stopReveal();
         showFeedback();

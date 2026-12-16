@@ -50,8 +50,8 @@ window.Meridian.Views.Journal = (function () {
 
       <section class="card" style="margin-bottom:18px; border-color:rgba(217,160,54,0.3);">
         <div class="card-header" style="margin-bottom:8px;">
-          <h3 class="card-title">Behavioral Coach Summary</h3>
-          <span class="badge badge-accent mono">Avg Discipline: ${stats.disciplineScore.toFixed(0)}%</span>
+          <h3 class="card-title">Behavioral Coach Summary — ${coach.headline}</h3>
+          <span class="badge badge-accent mono">Avg Discipline: ${stats.disciplineScore !== null ? stats.disciplineScore.toFixed(0) + '%' : '—'}</span>
         </div>
         <p style="font-size:13.5px; margin-bottom:6px;">${coach.bullets.join(' ')}</p>
         <p class="muted" style="font-size:12.5px;"><strong>${coach.assignment}</strong></p>

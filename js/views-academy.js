@@ -34,7 +34,7 @@ window.Meridian.Views.Academy = (function () {
       <div class="view-header">
         <div>
           <h1 class="view-title">Trading Academy</h1>
-          <p class="view-subtitle">20 structured lessons from order-book mechanics to probability, liquidity, and systems execution.</p>
+          <p class="view-subtitle">30 structured lessons from Absolute Foundations (Level 0) to Systems &amp; Execution (Level 5). Pass 80%+ (4/5) on each quiz.</p>
         </div>
         <div class="badge badge-accent mono" style="font-size:12.5px; padding:6px 12px;">
           ${doneCount} / ${total} Completed
@@ -43,7 +43,7 @@ window.Meridian.Views.Academy = (function () {
 
       <div class="filter-bar">
         <div class="tab-pills" role="tablist" aria-label="Filter lessons by tier">
-          <button class="tab-pill ${selectedTier === 'all' ? 'active' : ''}" data-tier="all">All (20)</button>
+          <button class="tab-pill ${selectedTier === 'all' ? 'active' : ''}" data-tier="all">All (${total})</button>
           ${Curriculum.TIERS.map(t => `
             <button class="tab-pill ${String(selectedTier) === String(t.tier) ? 'active' : ''}" data-tier="${t.tier}">
               ${t.tier}. ${t.label}
@@ -51,7 +51,7 @@ window.Meridian.Views.Academy = (function () {
           `).join('')}
         </div>
         <div style="width: 240px; max-width: 100%;">
-          <input id="academy-search" class="input" type="search" placeholder="Search concepts (e.g. RSI, FVG, XAU)..." value="${searchQuery.replace(/"/g, '&quot;')}" />
+          <input id="academy-search" class="input" type="search" placeholder="Search concepts (e.g. pips, FVG, XAU)..." value="${searchQuery.replace(/"/g, '&quot;')}" />
         </div>
       </div>
 
@@ -72,7 +72,7 @@ window.Meridian.Views.Academy = (function () {
                 <p class="muted" style="font-size:13.5px; line-height:1.55;">${l.summary}</p>
               </div>
               <div style="display:flex; justify-content:space-between; align-items:center; padding-top:8px; border-top:1px solid var(--border-subtle);">
-                <span class="mono muted" style="font-size:11px;">+75 XP · Worked Example + Quiz</span>
+                <span class="mono muted" style="font-size:11px;">+75 XP · 5-Q Exam (80%)</span>
                 <button class="btn btn-sm ${isDone ? '' : 'btn-primary'} open-lesson-btn" data-id="${l.id}">
                   ${isDone ? 'Review Lesson' : 'Start Lesson →'}
                 </button>
@@ -188,7 +188,7 @@ window.Meridian.Views.Academy = (function () {
           <div style="display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; padding-top:14px; border-top:1px solid var(--border-subtle);">
             <div>
               <strong>Practical Assignment:</strong>
-              <span class="muted"> Launch the Trading Lab with ${lesson.labPreset.indicators.join(', ')} and execute 1 disciplined setup.</span>
+              <span class="muted"> Launch the Trading Lab with ${lesson.labPreset.indicators.join(', ')} and practice 1 risk-capped setup.</span>
             </div>
             <button class="btn btn-primary" id="btn-practice-in-lab">
               Practice This Concept in Trading Lab →
@@ -198,8 +198,8 @@ window.Meridian.Views.Academy = (function () {
 
         <section class="card" id="lesson-quiz-card">
           <div class="card-header">
-            <h3 class="card-title">Scenario-Based Mastery Check (3 Questions)</h3>
-            <span class="muted" style="font-size:12px;">Score 2/3 or higher to complete lesson (+75 XP)</span>
+            <h3 class="card-title">Scenario &amp; Calculation Mastery Check (${lesson.quiz.length} Questions)</h3>
+            <span class="muted" style="font-size:12px;">Minimum 80% (${Math.ceil(lesson.quiz.length * 0.8)}/${lesson.quiz.length}) required to complete lesson (+75 XP)</span>
           </div>
           <div style="display:flex; flex-direction:column; gap:14px;">
             ${lesson.quiz.map((qObj, qi) => `
@@ -254,7 +254,7 @@ window.Meridian.Views.Academy = (function () {
         if (!checked) answeredAll = false;
       });
       if (!answeredAll) {
-        App.toast('Please answer all 3 questions before submitting.', 'bear');
+        App.toast(`Please answer all ${lesson.quiz.length} questions before submitting.`, 'bear');
         return;
       }
 
@@ -274,14 +274,15 @@ window.Meridian.Views.Academy = (function () {
         fb.innerHTML = `<strong>${chosen === qObj.answerIdx ? 'Correct:' : 'Review:'}</strong> ${qObj.explanation}`;
       });
 
+      const needed = Math.ceil(lesson.quiz.length * 0.8);
       const summaryEl = document.getElementById('quiz-result-summary');
-      if (score >= 2) {
+      if (score >= needed) {
         Store.completeLesson(lesson.id, score, lesson.quiz.length);
-        summaryEl.innerHTML = `<span class="text-bull">Passed ${score}/${lesson.quiz.length} · Lesson Completed!</span>`;
+        summaryEl.innerHTML = `<span class="text-bull">Passed ${score}/${lesson.quiz.length} (${Math.round((score / lesson.quiz.length) * 100)}%) · Lesson Completed!</span>`;
         App.toast(`Lesson "${lesson.title}" completed! (+75 XP)`, 'bull');
       } else {
-        summaryEl.innerHTML = `<span class="text-bear">Scored ${score}/${lesson.quiz.length} · Review explanations and try again (2/3 required).</span>`;
-        App.toast('Score 2/3 or higher to complete this lesson.', 'bear');
+        summaryEl.innerHTML = `<span class="text-bear">Scored ${score}/${lesson.quiz.length} (${Math.round((score / lesson.quiz.length) * 100)}%) · ${needed}/${lesson.quiz.length} (80%) required to pass.</span>`;
+        App.toast(`Score ${needed}/${lesson.quiz.length} (80%) or higher to complete this lesson.`, 'bear');
       }
     });
   }
