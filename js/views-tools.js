@@ -109,7 +109,7 @@ window.Meridian.Views.Tools = (function () {
             <div style="display:flex; flex-direction:column; gap:12px;">
               <div id="ps-error" class="warning-banner hidden"></div>
               <div class="ticket-summary" id="ps-outputs"></div>
-              <div class="card" style="padding:12px; background:var(--bg-base);">
+              <div class="ruled-inset">
                 <div class="field-label" style="margin-bottom:6px;">Drawdown Recovery Asymmetry</div>
                 <div style="display:grid; grid-template-columns: repeat(4, 1fr); gap:6px; font-size:11.5px;" class="mono">
                   <div><span class="text-bear">-10%</span> → <span class="text-bull">+11.1%</span></div>
@@ -428,11 +428,11 @@ window.Meridian.Views.Tools = (function () {
       const gap = discDollars - impDollars;
 
       document.getElementById('mistakes-detail').innerHTML = `
-        <div style="padding:12px; background:var(--bg-elevated); border-radius:var(--radius-sm); margin-bottom:12px; font-size:13.5px;">
+        <div class="ruled-inset" style="margin-bottom:12px; font-size:13.5px;">
           <strong>Scenario:</strong> ${m.scenario} <span class="muted">(1% risk = $${oneR.toLocaleString()})</span>
         </div>
-        <div class="grid-equal-2">
-          <div class="card" style="background:var(--bull-soft); border-color:rgba(16,185,129,0.3);">
+        <div class="ruled-matrix">
+          <div class="ruled-cell tint-bull">
             <div class="badge badge-bull" style="margin-bottom:8px;">DISCIPLINED EXECUTION</div>
             <h4 style="font-size:15px; margin-bottom:4px;">${m.disciplined.label}</h4>
             <div class="mono text-bull" style="font-size:20px; font-weight:700; margin-bottom:6px;">
@@ -440,7 +440,7 @@ window.Meridian.Views.Tools = (function () {
             </div>
             <p style="font-size:13px;">${m.disciplined.note}</p>
           </div>
-          <div class="card" style="background:var(--bear-soft); border-color:rgba(239,68,68,0.3);">
+          <div class="ruled-cell tint-bear">
             <div class="badge badge-bear" style="margin-bottom:8px;">IMPULSIVE MISTAKE</div>
             <h4 style="font-size:15px; margin-bottom:4px;">${m.impulsive.label}</h4>
             <div class="mono text-bear" style="font-size:20px; font-weight:700; margin-bottom:6px;">

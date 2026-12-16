@@ -3,16 +3,18 @@ window.Meridian = window.Meridian || {};
 window.Meridian.Charts = (function () {
   function getThemeColors() {
     const cs = getComputedStyle(document.documentElement);
+    const isDark = document.documentElement.getAttribute('data-theme') === 'dark';
     return {
-      bg: cs.getPropertyValue('--bg-surface').trim() || '#12161C',
-      bgAlt: cs.getPropertyValue('--bg-base').trim() || '#0B0E11',
-      text: cs.getPropertyValue('--text-secondary').trim() || '#9CA3AF',
-      textStrong: cs.getPropertyValue('--text-primary').trim() || '#F3F4F6',
-      grid: cs.getPropertyValue('--border-subtle').trim() || 'rgba(255,255,255,0.08)',
-      accent: cs.getPropertyValue('--accent').trim() || '#D9A036',
-      bull: cs.getPropertyValue('--bull').trim() || '#10B981',
-      bear: cs.getPropertyValue('--bear').trim() || '#EF4444',
-      info: cs.getPropertyValue('--info').trim() || '#38BDF8'
+      bg: cs.getPropertyValue('--bg-surface').trim() || '#FCFBF8',
+      bgAlt: cs.getPropertyValue('--bg-base').trim() || '#F3EFE6',
+      text: cs.getPropertyValue('--text-secondary').trim() || '#495952',
+      textStrong: cs.getPropertyValue('--text-primary').trim() || '#121C18',
+      tagText: isDark ? '#08120F' : '#FCFBF8',
+      grid: cs.getPropertyValue('--border-subtle').trim() || '#DCD4C4',
+      accent: cs.getPropertyValue('--accent').trim() || '#8A5D0E',
+      bull: cs.getPropertyValue('--bull').trim() || '#0C7A55',
+      bear: cs.getPropertyValue('--bear').trim() || '#C43A2B',
+      info: cs.getPropertyValue('--info').trim() || '#1D5E8C'
     };
   }
 
@@ -236,7 +238,7 @@ window.Meridian.Charts = (function () {
 
       if (!this.bars.length) {
         ctx.fillStyle = C.text;
-        ctx.font = '13px Inter, sans-serif';
+        ctx.font = '13px Plus Jakarta Sans, sans-serif';
         ctx.fillText('No market data loaded', 24, 40);
         ctx.restore();
         return;
@@ -306,7 +308,7 @@ window.Meridian.Charts = (function () {
 
       ctx.strokeStyle = C.grid;
       ctx.lineWidth = 1;
-      ctx.font = '11px "JetBrains Mono", monospace';
+      ctx.font = '11px "IBM Plex Mono", monospace';
       ctx.fillStyle = C.text;
       const gridRows = 5;
       for (let g = 0; g <= gridRows; g++) {
@@ -349,7 +351,7 @@ window.Meridian.Charts = (function () {
           ctx.stroke();
           ctx.setLineDash([]);
           ctx.fillStyle = C.info;
-          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.font = 'bold 10px "IBM Plex Mono", monospace';
           ctx.fillText('LINE ' + formatPrice(price, this.decimals), padLeft + 8, ly - 4);
         });
       }
@@ -383,10 +385,10 @@ window.Meridian.Charts = (function () {
           ctx.setLineDash([]);
 
           ctx.fillStyle = color;
-          ctx.fillRect(padLeft + plotW + 2, yVal - 9, padRight - 4, 18);
-          ctx.fillStyle = '#0B0E11';
-          ctx.font = 'bold 10px "JetBrains Mono", monospace';
+          ctx.font = 'bold 10px "IBM Plex Mono", monospace';
           ctx.fillText(label + ' ' + formatPrice(price, this.decimals), padLeft + 8, yVal - 4);
+          ctx.fillRect(padLeft + plotW + 2, yVal - 9, padRight - 4, 18);
+          ctx.fillStyle = C.tagText;
           ctx.fillText(formatPrice(price, this.decimals), padLeft + plotW + 6, yVal + 3);
         };
 
@@ -475,8 +477,8 @@ window.Meridian.Charts = (function () {
       const yLast = yOfPrice(lastBar.close);
       ctx.fillStyle = lastBar.close >= lastBar.open ? C.bull : C.bear;
       ctx.fillRect(padLeft + plotW + 2, yLast - 9, padRight - 4, 18);
-      ctx.fillStyle = '#0B0E11';
-      ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
+      ctx.fillStyle = C.tagText;
+      ctx.font = 'bold 10.5px "IBM Plex Mono", monospace';
       ctx.fillText(formatPrice(lastBar.close, this.decimals), padLeft + plotW + 6, yLast + 3.5);
 
       if (hasOsc) {
@@ -511,7 +513,7 @@ window.Meridian.Charts = (function () {
           ctx.stroke();
 
           ctx.fillStyle = C.text;
-          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.font = '10px "IBM Plex Mono", monospace';
           ctx.fillText('RSI(14)', padLeft + 6, oscTop + 12);
           ctx.fillText('70', padLeft + plotW + 6, y70 + 3);
           ctx.fillText('30', padLeft + plotW + 6, y30 + 3);
@@ -559,13 +561,13 @@ window.Meridian.Charts = (function () {
           });
 
           ctx.fillStyle = C.text;
-          ctx.font = '10px "JetBrains Mono", monospace';
+          ctx.font = '10px "IBM Plex Mono", monospace';
           ctx.fillText('MACD(12,26,9)', padLeft + 6, oscTop + 12);
         }
       }
 
       ctx.fillStyle = C.text;
-      ctx.font = '10px "JetBrains Mono", monospace';
+      ctx.font = '10px "IBM Plex Mono", monospace';
       const labelStep = Math.max(1, Math.floor(n / 6));
       for (let i = 0; i < n; i += labelStep) {
         const x = xOfLocal(i);
@@ -614,7 +616,7 @@ window.Meridian.Charts = (function () {
 
     if (!points || points.length < 2) {
       ctx.fillStyle = C.text;
-      ctx.font = '12.5px Inter, sans-serif';
+      ctx.font = '12.5px Plus Jakarta Sans, sans-serif';
       ctx.fillText('Place simulated trades or log executions to plot your equity curve.', 18, h / 2);
       ctx.restore();
       return;
@@ -639,7 +641,7 @@ window.Meridian.Charts = (function () {
 
     ctx.strokeStyle = C.grid;
     ctx.fillStyle = C.text;
-    ctx.font = '10.5px "JetBrains Mono", monospace';
+    ctx.font = '10.5px "IBM Plex Mono", monospace';
     for (let g = 0; g <= 4; g++) {
       const y = padT + (plotH / 4) * g;
       const val = maxV - ((maxV - minV) / 4) * g;
@@ -738,7 +740,7 @@ window.Meridian.Charts = (function () {
 
     ctx.strokeStyle = C.grid;
     ctx.fillStyle = C.text;
-    ctx.font = '10.5px "JetBrains Mono", monospace';
+    ctx.font = '10.5px "IBM Plex Mono", monospace';
     for (let g = 0; g <= 4; g++) {
       const y = padT + (plotH / 4) * g;
       const val = maxV - ((maxV - minV) / 4) * g;
@@ -775,7 +777,7 @@ window.Meridian.Charts = (function () {
       ctx.stroke();
       const endY = yOf(arr[arr.length - 1]);
       ctx.fillStyle = color;
-      ctx.font = 'bold 10.5px "JetBrains Mono", monospace';
+      ctx.font = 'bold 10.5px "IBM Plex Mono", monospace';
       ctx.fillText(label, padL + plotW + 6, endY + 3);
     };
 
@@ -784,7 +786,7 @@ window.Meridian.Charts = (function () {
     drawHighlight(p10Path, C.bear, 'P10');
 
     ctx.fillStyle = C.text;
-    ctx.font = '10px "JetBrains Mono", monospace';
+    ctx.font = '10px "IBM Plex Mono", monospace';
     ctx.fillText('Trade 0', padL, h - 6);
     ctx.fillText('Trade ' + steps, padL + plotW - 52, h - 6);
 

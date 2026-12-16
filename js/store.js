@@ -155,7 +155,7 @@ window.Meridian.Store = (function () {
     return {
       onboarded: Boolean(o.onboarded),
       mode: 'personal',
-      theme: o.theme || 'dark',
+      theme: o.theme || 'light',
       profile: {
         name: (o.name || 'Trader').trim() || 'Trader',
         level: lvl,
@@ -207,7 +207,7 @@ window.Meridian.Store = (function () {
     return {
       onboarded: true,
       mode: 'demo',
-      theme: (existingPersonal && existingPersonal.theme) || 'dark',
+      theme: (existingPersonal && existingPersonal.theme) || 'light',
       profile: {
         name: 'Demo Account',
         level: 'intermediate',

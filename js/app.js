@@ -110,9 +110,8 @@ window.Meridian.App = (function () {
     modalRoot.innerHTML = `
       <div class="modal-card" style="max-width:580px;">
         <div style="margin-bottom:14px;">
-          <span class="badge badge-accent">WELCOME TO MERIDIAN</span>
-          <h2 style="font-size:22px; margin-top:8px;">Make your mistakes with virtual money.</h2>
-          <p class="muted" style="margin-top:4px; font-size:13.5px;">
+          <h2 style="font-size:24px;">Make your mistakes with virtual money.</h2>
+          <p class="muted" style="margin-top:6px; font-size:13.5px;">
             Learn. Practice. Review. Improve. Every new account starts with <strong>0 XP</strong>, a clean journal, and your chosen virtual capital.
           </p>
         </div>

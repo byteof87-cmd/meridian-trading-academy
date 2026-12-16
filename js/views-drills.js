@@ -182,10 +182,10 @@ window.Meridian.Views.Drills = (function () {
       const xpNote = isCorrect ? (isFirstAttempt ? ' (+30 XP)' : ' (Revision)') : '';
       fb.classList.remove('hidden');
       fb.innerHTML = `
-        <div class="card" style="background:${isCorrect ? 'var(--bull-soft)' : 'var(--bear-soft)'}; border-color:${isCorrect ? 'var(--bull)' : 'var(--bear)'};">
+        <div class="ruled-inset ${isCorrect ? 'tint-bull' : 'tint-bear'}">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:10px; margin-bottom:8px;">
             <strong style="font-size:15px; color:${isCorrect ? 'var(--bull)' : 'var(--bear)'};">
-              ${isCorrect ? `✓ Correct Read${xpNote}` : `✕ Best Action Was ${drill.answer} (You chose ${choice})`}
+              ${isCorrect ? `Correct Read${xpNote}` : `Best Action Was ${drill.answer} (You chose ${choice})`}
             </strong>
             <button class="btn btn-primary btn-sm" id="drill-next-btn">Next Drill →</button>
           </div>

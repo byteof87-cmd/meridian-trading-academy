@@ -159,27 +159,24 @@ window.Meridian.Views.Academy = (function () {
             </section>
           `).join('')}
 
-          <div class="grid-equal-2">
-            <div class="card" style="background:var(--info-soft); border-color:rgba(56,189,248,0.30);">
-              <h4 style="color:var(--info); margin-bottom:8px;">Worked Trade Example</h4>
+          <div class="ruled-matrix">
+            <div class="ruled-cell tint-info">
+              <h4 style="color:var(--info); margin-bottom:6px; font-size:15px;">Worked Trade Example</h4>
               <p class="reader-prose" style="font-size:14px;">${lesson.workedExample}</p>
             </div>
-            <div class="card" style="background:var(--accent-soft); border-color:rgba(217,160,54,0.32);">
-              <h4 style="color:var(--accent); margin-bottom:8px;">When This Concept Fails</h4>
+            <div class="ruled-cell tint-accent">
+              <h4 style="color:var(--accent); margin-bottom:6px; font-size:15px;">When This Concept Fails</h4>
               <p class="reader-prose" style="font-size:14px;">${lesson.failureCase}</p>
             </div>
-          </div>
-
-          <div class="grid-equal-2">
-            <div class="card" style="background:var(--bull-soft); border-color:rgba(16,185,129,0.28);">
-              <h4 style="color:var(--bull); margin-bottom:8px;">Actionable Rules</h4>
-              <ul class="reader-bullets" style="color:var(--text-primary); margin-left:16px;">
+            <div class="ruled-cell tint-bull">
+              <h4 style="color:var(--bull); margin-bottom:6px; font-size:15px;">Actionable Rules</h4>
+              <ul class="reader-bullets" style="color:var(--text-primary); margin-left:16px; font-size:13.5px;">
                 ${lesson.rules.map(r => `<li>${r}</li>`).join('')}
               </ul>
             </div>
-            <div class="card" style="background:var(--bear-soft); border-color:rgba(239,68,68,0.28);">
-              <h4 style="color:var(--bear); margin-bottom:8px;">Common Traps to Avoid</h4>
-              <ul class="reader-bullets" style="color:var(--text-primary); margin-left:16px;">
+            <div class="ruled-cell tint-bear">
+              <h4 style="color:var(--bear); margin-bottom:6px; font-size:15px;">Common Traps to Avoid</h4>
+              <ul class="reader-bullets" style="color:var(--text-primary); margin-left:16px; font-size:13.5px;">
                 ${lesson.pitfalls.map(p => `<li>${p}</li>`).join('')}
               </ul>
             </div>

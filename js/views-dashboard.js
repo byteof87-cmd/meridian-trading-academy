@@ -35,9 +35,8 @@ window.Meridian.Views.Dashboard = (function () {
 
     const primaryAction = missions.find(m => m.cur < m.target) || { view: 'lab' };
 
-    const radius = 31;
-    const circ = 2 * Math.PI * radius;
-    const offset = circ - (pctMastery / 100) * circ;
+    const iconCheck = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--bull)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
+    const iconCircle = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--text-muted)" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg>';
 
     const pfText = stats.profitFactor !== null ? stats.profitFactor.toFixed(2) : '—';
     const pfSub = stats.profitFactor !== null ? `Max DD: ${stats.maxDrawdownPct.toFixed(2)}%` : `Need 5+ trades & 1+ loss`;
@@ -94,34 +93,32 @@ window.Meridian.Views.Dashboard = (function () {
 
       <section class="card hero-card">
         <div class="hero-left">
-          <div class="hero-ring-wrap" aria-label="Curriculum mastery ${pctMastery}%">
-            <svg width="76" height="76" viewBox="0 0 76 76">
-              <circle cx="38" cy="38" r="${radius}" fill="none" stroke="var(--border-subtle)" stroke-width="6"/>
-              <circle cx="38" cy="38" r="${radius}" fill="none" stroke="var(--accent)" stroke-width="6"
-                stroke-linecap="round" stroke-dasharray="${circ}" stroke-dashoffset="${offset}"
-                transform="rotate(-90 38 38)"/>
-            </svg>
-            <div class="hero-ring-label">${pctMastery}%</div>
+          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
+            <span class="badge badge-accent">Level ${stats.currentRank.tier} · ${stats.currentRank.name}</span>
+            <span class="badge badge-bull mono">Streak: ${dm.streakDays}d</span>
+            <span class="badge badge-neutral mono">${stats.xp} XP</span>
+            <span class="mono muted" style="font-size:12px;">${completedCount}/${totalLessons} Lessons (${pctMastery}%)</span>
           </div>
-          <div>
-            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-              <span class="badge badge-accent">Level ${stats.currentRank.tier} · ${stats.currentRank.name}</span>
-              <span class="badge badge-bull mono">Streak: ${dm.streakDays}d</span>
-              <span class="badge badge-neutral mono">${stats.xp} XP</span>
+          <div class="vernier-wrap" aria-label="Curriculum mastery ${pctMastery}%">
+            <div class="vernier-scale">
+              <div class="vernier-fill" style="width:${pctMastery}%"></div>
+              <div class="vernier-needle" style="left:calc(${pctMastery}% - 1px)"></div>
             </div>
-            <h2 style="margin-top: 6px; font-size: 18px;">${completedCount} of ${totalLessons} Lessons Completed</h2>
-            <p class="muted" style="margin-top: 3px; font-size: 13px;">
-              ${stats.nextRank
-                ? `Earn ${stats.nextRank.minXp - stats.xp} more XP through lessons (80%+ quiz), drills, and disciplined trades to reach <strong>${stats.nextRank.name}</strong>.`
-                : 'Highest tier unlocked. Keep auditing your execution in the Journal.'}
-            </p>
+            <div class="vernier-ticks">
+              <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
+            </div>
           </div>
+          <p class="muted" style="font-size: 13px;">
+            ${stats.nextRank
+              ? `Earn ${stats.nextRank.minXp - stats.xp} more XP through lessons (80%+ quiz), drills, and disciplined trades to reach <strong>${stats.nextRank.name}</strong>.`
+              : 'Highest tier unlocked. Keep auditing your execution in the Journal.'}
+          </p>
         </div>
-        <div style="display:flex; flex-direction:column; gap:6px; min-width:260px;">
+        <div style="display:flex; flex-direction:column; gap:6px; min-width:270px;">
           <div class="field-label">Today's Training Missions</div>
           ${missions.map(m => `
             <div class="mission-row" data-mview="${m.view}">
-              <span>${m.cur >= m.target ? '<span class="text-bull">✓</span>' : '○'} ${m.label}</span>
+              <span style="display:inline-flex; align-items:center; gap:7px;">${m.cur >= m.target ? iconCheck : iconCircle} ${m.label}</span>
               <span class="mono ${m.cur >= m.target ? 'text-bull' : 'muted'}">${m.cur}/${m.target}</span>
             </div>
           `).join('')}

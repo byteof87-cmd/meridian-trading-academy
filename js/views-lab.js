@@ -520,9 +520,11 @@ window.Meridian.Views.Lab = (function () {
     if (!modalRoot) return;
     modalRoot.classList.remove('hidden');
 
+    const iconOk = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--bull)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
+    const iconNo = '<svg width="13" height="13" viewBox="0 0 16 16" fill="none" stroke="var(--bear)" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><line x1="4" y1="4" x2="12" y2="12"/><line x1="12" y1="4" x2="4" y2="12"/></svg>';
     const rows = Object.values(savedTrade.disciplineBreakdown || {}).map(item => `
-      <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:4px 0; border-bottom:1px solid var(--border-subtle);">
-        <span>${item.met ? '<span class="text-bull">✓</span>' : '<span class="text-bear">✕</span>'} ${item.label}</span>
+      <div style="display:flex; justify-content:space-between; font-size:12.5px; padding:5px 0; border-bottom:1px solid var(--border-subtle);">
+        <span style="display:inline-flex; align-items:center; gap:7px;">${item.met ? iconOk : iconNo} ${item.label}</span>
         <span class="mono muted">${item.met ? item.weight : 0}/${item.weight}%</span>
       </div>
     `).join('');

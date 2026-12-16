@@ -548,267 +548,267 @@ window.Meridian.Curriculum = (function () {
 
     const diagrams = {
       market_exchange: `
-        <rect x="40" y="40" width="170" height="90" rx="8" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="68" y="75" fill="#10B981" font-size="13" font-family="Space Grotesk" font-weight="700">BUYERS (BIDS)</text>
-        <text x="65" y="98" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">Bid $2,640.00</text>
-        <rect x="245" y="55" width="150" height="60" rx="8" fill="rgba(217,160,54,0.16)" stroke="#D9A036"/>
-        <text x="278" y="83" fill="#D9A036" font-size="12" font-family="Space Grotesk" font-weight="700">ORDER BOOK</text>
-        <text x="266" y="101" fill="#F3F4F6" font-size="11" font-family="JetBrains Mono">Matches Trades</text>
-        <rect x="430" y="40" width="170" height="90" rx="8" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/>
-        <text x="456" y="75" fill="#EF4444" font-size="13" font-family="Space Grotesk" font-weight="700">SELLERS (ASKS)</text>
-        <text x="454" y="98" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">Ask $2,640.35</text>
-        <text x="110" y="175" fill="#9CA3AF" font-size="12" font-family="Inter">Every trade pairs a buyer and a seller; price rises when demand clears asks.</text>
+        <rect x="40" y="40" width="170" height="90" rx="8" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="68" y="75" fill="var(--bull)" font-size="13" font-family="Newsreader" font-weight="700">BUYERS (BIDS)</text>
+        <text x="65" y="98" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">Bid $2,640.00</text>
+        <rect x="245" y="55" width="150" height="60" rx="8" fill="rgba(217,160,54,0.16)" stroke="var(--accent)"/>
+        <text x="278" y="83" fill="var(--accent)" font-size="12" font-family="Newsreader" font-weight="700">ORDER BOOK</text>
+        <text x="266" y="101" fill="var(--text-primary)" font-size="11" font-family="IBM Plex Mono">Matches Trades</text>
+        <rect x="430" y="40" width="170" height="90" rx="8" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/>
+        <text x="456" y="75" fill="var(--bear)" font-size="13" font-family="Newsreader" font-weight="700">SELLERS (ASKS)</text>
+        <text x="454" y="98" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">Ask $2,640.35</text>
+        <text x="110" y="175" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Every trade pairs a buyer and a seller; price rises when demand clears asks.</text>
       `,
       trade_vs_invest: `
-        <rect x="35" y="32" width="180" height="130" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/>
-        <text x="72" y="60" fill="#38BDF8" font-size="13" font-family="Space Grotesk" font-weight="700">INVESTING</text>
-        <text x="52" y="88" fill="#F3F4F6" font-size="11" font-family="Inter">• Years-long horizon</text>
-        <text x="52" y="110" fill="#F3F4F6" font-size="11" font-family="Inter">• Broad compounding</text>
-        <rect x="230" y="32" width="180" height="130" rx="8" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="275" y="60" fill="#10B981" font-size="13" font-family="Space Grotesk" font-weight="700">TRADING</text>
-        <text x="247" y="88" fill="#F3F4F6" font-size="11" font-family="Inter">• 1% Risk + Hard SL</text>
-        <text x="247" y="110" fill="#F3F4F6" font-size="11" font-family="Inter">• Repeatable playbook</text>
-        <rect x="425" y="32" width="180" height="130" rx="8" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/>
-        <text x="466" y="60" fill="#EF4444" font-size="13" font-family="Space Grotesk" font-weight="700">GAMBLING</text>
-        <text x="442" y="88" fill="#F3F4F6" font-size="11" font-family="Inter">• Impulse / No SL</text>
-        <text x="442" y="110" fill="#F3F4F6" font-size="11" font-family="Inter">• Chasing losses</text>
-        <text x="165" y="190" fill="#9CA3AF" font-size="12" font-family="Inter">Risk rules and documented edge separate trading from gambling.</text>
+        <rect x="35" y="32" width="180" height="130" rx="8" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/>
+        <text x="72" y="60" fill="var(--info)" font-size="13" font-family="Newsreader" font-weight="700">INVESTING</text>
+        <text x="52" y="88" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• Years-long horizon</text>
+        <text x="52" y="110" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• Broad compounding</text>
+        <rect x="230" y="32" width="180" height="130" rx="8" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="275" y="60" fill="var(--bull)" font-size="13" font-family="Newsreader" font-weight="700">TRADING</text>
+        <text x="247" y="88" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• 1% Risk + Hard SL</text>
+        <text x="247" y="110" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• Repeatable playbook</text>
+        <rect x="425" y="32" width="180" height="130" rx="8" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/>
+        <text x="466" y="60" fill="var(--bear)" font-size="13" font-family="Newsreader" font-weight="700">GAMBLING</text>
+        <text x="442" y="88" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• Impulse / No SL</text>
+        <text x="442" y="110" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">• Chasing losses</text>
+        <text x="165" y="190" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Risk rules and documented edge separate trading from gambling.</text>
       `,
       asset_classes: `
-        <rect x="30" y="40" width="110" height="100" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/><text x="56" y="75" fill="#38BDF8" font-size="12" font-family="JetBrains Mono" font-weight="700">FOREX</text><text x="46" y="100" fill="#9CA3AF" font-size="10.5" font-family="Inter">24/5 · Tight</text>
-        <rect x="148" y="40" width="110" height="100" rx="6" fill="rgba(217,160,54,0.16)" stroke="#D9A036"/><text x="166" y="75" fill="#D9A036" font-size="12" font-family="JetBrains Mono" font-weight="700">XAU/USD</text><text x="162" y="100" fill="#9CA3AF" font-size="10.5" font-family="Inter">Gold · Fast</text>
-        <rect x="266" y="40" width="110" height="100" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10B981"/><text x="290" y="75" fill="#10B981" font-size="12" font-family="JetBrains Mono" font-weight="700">STOCKS</text><text x="278" y="100" fill="#9CA3AF" font-size="10.5" font-family="Inter">Session Hrs</text>
-        <rect x="384" y="40" width="110" height="100" rx="6" fill="rgba(168,85,247,0.12)" stroke="#A855F7"/><text x="404" y="75" fill="#A855F7" font-size="12" font-family="JetBrains Mono" font-weight="700">INDICES</text><text x="396" y="100" fill="#9CA3AF" font-size="10.5" font-family="Inter">SPY / US100</text>
-        <rect x="502" y="40" width="110" height="100" rx="6" fill="rgba(239,68,68,0.12)" stroke="#EF4444"/><text x="524" y="75" fill="#EF4444" font-size="12" font-family="JetBrains Mono" font-weight="700">CRYPTO</text><text x="514" y="100" fill="#9CA3AF" font-size="10.5" font-family="Inter">24/7 · High Vol</text>
-        <text x="140" y="178" fill="#9CA3AF" font-size="12" font-family="Inter">Master 1–2 markets first; adjust position size to each asset's volatility.</text>
+        <rect x="30" y="40" width="110" height="100" rx="6" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/><text x="56" y="75" fill="var(--info)" font-size="12" font-family="IBM Plex Mono" font-weight="700">FOREX</text><text x="46" y="100" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">24/5 · Tight</text>
+        <rect x="148" y="40" width="110" height="100" rx="6" fill="rgba(217,160,54,0.16)" stroke="var(--accent)"/><text x="166" y="75" fill="var(--accent)" font-size="12" font-family="IBM Plex Mono" font-weight="700">XAU/USD</text><text x="162" y="100" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">Gold · Fast</text>
+        <rect x="266" y="40" width="110" height="100" rx="6" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/><text x="290" y="75" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono" font-weight="700">STOCKS</text><text x="278" y="100" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">Session Hrs</text>
+        <rect x="384" y="40" width="110" height="100" rx="6" fill="rgba(168,85,247,0.12)" stroke="#A855F7"/><text x="404" y="75" fill="#A855F7" font-size="12" font-family="IBM Plex Mono" font-weight="700">INDICES</text><text x="396" y="100" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">SPY / US100</text>
+        <rect x="502" y="40" width="110" height="100" rx="6" fill="rgba(239,68,68,0.12)" stroke="var(--bear)"/><text x="524" y="75" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono" font-weight="700">CRYPTO</text><text x="514" y="100" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">24/7 · High Vol</text>
+        <text x="140" y="178" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Master 1–2 markets first; adjust position size to each asset's volatility.</text>
       `,
       currency_pair: `
-        <rect x="90" y="42" width="180" height="80" rx="8" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="130" y="76" fill="#10B981" font-size="16" font-family="JetBrains Mono" font-weight="700">EUR (Base)</text>
-        <text x="138" y="100" fill="#9CA3AF" font-size="11.5" font-family="Inter">Always 1 Unit</text>
-        <text x="296" y="90" fill="#D9A036" font-size="26" font-family="JetBrains Mono">/</text>
-        <rect x="340" y="42" width="210" height="80" rx="8" fill="rgba(56,189,248,0.14)" stroke="#38BDF8"/>
-        <text x="380" y="76" fill="#38BDF8" font-size="16" font-family="JetBrains Mono" font-weight="700">USD (Quote)</text>
-        <text x="366" y="100" fill="#9CA3AF" font-size="11.5" font-family="Inter">= 1.0550 Dollars per 1 Euro</text>
-        <text x="120" y="168" fill="#F3F4F6" font-size="12.5" font-family="Inter">EUR/USD rising = Euro stronger vs Dollar · XAU/USD = Price of 1 oz Gold in USD</text>
+        <rect x="90" y="42" width="180" height="80" rx="8" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="130" y="76" fill="var(--bull)" font-size="16" font-family="IBM Plex Mono" font-weight="700">EUR (Base)</text>
+        <text x="138" y="100" fill="var(--text-secondary)" font-size="11.5" font-family="Plus Jakarta Sans">Always 1 Unit</text>
+        <text x="296" y="90" fill="var(--accent)" font-size="26" font-family="IBM Plex Mono">/</text>
+        <rect x="340" y="42" width="210" height="80" rx="8" fill="rgba(56,189,248,0.14)" stroke="var(--info)"/>
+        <text x="380" y="76" fill="var(--info)" font-size="16" font-family="IBM Plex Mono" font-weight="700">USD (Quote)</text>
+        <text x="366" y="100" fill="var(--text-secondary)" font-size="11.5" font-family="Plus Jakarta Sans">= 1.0550 Dollars per 1 Euro</text>
+        <text x="120" y="168" fill="var(--text-primary)" font-size="12.5" font-family="Plus Jakarta Sans">EUR/USD rising = Euro stronger vs Dollar · XAU/USD = Price of 1 oz Gold in USD</text>
       `,
       long_vs_short: `
-        <rect x="55" y="34" width="245" height="126" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-        <text x="120" y="60" fill="#10B981" font-size="14" font-family="Space Grotesk" font-weight="700">LONG (BUY)</text>
-        <polyline points="80,136 135,112 195,88 265,58" fill="none" stroke="#10B981" stroke-width="3"/>
-        <text x="82" y="148" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">Buy Low → Sell High</text>
-        <rect x="340" y="34" width="245" height="126" rx="8" fill="rgba(239,68,68,0.12)" stroke="#EF4444"/>
-        <text x="400" y="60" fill="#EF4444" font-size="14" font-family="Space Grotesk" font-weight="700">SHORT (SELL)</text>
-        <polyline points="365,68 425,92 485,116 555,140" fill="none" stroke="#EF4444" stroke-width="3"/>
-        <text x="368" y="148" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">Sell High → Buy Low</text>
-        <text x="155" y="190" fill="#9CA3AF" font-size="12" font-family="Inter">Both directions require a hard Stop-Loss before entry.</text>
+        <rect x="55" y="34" width="245" height="126" rx="8" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/>
+        <text x="120" y="60" fill="var(--bull)" font-size="14" font-family="Newsreader" font-weight="700">LONG (BUY)</text>
+        <polyline points="80,136 135,112 195,88 265,58" fill="none" stroke="var(--bull)" stroke-width="3"/>
+        <text x="82" y="148" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">Buy Low → Sell High</text>
+        <rect x="340" y="34" width="245" height="126" rx="8" fill="rgba(239,68,68,0.12)" stroke="var(--bear)"/>
+        <text x="400" y="60" fill="var(--bear)" font-size="14" font-family="Newsreader" font-weight="700">SHORT (SELL)</text>
+        <polyline points="365,68 425,92 485,116 555,140" fill="none" stroke="var(--bear)" stroke-width="3"/>
+        <text x="368" y="148" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">Sell High → Buy Low</text>
+        <text x="155" y="190" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Both directions require a hard Stop-Loss before entry.</text>
       `,
       pips_lots: `
-        <rect x="45" y="35" width="170" height="110" rx="8" fill="rgba(217,160,54,0.12)" stroke="#D9A036"/>
-        <text x="68" y="62" fill="#D9A036" font-size="12.5" font-family="JetBrains Mono" font-weight="700">0.01 MICRO LOT</text>
-        <text x="68" y="88" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">FX: $0.10 / pip</text>
-        <text x="68" y="110" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">Gold: $1 / $1 move</text>
-        <rect x="235" y="35" width="170" height="110" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/>
-        <text x="262" y="62" fill="#38BDF8" font-size="12.5" font-family="JetBrains Mono" font-weight="700">0.10 MINI LOT</text>
-        <text x="258" y="88" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">FX: $1.00 / pip</text>
-        <text x="258" y="110" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">Gold: $10 / $1 move</text>
-        <rect x="425" y="35" width="170" height="110" rx="8" fill="rgba(239,68,68,0.12)" stroke="#EF4444"/>
-        <text x="444" y="62" fill="#EF4444" font-size="12.5" font-family="JetBrains Mono" font-weight="700">1.00 STD LOT</text>
-        <text x="446" y="88" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">FX: $10.00 / pip</text>
-        <text x="446" y="110" fill="#F3F4F6" font-size="11.5" font-family="JetBrains Mono">Gold: $100 / $1 move</text>
-        <text x="120" y="182" fill="#9CA3AF" font-size="12" font-family="Inter">Always compute Lot size from Dollar Risk ÷ Stop Distance (never guess).</text>
+        <rect x="45" y="35" width="170" height="110" rx="8" fill="rgba(217,160,54,0.12)" stroke="var(--accent)"/>
+        <text x="68" y="62" fill="var(--accent)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">0.01 MICRO LOT</text>
+        <text x="68" y="88" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">FX: $0.10 / pip</text>
+        <text x="68" y="110" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">Gold: $1 / $1 move</text>
+        <rect x="235" y="35" width="170" height="110" rx="8" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/>
+        <text x="262" y="62" fill="var(--info)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">0.10 MINI LOT</text>
+        <text x="258" y="88" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">FX: $1.00 / pip</text>
+        <text x="258" y="110" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">Gold: $10 / $1 move</text>
+        <rect x="425" y="35" width="170" height="110" rx="8" fill="rgba(239,68,68,0.12)" stroke="var(--bear)"/>
+        <text x="444" y="62" fill="var(--bear)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">1.00 STD LOT</text>
+        <text x="446" y="88" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">FX: $10.00 / pip</text>
+        <text x="446" y="110" fill="var(--text-primary)" font-size="11.5" font-family="IBM Plex Mono">Gold: $100 / $1 move</text>
+        <text x="120" y="182" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Always compute Lot size from Dollar Risk ÷ Stop Distance (never guess).</text>
       `,
       leverage_margin: `
-        <rect x="55" y="45" width="210" height="95" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-        <text x="76" y="76" fill="#10B981" font-size="13" font-family="Space Grotesk" font-weight="700">1% RISK CAP ($10)</text>
-        <text x="76" y="100" fill="#9CA3AF" font-size="11.5" font-family="Inter">Hard Stop-Loss protects equity</text>
-        <rect x="355" y="45" width="230" height="95" rx="8" fill="rgba(239,68,68,0.15)" stroke="#EF4444"/>
-        <text x="376" y="76" fill="#EF4444" font-size="13" font-family="Space Grotesk" font-weight="700">20x UNHEDGED LEVERAGE</text>
-        <text x="376" y="100" fill="#9CA3AF" font-size="11.5" font-family="Inter">Just a -5% move = 100% Wipeout</text>
-        <text x="125" y="176" fill="#9CA3AF" font-size="12" font-family="Inter">Leverage is borrowing capacity; Position Size × Stop Distance is your true risk.</text>
+        <rect x="55" y="45" width="210" height="95" rx="8" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/>
+        <text x="76" y="76" fill="var(--bull)" font-size="13" font-family="Newsreader" font-weight="700">1% RISK CAP ($10)</text>
+        <text x="76" y="100" fill="var(--text-secondary)" font-size="11.5" font-family="Plus Jakarta Sans">Hard Stop-Loss protects equity</text>
+        <rect x="355" y="45" width="230" height="95" rx="8" fill="rgba(239,68,68,0.15)" stroke="var(--bear)"/>
+        <text x="376" y="76" fill="var(--bear)" font-size="13" font-family="Newsreader" font-weight="700">20x UNHEDGED LEVERAGE</text>
+        <text x="376" y="100" fill="var(--text-secondary)" font-size="11.5" font-family="Plus Jakarta Sans">Just a -5% move = 100% Wipeout</text>
+        <text x="125" y="176" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Leverage is borrowing capacity; Position Size × Stop Distance is your true risk.</text>
       `,
       pnl_spread: `
-        <rect x="65" y="42" width="510" height="44" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="90" y="69" fill="#10B981" font-size="13" font-family="JetBrains Mono">Gross Move − (Spread + Commission) = Net P&amp;L</text>
-        <rect x="65" y="104" width="510" height="44" rx="6" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/>
-        <text x="90" y="131" fill="#EF4444" font-size="13" font-family="JetBrains Mono">Units = Max Risk ÷ (Stop Distance + Fee per Unit)</text>
-        <text x="120" y="182" fill="#9CA3AF" font-size="12" font-family="Inter">Include fees inside unit sizing so worst-case stop-outs obey your 1% risk cap.</text>
+        <rect x="65" y="42" width="510" height="44" rx="6" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="90" y="69" fill="var(--bull)" font-size="13" font-family="IBM Plex Mono">Gross Move − (Spread + Commission) = Net P&amp;L</text>
+        <rect x="65" y="104" width="510" height="44" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/>
+        <text x="90" y="131" fill="var(--bear)" font-size="13" font-family="IBM Plex Mono">Units = Max Risk ÷ (Stop Distance + Fee per Unit)</text>
+        <text x="120" y="182" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Include fees inside unit sizing so worst-case stop-outs obey your 1% risk cap.</text>
       `,
       chart_anatomy: `
-        <rect x="55" y="25" width="490" height="145" fill="none" stroke="#374151" stroke-width="1.5"/>
-        <line x1="120" y1="55" x2="120" y2="115" stroke="#10B981" stroke-width="2"/><rect x="112" y="70" width="16" height="32" fill="#10B981"/>
-        <line x1="200" y1="45" x2="200" y2="105" stroke="#10B981" stroke-width="2"/><rect x="192" y="55" width="16" height="34" fill="#10B981"/>
-        <line x1="280" y1="50" x2="280" y2="120" stroke="#EF4444" stroke-width="2"/><rect x="272" y="60" width="16" height="42" fill="#EF4444"/>
+        <rect x="55" y="25" width="490" height="145" fill="none" stroke="var(--border-strong)" stroke-width="1.5"/>
+        <line x1="120" y1="55" x2="120" y2="115" stroke="var(--bull)" stroke-width="2"/><rect x="112" y="70" width="16" height="32" fill="var(--bull)"/>
+        <line x1="200" y1="45" x2="200" y2="105" stroke="var(--bull)" stroke-width="2"/><rect x="192" y="55" width="16" height="34" fill="var(--bull)"/>
+        <line x1="280" y1="50" x2="280" y2="120" stroke="var(--bear)" stroke-width="2"/><rect x="272" y="60" width="16" height="42" fill="var(--bear)"/>
         <rect x="112" y="148" width="16" height="20" fill="rgba(16,185,129,0.35)"/>
         <rect x="192" y="142" width="16" height="26" fill="rgba(16,185,129,0.35)"/>
         <rect x="272" y="145" width="16" height="23" fill="rgba(239,68,68,0.35)"/>
-        <text x="555" y="55" fill="#D9A036" font-size="11" font-family="JetBrains Mono">PRICE</text>
-        <text x="555" y="75" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">AXIS</text>
-        <text x="250" y="192" fill="#9CA3AF" font-size="11" font-family="JetBrains Mono">TIME AXIS (15M / 1H / 4H / 1D)</text>
-        <text x="330" y="155" fill="#9CA3AF" font-size="11" font-family="Inter">Volume Histogram</text>
+        <text x="555" y="55" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">PRICE</text>
+        <text x="555" y="75" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">AXIS</text>
+        <text x="250" y="192" fill="var(--text-secondary)" font-size="11" font-family="IBM Plex Mono">TIME AXIS (15M / 1H / 4H / 1D)</text>
+        <text x="330" y="155" fill="var(--text-secondary)" font-size="11" font-family="Plus Jakarta Sans">Volume Histogram</text>
       `,
       guided_first_trade: `
-        <rect x="25" y="52" width="108" height="72" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/><text x="38" y="88" fill="#38BDF8" font-size="11.5" font-family="JetBrains Mono" font-weight="700">1. BIAS</text>
-        <rect x="145" y="52" width="108" height="72" rx="6" fill="rgba(239,68,68,0.12)" stroke="#EF4444"/><text x="155" y="88" fill="#EF4444" font-size="11.5" font-family="JetBrains Mono" font-weight="700">2. STOP (SL)</text>
-        <rect x="265" y="52" width="108" height="72" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10B981"/><text x="276" y="88" fill="#10B981" font-size="11.5" font-family="JetBrains Mono" font-weight="700">3. TARGET (2R)</text>
-        <rect x="385" y="52" width="108" height="72" rx="6" fill="rgba(217,160,54,0.14)" stroke="#D9A036"/><text x="398" y="88" fill="#D9A036" font-size="11.5" font-family="JetBrains Mono" font-weight="700">4. 1% SIZE</text>
-        <rect x="505" y="52" width="108" height="72" rx="6" fill="rgba(168,85,247,0.14)" stroke="#A855F7"/><text x="518" y="88" fill="#A855F7" font-size="11.5" font-family="JetBrains Mono" font-weight="700">5. REVIEW</text>
-        <text x="140" y="168" fill="#9CA3AF" font-size="12" font-family="Inter">Follow the 5-step risk-first checklist on every virtual trade.</text>
+        <rect x="25" y="52" width="108" height="72" rx="6" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/><text x="38" y="88" fill="var(--info)" font-size="11.5" font-family="IBM Plex Mono" font-weight="700">1. BIAS</text>
+        <rect x="145" y="52" width="108" height="72" rx="6" fill="rgba(239,68,68,0.12)" stroke="var(--bear)"/><text x="155" y="88" fill="var(--bear)" font-size="11.5" font-family="IBM Plex Mono" font-weight="700">2. STOP (SL)</text>
+        <rect x="265" y="52" width="108" height="72" rx="6" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/><text x="276" y="88" fill="var(--bull)" font-size="11.5" font-family="IBM Plex Mono" font-weight="700">3. TARGET (2R)</text>
+        <rect x="385" y="52" width="108" height="72" rx="6" fill="rgba(217,160,54,0.14)" stroke="var(--accent)"/><text x="398" y="88" fill="var(--accent)" font-size="11.5" font-family="IBM Plex Mono" font-weight="700">4. 1% SIZE</text>
+        <rect x="505" y="52" width="108" height="72" rx="6" fill="rgba(168,85,247,0.14)" stroke="#A855F7"/><text x="518" y="88" fill="#A855F7" font-size="11.5" font-family="IBM Plex Mono" font-weight="700">5. REVIEW</text>
+        <text x="140" y="168" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Follow the 5-step risk-first checklist on every virtual trade.</text>
       `,
       order_book: `
-        <rect x="60" y="34" width="220" height="120" rx="8" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-        <text x="90" y="60" fill="#10B981" font-size="13" font-family="JetBrains Mono" font-weight="700">BID BOOK (Buyers)</text>
-        <text x="90" y="88" fill="#F3F4F6" font-size="12" font-family="JetBrains Mono">2,640.00  |  45 oz</text>
-        <text x="90" y="110" fill="#9CA3AF" font-size="12" font-family="JetBrains Mono">2,639.50  |  120 oz</text>
-        <rect x="360" y="34" width="220" height="120" rx="8" fill="rgba(239,68,68,0.12)" stroke="#EF4444"/>
-        <text x="390" y="60" fill="#EF4444" font-size="13" font-family="JetBrains Mono" font-weight="700">ASK BOOK (Sellers)</text>
-        <text x="390" y="88" fill="#F3F4F6" font-size="12" font-family="JetBrains Mono">2,640.35  |  30 oz</text>
-        <text x="390" y="110" fill="#9CA3AF" font-size="12" font-family="JetBrains Mono">2,641.00  |  110 oz</text>
-        <text x="292" y="95" fill="#D9A036" font-size="12" font-family="JetBrains Mono">$0.35</text>
-        <text x="285" y="112" fill="#9CA3AF" font-size="10.5" font-family="Inter">Spread</text>
-        <text x="120" y="184" fill="#9CA3AF" font-size="12" font-family="Inter">Limit orders add liquidity; Market &amp; Stop-Market orders consume liquidity.</text>
+        <rect x="60" y="34" width="220" height="120" rx="8" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/>
+        <text x="90" y="60" fill="var(--bull)" font-size="13" font-family="IBM Plex Mono" font-weight="700">BID BOOK (Buyers)</text>
+        <text x="90" y="88" fill="var(--text-primary)" font-size="12" font-family="IBM Plex Mono">2,640.00  |  45 oz</text>
+        <text x="90" y="110" fill="var(--text-secondary)" font-size="12" font-family="IBM Plex Mono">2,639.50  |  120 oz</text>
+        <rect x="360" y="34" width="220" height="120" rx="8" fill="rgba(239,68,68,0.12)" stroke="var(--bear)"/>
+        <text x="390" y="60" fill="var(--bear)" font-size="13" font-family="IBM Plex Mono" font-weight="700">ASK BOOK (Sellers)</text>
+        <text x="390" y="88" fill="var(--text-primary)" font-size="12" font-family="IBM Plex Mono">2,640.35  |  30 oz</text>
+        <text x="390" y="110" fill="var(--text-secondary)" font-size="12" font-family="IBM Plex Mono">2,641.00  |  110 oz</text>
+        <text x="292" y="95" fill="var(--accent)" font-size="12" font-family="IBM Plex Mono">$0.35</text>
+        <text x="285" y="112" fill="var(--text-secondary)" font-size="10.5" font-family="Plus Jakarta Sans">Spread</text>
+        <text x="120" y="184" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Limit orders add liquidity; Market &amp; Stop-Market orders consume liquidity.</text>
       `,
       candlestick: `
-        <line x1="150" y1="28" x2="150" y2="182" stroke="#10B981" stroke-width="3"/><rect x="130" y="65" width="40" height="75" rx="3" fill="#10B981"/>
-        <text x="188" y="38" fill="#9CA3AF" font-size="12" font-family="JetBrains Mono">HIGH (Upper Wick = Rejection)</text>
-        <text x="188" y="74" fill="#10B981" font-size="12" font-family="JetBrains Mono">CLOSE</text>
-        <text x="188" y="144" fill="#10B981" font-size="12" font-family="JetBrains Mono">OPEN</text>
-        <text x="188" y="180" fill="#9CA3AF" font-size="12" font-family="JetBrains Mono">LOW (Lower Wick = Demand Absorbed)</text>
-        <line x1="490" y1="35" x2="490" y2="175" stroke="#EF4444" stroke-width="3"/><rect x="470" y="60" width="40" height="70" rx="3" fill="#EF4444"/>
-        <text x="435" y="198" fill="#EF4444" font-size="12" font-family="Space Grotesk" font-weight="600">BEARISH CANDLE</text>
-        <text x="95" y="198" fill="#10B981" font-size="12" font-family="Space Grotesk" font-weight="600">BULLISH CANDLE</text>
+        <line x1="150" y1="28" x2="150" y2="182" stroke="var(--bull)" stroke-width="3"/><rect x="130" y="65" width="40" height="75" rx="3" fill="var(--bull)"/>
+        <text x="188" y="38" fill="var(--text-secondary)" font-size="12" font-family="IBM Plex Mono">HIGH (Upper Wick = Rejection)</text>
+        <text x="188" y="74" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono">CLOSE</text>
+        <text x="188" y="144" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono">OPEN</text>
+        <text x="188" y="180" fill="var(--text-secondary)" font-size="12" font-family="IBM Plex Mono">LOW (Lower Wick = Demand Absorbed)</text>
+        <line x1="490" y1="35" x2="490" y2="175" stroke="var(--bear)" stroke-width="3"/><rect x="470" y="60" width="40" height="70" rx="3" fill="var(--bear)"/>
+        <text x="435" y="198" fill="var(--bear)" font-size="12" font-family="Newsreader" font-weight="600">BEARISH CANDLE</text>
+        <text x="95" y="198" fill="var(--bull)" font-size="12" font-family="Newsreader" font-weight="600">BULLISH CANDLE</text>
       `,
       bos_structure: `
-        <polyline points="40,170 110,105 160,135 250,65 305,100 410,35 465,75 585,25" fill="none" stroke="#10B981" stroke-width="3"/>
-        <line x1="110" y1="105" x2="225" y2="105" stroke="#D9A036" stroke-dasharray="5 4" stroke-width="1.6"/><text x="145" y="96" fill="#D9A036" font-size="11" font-family="JetBrains Mono">BOS</text>
-        <line x1="250" y1="65" x2="385" y2="65" stroke="#D9A036" stroke-dasharray="5 4" stroke-width="1.6"/><text x="305" y="57" fill="#D9A036" font-size="11" font-family="JetBrains Mono">BOS</text>
-        <circle cx="160" cy="135" r="5" fill="#38BDF8"/><text x="148" y="154" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">HL</text>
-        <circle cx="305" cy="100" r="5" fill="#38BDF8"/><text x="293" y="120" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">HL</text>
-        <circle cx="465" cy="75" r="5" fill="#38BDF8"/><text x="453" y="95" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">HL</text>
-        <text x="140" y="192" fill="#9CA3AF" font-size="12" font-family="Inter">Uptrend = Higher Highs + Higher Lows + Candle-Close BOS</text>
+        <polyline points="40,170 110,105 160,135 250,65 305,100 410,35 465,75 585,25" fill="none" stroke="var(--bull)" stroke-width="3"/>
+        <line x1="110" y1="105" x2="225" y2="105" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="145" y="96" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">BOS</text>
+        <line x1="250" y1="65" x2="385" y2="65" stroke="var(--accent)" stroke-dasharray="5 4" stroke-width="1.6"/><text x="305" y="57" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">BOS</text>
+        <circle cx="160" cy="135" r="5" fill="var(--info)"/><text x="148" y="154" fill="var(--info)" font-size="11" font-family="IBM Plex Mono">HL</text>
+        <circle cx="305" cy="100" r="5" fill="var(--info)"/><text x="293" y="120" fill="var(--info)" font-size="11" font-family="IBM Plex Mono">HL</text>
+        <circle cx="465" cy="75" r="5" fill="var(--info)"/><text x="453" y="95" fill="var(--info)" font-size="11" font-family="IBM Plex Mono">HL</text>
+        <text x="140" y="192" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Uptrend = Higher Highs + Higher Lows + Candle-Close BOS</text>
       `,
       sr_flip: `
         <rect x="40" y="92" width="560" height="22" fill="rgba(217,160,54,0.16)" stroke="rgba(217,160,54,0.45)" stroke-dasharray="4 3"/>
-        <polyline points="50,175 110,114 165,155 230,114 285,150 355,48 415,96 555,32" fill="none" stroke="#F3F4F6" stroke-width="2.6"/>
-        <circle cx="110" cy="114" r="5" fill="#EF4444"/><circle cx="230" cy="114" r="5" fill="#EF4444"/><circle cx="415" cy="96" r="6" fill="#10B981"/>
-        <text x="95" y="84" fill="#EF4444" font-size="11" font-family="JetBrains Mono">RESISTANCE</text>
-        <text x="370" y="132" fill="#10B981" font-size="12" font-family="JetBrains Mono" font-weight="700">S/R FLIP RETEST (ENTRY)</text>
+        <polyline points="50,175 110,114 165,155 230,114 285,150 355,48 415,96 555,32" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>
+        <circle cx="110" cy="114" r="5" fill="var(--bear)"/><circle cx="230" cy="114" r="5" fill="var(--bear)"/><circle cx="415" cy="96" r="6" fill="var(--bull)"/>
+        <text x="95" y="84" fill="var(--bear)" font-size="11" font-family="IBM Plex Mono">RESISTANCE</text>
+        <text x="370" y="132" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono" font-weight="700">S/R FLIP RETEST (ENTRY)</text>
       `,
       ema_trend: `
-        <polyline points="40,165 110,130 165,142 245,95 305,112 405,62 475,78 585,30" fill="none" stroke="#F3F4F6" stroke-width="2.5"/>
-        <path d="M40,175 Q240,135 585,55" fill="none" stroke="#38BDF8" stroke-width="2.4"/>
-        <path d="M40,188 Q260,160 585,92" fill="none" stroke="#D9A036" stroke-width="2"/>
-        <circle cx="305" cy="112" r="5" fill="#10B981"/><text x="278" y="132" fill="#10B981" font-size="11" font-family="JetBrains Mono">EMA 20 Bounce</text>
-        <text x="480" y="64" fill="#38BDF8" font-size="11" font-family="JetBrains Mono">EMA 20</text>
-        <text x="480" y="108" fill="#D9A036" font-size="11" font-family="JetBrains Mono">EMA 50</text>
+        <polyline points="40,165 110,130 165,142 245,95 305,112 405,62 475,78 585,30" fill="none" stroke="var(--text-primary)" stroke-width="2.5"/>
+        <path d="M40,175 Q240,135 585,55" fill="none" stroke="var(--info)" stroke-width="2.4"/>
+        <path d="M40,188 Q260,160 585,92" fill="none" stroke="var(--accent)" stroke-width="2"/>
+        <circle cx="305" cy="112" r="5" fill="var(--bull)"/><text x="278" y="132" fill="var(--bull)" font-size="11" font-family="IBM Plex Mono">EMA 20 Bounce</text>
+        <text x="480" y="64" fill="var(--info)" font-size="11" font-family="IBM Plex Mono">EMA 20</text>
+        <text x="480" y="108" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">EMA 50</text>
       `,
       rsi_divergence: `
-        <polyline points="50,95 140,42 220,76 320,28 390,70" fill="none" stroke="#F3F4F6" stroke-width="2.4"/>
-        <line x1="140" y1="42" x2="320" y2="28" stroke="#10B981" stroke-dasharray="4 3"/><text x="195" y="25" fill="#10B981" font-size="11" font-family="JetBrains Mono">PRICE HIGHER HIGH</text>
-        <line x1="40" y1="112" x2="600" y2="112" stroke="#374151"/>
-        <polyline points="50,158 140,126 220,162 320,144 390,176" fill="none" stroke="#D9A036" stroke-width="2.4"/>
-        <line x1="140" y1="126" x2="320" y2="144" stroke="#EF4444" stroke-dasharray="4 3"/><text x="200" y="128" fill="#EF4444" font-size="11" font-family="JetBrains Mono">RSI LOWER HIGH (BEARISH DIV)</text>
-        <text x="425" y="75" fill="#EF4444" font-size="11.5" font-family="Inter">Momentum fading at resistance</text>
+        <polyline points="50,95 140,42 220,76 320,28 390,70" fill="none" stroke="var(--text-primary)" stroke-width="2.4"/>
+        <line x1="140" y1="42" x2="320" y2="28" stroke="var(--bull)" stroke-dasharray="4 3"/><text x="195" y="25" fill="var(--bull)" font-size="11" font-family="IBM Plex Mono">PRICE HIGHER HIGH</text>
+        <line x1="40" y1="112" x2="600" y2="112" stroke="var(--border-strong)"/>
+        <polyline points="50,158 140,126 220,162 320,144 390,176" fill="none" stroke="var(--accent)" stroke-width="2.4"/>
+        <line x1="140" y1="126" x2="320" y2="144" stroke="var(--bear)" stroke-dasharray="4 3"/><text x="200" y="128" fill="var(--bear)" font-size="11" font-family="IBM Plex Mono">RSI LOWER HIGH (BEARISH DIV)</text>
+        <text x="425" y="75" fill="var(--bear)" font-size="11.5" font-family="Plus Jakarta Sans">Momentum fading at resistance</text>
       `,
       bb_squeeze: `
-        <path d="M50,45 L190,82 L330,84 L410,40 L570,22" fill="none" stroke="#38BDF8" stroke-width="2"/>
-        <path d="M50,155 L190,118 L330,116 L410,145 L570,158" fill="none" stroke="#38BDF8" stroke-width="2"/>
-        <rect x="190" y="84" width="140" height="32" fill="rgba(217,160,54,0.16)" stroke="#D9A036" stroke-dasharray="4 3"/>
-        <polyline points="60,100 190,100 330,98 415,52 555,34" fill="none" stroke="#10B981" stroke-width="2.5"/>
-        <text x="205" y="74" fill="#D9A036" font-size="11.5" font-family="JetBrains Mono">SQUEEZE</text>
-        <text x="415" y="82" fill="#10B981" font-size="11.5" font-family="JetBrains Mono">EXPANSION</text>
+        <path d="M50,45 L190,82 L330,84 L410,40 L570,22" fill="none" stroke="var(--info)" stroke-width="2"/>
+        <path d="M50,155 L190,118 L330,116 L410,145 L570,158" fill="none" stroke="var(--info)" stroke-width="2"/>
+        <rect x="190" y="84" width="140" height="32" fill="rgba(217,160,54,0.16)" stroke="var(--accent)" stroke-dasharray="4 3"/>
+        <polyline points="60,100 190,100 330,98 415,52 555,34" fill="none" stroke="var(--bull)" stroke-width="2.5"/>
+        <text x="205" y="74" fill="var(--accent)" font-size="11.5" font-family="IBM Plex Mono">SQUEEZE</text>
+        <text x="415" y="82" fill="var(--bull)" font-size="11.5" font-family="IBM Plex Mono">EXPANSION</text>
       `,
       bull_flag: `
-        <polyline points="55,175 130,115 190,52 230,72 265,64 300,82 335,74 430,32 545,18" fill="none" stroke="#10B981" stroke-width="2.8"/>
-        <line x1="190" y1="52" x2="345" y2="75" stroke="#D9A036" stroke-dasharray="4 3" stroke-width="1.6"/>
-        <line x1="190" y1="74" x2="345" y2="97" stroke="#D9A036" stroke-dasharray="4 3" stroke-width="1.6"/>
-        <text x="80" y="95" fill="#F3F4F6" font-size="11" font-family="JetBrains Mono">IMPULSE</text>
-        <text x="225" y="116" fill="#D9A036" font-size="11" font-family="JetBrains Mono">SHALLOW FLAG</text>
-        <text x="425" y="55" fill="#10B981" font-size="11" font-family="JetBrains Mono">BREAKOUT</text>
+        <polyline points="55,175 130,115 190,52 230,72 265,64 300,82 335,74 430,32 545,18" fill="none" stroke="var(--bull)" stroke-width="2.8"/>
+        <line x1="190" y1="52" x2="345" y2="75" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.6"/>
+        <line x1="190" y1="74" x2="345" y2="97" stroke="var(--accent)" stroke-dasharray="4 3" stroke-width="1.6"/>
+        <text x="80" y="95" fill="var(--text-primary)" font-size="11" font-family="IBM Plex Mono">IMPULSE</text>
+        <text x="225" y="116" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">SHALLOW FLAG</text>
+        <text x="425" y="55" fill="var(--bull)" font-size="11" font-family="IBM Plex Mono">BREAKOUT</text>
       `,
       drawdown_curve: `
-        <rect x="60" y="28" width="120" height="36" rx="5" fill="rgba(16,185,129,0.16)" stroke="#10B981"/><text x="76" y="50" fill="#10B981" font-size="12" font-family="JetBrains Mono">-10% → +11.1%</text>
-        <rect x="200" y="28" width="125" height="36" rx="5" fill="rgba(217,160,54,0.18)" stroke="#D9A036"/><text x="214" y="50" fill="#D9A036" font-size="12" font-family="JetBrains Mono">-25% → +33.3%</text>
-        <rect x="345" y="28" width="125" height="36" rx="5" fill="rgba(239,68,68,0.18)" stroke="#EF4444"/><text x="359" y="50" fill="#EF4444" font-size="12" font-family="JetBrains Mono">-50% → +100%</text>
-        <rect x="490" y="28" width="120" height="36" rx="5" fill="rgba(239,68,68,0.32)" stroke="#EF4444"/><text x="502" y="50" fill="#EF4444" font-size="12" font-family="JetBrains Mono">-75% → +300%</text>
-        <path d="M70,155 Q300,150 560,82" fill="none" stroke="#EF4444" stroke-width="3"/>
-        <text x="70" y="185" fill="#9CA3AF" font-size="12" font-family="Inter">Losses require exponentially larger gains to recover.</text>
+        <rect x="60" y="28" width="120" height="36" rx="5" fill="rgba(16,185,129,0.16)" stroke="var(--bull)"/><text x="76" y="50" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono">-10% → +11.1%</text>
+        <rect x="200" y="28" width="125" height="36" rx="5" fill="rgba(217,160,54,0.18)" stroke="var(--accent)"/><text x="214" y="50" fill="var(--accent)" font-size="12" font-family="IBM Plex Mono">-25% → +33.3%</text>
+        <rect x="345" y="28" width="125" height="36" rx="5" fill="rgba(239,68,68,0.18)" stroke="var(--bear)"/><text x="359" y="50" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono">-50% → +100%</text>
+        <rect x="490" y="28" width="120" height="36" rx="5" fill="rgba(239,68,68,0.32)" stroke="var(--bear)"/><text x="502" y="50" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono">-75% → +300%</text>
+        <path d="M70,155 Q300,150 560,82" fill="none" stroke="var(--bear)" stroke-width="3"/>
+        <text x="70" y="185" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Losses require exponentially larger gains to recover.</text>
       `,
       r_multiple: `
-        <rect x="70" y="38" width="210" height="44" rx="6" fill="rgba(239,68,68,0.18)" stroke="#EF4444"/><text x="105" y="65" fill="#EF4444" font-size="13" font-family="JetBrains Mono" font-weight="700">RISK = -1R ($500)</text>
-        <rect x="70" y="102" width="490" height="54" rx="6" fill="rgba(16,185,129,0.18)" stroke="#10B981"/><text x="150" y="134" fill="#10B981" font-size="14" font-family="JetBrains Mono" font-weight="700">TARGET REWARD = +2.5R ($1,250)</text>
-        <text x="70" y="186" fill="#9CA3AF" font-size="12" font-family="Inter">At 2.5R reward-to-risk, breakeven win rate is 28.6%.</text>
+        <rect x="70" y="38" width="210" height="44" rx="6" fill="rgba(239,68,68,0.18)" stroke="var(--bear)"/><text x="105" y="65" fill="var(--bear)" font-size="13" font-family="IBM Plex Mono" font-weight="700">RISK = -1R ($500)</text>
+        <rect x="70" y="102" width="490" height="54" rx="6" fill="rgba(16,185,129,0.18)" stroke="var(--bull)"/><text x="150" y="134" fill="var(--bull)" font-size="14" font-family="IBM Plex Mono" font-weight="700">TARGET REWARD = +2.5R ($1,250)</text>
+        <text x="70" y="186" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">At 2.5R reward-to-risk, breakeven win rate is 28.6%.</text>
       `,
       position_sizing: `
-        <rect x="50" y="42" width="540" height="50" rx="6" fill="rgba(217,160,54,0.14)" stroke="#D9A036"/>
-        <text x="75" y="72" fill="#D9A036" font-size="14" font-family="JetBrains Mono" font-weight="700">Units = Dollar Risk ÷ (Stop Distance + Fee/Unit)</text>
-        <rect x="50" y="110" width="255" height="56" rx="6" fill="rgba(16,185,129,0.12)" stroke="#10B981"/>
-        <text x="72" y="136" fill="#10B981" font-size="12" font-family="JetBrains Mono">Tight Stop → Larger Size</text>
-        <text x="72" y="155" fill="#9CA3AF" font-size="11" font-family="Inter">Same $100 risk</text>
-        <rect x="335" y="110" width="255" height="56" rx="6" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/>
-        <text x="357" y="136" fill="#38BDF8" font-size="12" font-family="JetBrains Mono">Wide Stop → Smaller Size</text>
-        <text x="357" y="155" fill="#9CA3AF" font-size="11" font-family="Inter">Always round lots DOWN</text>
+        <rect x="50" y="42" width="540" height="50" rx="6" fill="rgba(217,160,54,0.14)" stroke="var(--accent)"/>
+        <text x="75" y="72" fill="var(--accent)" font-size="14" font-family="IBM Plex Mono" font-weight="700">Units = Dollar Risk ÷ (Stop Distance + Fee/Unit)</text>
+        <rect x="50" y="110" width="255" height="56" rx="6" fill="rgba(16,185,129,0.12)" stroke="var(--bull)"/>
+        <text x="72" y="136" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono">Tight Stop → Larger Size</text>
+        <text x="72" y="155" fill="var(--text-secondary)" font-size="11" font-family="Plus Jakarta Sans">Same $100 risk</text>
+        <rect x="335" y="110" width="255" height="56" rx="6" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/>
+        <text x="357" y="136" fill="var(--info)" font-size="12" font-family="IBM Plex Mono">Wide Stop → Smaller Size</text>
+        <text x="357" y="155" fill="var(--text-secondary)" font-size="11" font-family="Plus Jakarta Sans">Always round lots DOWN</text>
       `,
       trailing_stop: `
-        <polyline points="50,165 130,120 190,140 290,72 350,96 470,40 560,26" fill="none" stroke="#10B981" stroke-width="2.6"/>
-        <line x1="50" y1="150" x2="210" y2="150" stroke="#EF4444" stroke-dasharray="4 3"/><text x="60" y="143" fill="#EF4444" font-size="10.5" font-family="JetBrains Mono">Initial SL (-1R)</text>
-        <line x1="280" y1="104" x2="550" y2="104" stroke="#D9A036" stroke-dasharray="4 3"/><text x="365" y="120" fill="#D9A036" font-size="10.5" font-family="JetBrains Mono">Trail SL (+1R = +0.5R locked on 50%)</text>
-        <circle cx="290" cy="72" r="5" fill="#10B981"/><text x="235" y="58" fill="#10B981" font-size="10.5" font-family="JetBrains Mono">Close 50% @ +2R (+1.0R)</text>
+        <polyline points="50,165 130,120 190,140 290,72 350,96 470,40 560,26" fill="none" stroke="var(--bull)" stroke-width="2.6"/>
+        <line x1="50" y1="150" x2="210" y2="150" stroke="var(--bear)" stroke-dasharray="4 3"/><text x="60" y="143" fill="var(--bear)" font-size="10.5" font-family="IBM Plex Mono">Initial SL (-1R)</text>
+        <line x1="280" y1="104" x2="550" y2="104" stroke="var(--accent)" stroke-dasharray="4 3"/><text x="365" y="120" fill="var(--accent)" font-size="10.5" font-family="IBM Plex Mono">Trail SL (+1R = +0.5R locked on 50%)</text>
+        <circle cx="290" cy="72" r="5" fill="var(--bull)"/><text x="235" y="58" fill="var(--bull)" font-size="10.5" font-family="IBM Plex Mono">Close 50% @ +2R (+1.0R)</text>
       `,
       liquidity_sweep: `
-        <line x1="60" y1="68" x2="560" y2="68" stroke="#EF4444" stroke-dasharray="5 4" stroke-width="1.6"/>
-        <text x="70" y="58" fill="#EF4444" font-size="11" font-family="JetBrains Mono">EQUAL HIGHS (BUY-SIDE LIQUIDITY / STOPS)</text>
-        <polyline points="60,150 130,72 200,125 280,72 340,118 395,38 430,86 540,170" fill="none" stroke="#F3F4F6" stroke-width="2.6"/>
-        <circle cx="395" cy="38" r="6" fill="#D9A036"/><text x="410" y="42" fill="#D9A036" font-size="12" font-family="JetBrains Mono" font-weight="700">SWEEP WICK</text>
-        <circle cx="430" cy="86" r="5" fill="#10B981"/><text x="444" y="92" fill="#10B981" font-size="11" font-family="JetBrains Mono">RECLAIM SHORT</text>
+        <line x1="60" y1="68" x2="560" y2="68" stroke="var(--bear)" stroke-dasharray="5 4" stroke-width="1.6"/>
+        <text x="70" y="58" fill="var(--bear)" font-size="11" font-family="IBM Plex Mono">EQUAL HIGHS (BUY-SIDE LIQUIDITY / STOPS)</text>
+        <polyline points="60,150 130,72 200,125 280,72 340,118 395,38 430,86 540,170" fill="none" stroke="var(--text-primary)" stroke-width="2.6"/>
+        <circle cx="395" cy="38" r="6" fill="var(--accent)"/><text x="410" y="42" fill="var(--accent)" font-size="12" font-family="IBM Plex Mono" font-weight="700">SWEEP WICK</text>
+        <circle cx="430" cy="86" r="5" fill="var(--bull)"/><text x="444" y="92" fill="var(--bull)" font-size="11" font-family="IBM Plex Mono">RECLAIM SHORT</text>
       `,
       fvg_imbalance: `
-        <line x1="120" y1="125" x2="120" y2="175" stroke="#10B981" stroke-width="2"/><rect x="106" y="135" width="28" height="30" fill="#10B981"/><text x="86" y="190" fill="#9CA3AF" font-size="10.5" font-family="JetBrains Mono">Candle 1</text>
-        <line x1="210" y1="45" x2="210" y2="150" stroke="#10B981" stroke-width="2"/><rect x="196" y="58" width="28" height="82" fill="#10B981"/><text x="176" y="190" fill="#9CA3AF" font-size="10.5" font-family="JetBrains Mono">Candle 2</text>
-        <line x1="300" y1="32" x2="300" y2="90" stroke="#10B981" stroke-width="2"/><rect x="286" y="42" width="28" height="36" fill="#10B981"/><text x="266" y="190" fill="#9CA3AF" font-size="10.5" font-family="JetBrains Mono">Candle 3</text>
-        <rect x="135" y="90" width="440" height="35" fill="rgba(217,160,54,0.18)" stroke="#D9A036" stroke-dasharray="4 3"/>
-        <text x="345" y="112" fill="#D9A036" font-size="12" font-family="JetBrains Mono" font-weight="700">FAIR VALUE GAP (IMBALANCE)</text>
-        <polyline points="315,65 390,104 520,38" fill="none" stroke="#38BDF8" stroke-width="2.2" stroke-dasharray="5 3"/>
+        <line x1="120" y1="125" x2="120" y2="175" stroke="var(--bull)" stroke-width="2"/><rect x="106" y="135" width="28" height="30" fill="var(--bull)"/><text x="86" y="190" fill="var(--text-secondary)" font-size="10.5" font-family="IBM Plex Mono">Candle 1</text>
+        <line x1="210" y1="45" x2="210" y2="150" stroke="var(--bull)" stroke-width="2"/><rect x="196" y="58" width="28" height="82" fill="var(--bull)"/><text x="176" y="190" fill="var(--text-secondary)" font-size="10.5" font-family="IBM Plex Mono">Candle 2</text>
+        <line x1="300" y1="32" x2="300" y2="90" stroke="var(--bull)" stroke-width="2"/><rect x="286" y="42" width="28" height="36" fill="var(--bull)"/><text x="266" y="190" fill="var(--text-secondary)" font-size="10.5" font-family="IBM Plex Mono">Candle 3</text>
+        <rect x="135" y="90" width="440" height="35" fill="rgba(217,160,54,0.18)" stroke="var(--accent)" stroke-dasharray="4 3"/>
+        <text x="345" y="112" fill="var(--accent)" font-size="12" font-family="IBM Plex Mono" font-weight="700">FAIR VALUE GAP (IMBALANCE)</text>
+        <polyline points="315,65 390,104 520,38" fill="none" stroke="var(--info)" stroke-width="2.2" stroke-dasharray="5 3"/>
       `,
       mtf_pyramid: `
-        <rect x="160" y="25" width="320" height="44" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38BDF8"/><text x="215" y="52" fill="#38BDF8" font-size="12.5" font-family="JetBrains Mono" font-weight="700">HTF (4H / 1D): Bias &amp; Targets</text>
-        <rect x="120" y="82" width="400" height="44" rx="6" fill="rgba(217,160,54,0.14)" stroke="#D9A036"/><text x="195" y="109" fill="#D9A036" font-size="12.5" font-family="JetBrains Mono" font-weight="700">ITF (1H / 15M): Pullback Setup Zone</text>
-        <rect x="80" y="139" width="480" height="44" rx="6" fill="rgba(16,185,129,0.14)" stroke="#10B981"/><text x="165" y="166" fill="#10B981" font-size="12.5" font-family="JetBrains Mono" font-weight="700">LTF (5M): Precision CHoCH Entry + Tight SL</text>
+        <rect x="160" y="25" width="320" height="44" rx="6" fill="rgba(56,189,248,0.14)" stroke="var(--info)"/><text x="215" y="52" fill="var(--info)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">HTF (4H / 1D): Bias &amp; Targets</text>
+        <rect x="120" y="82" width="400" height="44" rx="6" fill="rgba(217,160,54,0.14)" stroke="var(--accent)"/><text x="195" y="109" fill="var(--accent)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">ITF (1H / 15M): Pullback Setup Zone</text>
+        <rect x="80" y="139" width="480" height="44" rx="6" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/><text x="165" y="166" fill="var(--bull)" font-size="12.5" font-family="IBM Plex Mono" font-weight="700">LTF (5M): Precision CHoCH Entry + Tight SL</text>
       `,
       sessions_flow: `
-        <rect x="40" y="50" width="160" height="80" rx="6" fill="rgba(156,163,175,0.12)" stroke="#6B7280"/><text x="68" y="84" fill="#9CA3AF" font-size="12" font-family="JetBrains Mono">ASIA SESSION</text><text x="72" y="106" fill="#9CA3AF" font-size="11" font-family="Inter">Often ranges</text>
-        <rect x="220" y="50" width="175" height="80" rx="6" fill="rgba(56,189,248,0.14)" stroke="#38BDF8"/><text x="252" y="84" fill="#38BDF8" font-size="12" font-family="JetBrains Mono">LONDON OPEN</text><text x="246" y="106" fill="#F3F4F6" font-size="11" font-family="Inter">Sweeps Asia H/L</text>
-        <rect x="415" y="50" width="185" height="80" rx="6" fill="rgba(16,185,129,0.16)" stroke="#10B981"/><text x="435" y="84" fill="#10B981" font-size="12" font-family="JetBrains Mono">LDN / NY OVERLAP</text><text x="445" y="106" fill="#F3F4F6" font-size="11" font-family="Inter">Peak Volume &amp; Trend</text>
-        <text x="125" y="170" fill="#9CA3AF" font-size="12" font-family="Inter">Check CPI/FOMC calendar &amp; cap correlated USD exposure to 2%–3%.</text>
+        <rect x="40" y="50" width="160" height="80" rx="6" fill="rgba(156,163,175,0.12)" stroke="#6B7280"/><text x="68" y="84" fill="var(--text-secondary)" font-size="12" font-family="IBM Plex Mono">ASIA SESSION</text><text x="72" y="106" fill="var(--text-secondary)" font-size="11" font-family="Plus Jakarta Sans">Often ranges</text>
+        <rect x="220" y="50" width="175" height="80" rx="6" fill="rgba(56,189,248,0.14)" stroke="var(--info)"/><text x="252" y="84" fill="var(--info)" font-size="12" font-family="IBM Plex Mono">LONDON OPEN</text><text x="246" y="106" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">Sweeps Asia H/L</text>
+        <rect x="415" y="50" width="185" height="80" rx="6" fill="rgba(16,185,129,0.16)" stroke="var(--bull)"/><text x="435" y="84" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono">LDN / NY OVERLAP</text><text x="445" y="106" fill="var(--text-primary)" font-size="11" font-family="Plus Jakarta Sans">Peak Volume &amp; Trend</text>
+        <text x="125" y="170" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Check CPI/FOMC calendar &amp; cap correlated USD exposure to 2%–3%.</text>
       `,
       playbook_system: `
-        <rect x="55" y="40" width="245" height="115" rx="8" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="80" y="70" fill="#10B981" font-size="13" font-family="JetBrains Mono" font-weight="700">GRADE A+ PROCESS (-1R)</text>
-        <text x="80" y="96" fill="#F3F4F6" font-size="11.5" font-family="Inter">Followed setup, 1% risk, SL, thesis</text>
-        <text x="80" y="118" fill="#10B981" font-size="11.5" font-family="Inter">Outcome = Variance (Good trade)</text>
-        <rect x="340" y="40" width="245" height="115" rx="8" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/>
-        <text x="365" y="70" fill="#EF4444" font-size="13" font-family="JetBrains Mono" font-weight="700">GRADE F IMPULSE (+2R)</text>
-        <text x="365" y="96" fill="#F3F4F6" font-size="11.5" font-family="Inter">5% risk, FOMO, no thesis</text>
-        <text x="365" y="118" fill="#EF4444" font-size="11.5" font-family="Inter">Outcome = Luck (Dangerous habit)</text>
+        <rect x="55" y="40" width="245" height="115" rx="8" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="80" y="70" fill="var(--bull)" font-size="13" font-family="IBM Plex Mono" font-weight="700">GRADE A+ PROCESS (-1R)</text>
+        <text x="80" y="96" fill="var(--text-primary)" font-size="11.5" font-family="Plus Jakarta Sans">Followed setup, 1% risk, SL, thesis</text>
+        <text x="80" y="118" fill="var(--bull)" font-size="11.5" font-family="Plus Jakarta Sans">Outcome = Variance (Good trade)</text>
+        <rect x="340" y="40" width="245" height="115" rx="8" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/>
+        <text x="365" y="70" fill="var(--bear)" font-size="13" font-family="IBM Plex Mono" font-weight="700">GRADE F IMPULSE (+2R)</text>
+        <text x="365" y="96" fill="var(--text-primary)" font-size="11.5" font-family="Plus Jakarta Sans">5% risk, FOMO, no thesis</text>
+        <text x="365" y="118" fill="var(--bear)" font-size="11.5" font-family="Plus Jakarta Sans">Outcome = Luck (Dangerous habit)</text>
       `,
       psychology_loop: `
-        <rect x="55" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/><text x="72" y="70" fill="#EF4444" font-size="12" font-family="JetBrains Mono">1. Loss → Anger</text>
-        <rect x="245" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.18)" stroke="#EF4444"/><text x="262" y="70" fill="#EF4444" font-size="12" font-family="JetBrains Mono">2. 2x Revenge Bet</text>
-        <rect x="435" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.28)" stroke="#EF4444"/><text x="458" y="70" fill="#EF4444" font-size="12" font-family="JetBrains Mono">3. Tilt Blowup</text>
-        <rect x="110" y="122" width="420" height="50" rx="8" fill="rgba(16,185,129,0.14)" stroke="#10B981"/>
-        <text x="145" y="152" fill="#10B981" font-size="13" font-family="JetBrains Mono" font-weight="700">CIRCUIT BREAKER: -3R Daily Limit = Lock Platform</text>
+        <rect x="55" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/><text x="72" y="70" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono">1. Loss → Anger</text>
+        <rect x="245" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.18)" stroke="var(--bear)"/><text x="262" y="70" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono">2. 2x Revenge Bet</text>
+        <rect x="435" y="38" width="150" height="55" rx="6" fill="rgba(239,68,68,0.28)" stroke="var(--bear)"/><text x="458" y="70" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono">3. Tilt Blowup</text>
+        <rect x="110" y="122" width="420" height="50" rx="8" fill="rgba(16,185,129,0.14)" stroke="var(--bull)"/>
+        <text x="145" y="152" fill="var(--bull)" font-size="13" font-family="IBM Plex Mono" font-weight="700">CIRCUIT BREAKER: -3R Daily Limit = Lock Platform</text>
       `,
       monte_carlo: `
-        <path d="M50,120 Q200,90 580,35" fill="none" stroke="#10B981" stroke-width="2.4"/><text x="510" y="28" fill="#10B981" font-size="11" font-family="JetBrains Mono">P90 Path</text>
-        <path d="M50,120 Q220,105 580,75" fill="none" stroke="#D9A036" stroke-width="2.4"/><text x="510" y="68" fill="#D9A036" font-size="11" font-family="JetBrains Mono">Median</text>
-        <path d="M50,120 Q180,155 320,145 T580,115" fill="none" stroke="#EF4444" stroke-width="2.4"/><text x="510" y="132" fill="#EF4444" font-size="11" font-family="JetBrains Mono">P10 / DD</text>
-        <text x="70" y="182" fill="#9CA3AF" font-size="12" font-family="Inter">100 randomized trade sequences expose 90th-Pct Worst Drawdown before risking capital.</text>
+        <path d="M50,120 Q200,90 580,35" fill="none" stroke="var(--bull)" stroke-width="2.4"/><text x="510" y="28" fill="var(--bull)" font-size="11" font-family="IBM Plex Mono">P90 Path</text>
+        <path d="M50,120 Q220,105 580,75" fill="none" stroke="var(--accent)" stroke-width="2.4"/><text x="510" y="68" fill="var(--accent)" font-size="11" font-family="IBM Plex Mono">Median</text>
+        <path d="M50,120 Q180,155 320,145 T580,115" fill="none" stroke="var(--bear)" stroke-width="2.4"/><text x="510" y="132" fill="var(--bear)" font-size="11" font-family="IBM Plex Mono">P10 / DD</text>
+        <text x="70" y="182" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">100 randomized trade sequences expose 90th-Pct Worst Drawdown before risking capital.</text>
       `,
       audit_loop: `
-        <rect x="55" y="45" width="160" height="80" rx="8" fill="rgba(56,189,248,0.12)" stroke="#38BDF8"/><text x="75" y="80" fill="#38BDF8" font-size="12" font-family="JetBrains Mono" font-weight="700">A+ SETUPS</text><text x="85" y="102" fill="#10B981" font-size="13" font-family="JetBrains Mono">+14.0R</text>
-        <rect x="240" y="45" width="160" height="80" rx="8" fill="rgba(239,68,68,0.14)" stroke="#EF4444"/><text x="260" y="80" fill="#EF4444" font-size="12" font-family="JetBrains Mono" font-weight="700">FOMO LEAKS</text><text x="275" y="102" fill="#EF4444" font-size="13" font-family="JetBrains Mono">-9.0R</text>
-        <rect x="425" y="45" width="165" height="80" rx="8" fill="rgba(16,185,129,0.16)" stroke="#10B981"/><text x="442" y="80" fill="#10B981" font-size="12" font-family="JetBrains Mono" font-weight="700">CUT LEAKS</text><text x="438" y="102" fill="#F3F4F6" font-size="12" font-family="JetBrains Mono">+5R → +14R (2.8×)</text>
-        <text x="145" y="168" fill="#9CA3AF" font-size="12" font-family="Inter">Auditing emotional leaks often multiplies net performance faster than new indicators.</text>
+        <rect x="55" y="45" width="160" height="80" rx="8" fill="rgba(56,189,248,0.12)" stroke="var(--info)"/><text x="75" y="80" fill="var(--info)" font-size="12" font-family="IBM Plex Mono" font-weight="700">A+ SETUPS</text><text x="85" y="102" fill="var(--bull)" font-size="13" font-family="IBM Plex Mono">+14.0R</text>
+        <rect x="240" y="45" width="160" height="80" rx="8" fill="rgba(239,68,68,0.14)" stroke="var(--bear)"/><text x="260" y="80" fill="var(--bear)" font-size="12" font-family="IBM Plex Mono" font-weight="700">FOMO LEAKS</text><text x="275" y="102" fill="var(--bear)" font-size="13" font-family="IBM Plex Mono">-9.0R</text>
+        <rect x="425" y="45" width="165" height="80" rx="8" fill="rgba(16,185,129,0.16)" stroke="var(--bull)"/><text x="442" y="80" fill="var(--bull)" font-size="12" font-family="IBM Plex Mono" font-weight="700">CUT LEAKS</text><text x="438" y="102" fill="var(--text-primary)" font-size="12" font-family="IBM Plex Mono">+5R → +14R (2.8×)</text>
+        <text x="145" y="168" fill="var(--text-secondary)" font-size="12" font-family="Plus Jakarta Sans">Auditing emotional leaks often multiplies net performance faster than new indicators.</text>
       `
     };
 
