@@ -1,7 +1,7 @@
 window.Meridian = window.Meridian || {};
 
 window.Meridian.Store = (function () {
-  const STORAGE_KEY = 'meridian_trading_v3';
+  const STORAGE_KEY = 'meridian_trading_v4';
 
   const RANKS = [
     { tier: 1, name: 'Apprentice', minXp: 0 },
@@ -275,12 +275,15 @@ window.Meridian.Store = (function () {
 
   function load() {
     try {
-      const raw = localStorage.getItem(STORAGE_KEY);
+      const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('meridian_trading_v3');
       if (raw) {
         const parsed = JSON.parse(raw);
         const def = createCleanPersonalState({ onboarded: false });
+        const migratedFromV3 = !localStorage.getItem(STORAGE_KEY);
         state = Object.assign({}, def, parsed);
+        if (migratedFromV3) state.theme = 'light';
         ensureDailyMissions(state);
+        if (migratedFromV3) save();
       } else {
         state = createCleanPersonalState({ onboarded: false });
         save();

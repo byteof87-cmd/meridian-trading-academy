@@ -10,169 +10,134 @@
     href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600;700&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,600;1,6..72,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
     rel="stylesheet"
   />
-  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="styles.css?v=4" />
 </head>
 <body>
   <div class="app-shell">
-    <!-- Mobile backdrop -->
+    <!-- Mobile Navigation Drawer & Backdrop -->
     <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-
-    <!-- Left Navigation Rail -->
-    <aside id="app-sidebar" class="sidebar" aria-label="Primary navigation">
-      <div class="sidebar-brand">
-        <div class="brand-mark" aria-hidden="true">
-          <svg width="24" height="24" viewBox="0 0 24 24" fill="none">
-            <circle cx="12" cy="12" r="9.5" stroke="#C99738" stroke-width="1.4"/>
-            <line x1="12" y1="2" x2="12" y2="22" stroke="#ECE7DC" stroke-width="1.3"/>
-            <line x1="2" y1="12" x2="22" y2="12" stroke="#C99738" stroke-width="1.1" stroke-dasharray="2 2"/>
-            <circle cx="12" cy="12" r="2.2" fill="#C99738"/>
-          </svg>
-        </div>
-        <div class="brand-text">
-          <span class="brand-name">MERIDIAN</span>
-          <span class="brand-sub">TRADING ACADEMY</span>
-        </div>
+    <aside id="app-sidebar" class="mobile-drawer" aria-label="Mobile navigation">
+      <div class="drawer-header">
+        <span class="brand-name">MERIDIAN</span>
+        <button id="btn-close-drawer" class="icon-btn" aria-label="Close navigation menu">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><line x1="3" y1="3" x2="13" y2="13"/><line x1="13" y1="3" x2="3" y2="13"/></svg>
+        </button>
       </div>
-
-      <nav class="sidebar-nav" role="navigation" aria-label="Workspace sections">
-        <button class="nav-item active" data-view="dashboard" aria-current="page">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
-          </span>
-          <span class="nav-label">Overview</span>
-          <span class="nav-kbd">1</span>
-        </button>
-
-        <button class="nav-item" data-view="academy">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"/><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
-          </span>
-          <span class="nav-label">Academy</span>
-          <span class="nav-kbd">2</span>
-        </button>
-
-        <button class="nav-item" data-view="lab">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="M7 14l4-4 4 3 5-6"/></svg>
-          </span>
-          <span class="nav-label">Trading Lab</span>
-          <span class="nav-kbd">3</span>
-        </button>
-
-        <button class="nav-item" data-view="tools">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="4" y="2" width="16" height="20" rx="2"/><line x1="8" y1="6" x2="16" y2="6"/><line x1="8" y1="10" x2="10" y2="10"/><line x1="14" y1="10" x2="16" y2="10"/><line x1="8" y1="14" x2="10" y2="14"/><line x1="14" y1="14" x2="16" y2="14"/><line x1="8" y1="18" x2="16" y2="18"/></svg>
-          </span>
-          <span class="nav-label">Risk &amp; Edge</span>
-          <span class="nav-kbd">4</span>
-        </button>
-
-        <button class="nav-item" data-view="journal">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg>
-          </span>
-          <span class="nav-label">Trade Journal</span>
-          <span class="nav-kbd">5</span>
-        </button>
-
-        <button class="nav-item" data-view="drills">
-          <span class="nav-icon" aria-hidden="true">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/></svg>
-          </span>
-          <span class="nav-label">Pattern Drills</span>
-          <span class="nav-kbd">6</span>
-        </button>
+      <nav class="drawer-nav" role="navigation" aria-label="Mobile sections">
+        <button class="nav-item active" data-view="dashboard" aria-current="page"><span class="nav-label">Overview</span><span class="nav-kbd">1</span></button>
+        <button class="nav-item" data-view="academy"><span class="nav-label">Academy</span><span class="nav-kbd">2</span></button>
+        <button class="nav-item" data-view="lab"><span class="nav-label">Trading Lab</span><span class="nav-kbd">3</span></button>
+        <button class="nav-item" data-view="tools"><span class="nav-label">Risk &amp; Edge</span><span class="nav-kbd">4</span></button>
+        <button class="nav-item" data-view="journal"><span class="nav-label">Trade Journal</span><span class="nav-kbd">5</span></button>
+        <button class="nav-item" data-view="drills"><span class="nav-label">Pattern Drills</span><span class="nav-kbd">6</span></button>
       </nav>
-
-      <div class="sidebar-footer">
-        <div class="xp-card">
-          <div class="xp-card-top">
-            <span id="sidebar-rank-name" class="xp-rank">Level 1 · Apprentice</span>
-            <span id="sidebar-xp-val" class="mono muted">0 XP</span>
-          </div>
-          <div class="progress-track" aria-label="Rank XP progress">
-            <div id="sidebar-xp-bar" class="progress-fill" style="width: 0%"></div>
-          </div>
-          <div id="sidebar-xp-next" class="xp-next muted">Next: Chartist (250 XP)</div>
+      <div class="drawer-footer">
+        <button class="btn btn-sm btn-full js-toggle-demo">Explore Demo Account</button>
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:6px;">
+          <button class="btn btn-ghost btn-sm js-export-backup">Export</button>
+          <button class="btn btn-ghost btn-sm js-import-backup">Import</button>
         </div>
-
-        <div style="display:grid; grid-template-columns: 1fr 1fr; gap:6px;">
-          <button id="btn-export-backup" class="btn btn-ghost btn-sm" title="Download progress & journal JSON backup">Export</button>
-          <button id="btn-import-backup" class="btn btn-ghost btn-sm" title="Restore progress from JSON backup">Import</button>
-          <input id="backup-import-input" type="file" accept=".json,application/json" class="hidden" />
-        </div>
-
-        <button id="btn-toggle-demo" class="btn btn-sm btn-full" title="Explore pre-loaded demo stats or return to your clean personal account">
-          Explore Demo Account
-        </button>
-
-        <button id="btn-reset-demo" class="btn btn-ghost btn-sm btn-full" title="Reset personal account and re-open onboarding">
-          Reset Account
-        </button>
+        <button class="btn btn-ghost btn-sm btn-full js-reset-account">Reset Account</button>
       </div>
     </aside>
 
-    <!-- Main Workspace Column -->
-    <div class="workspace-col">
-      <!-- Top Market Tape & Status Bar -->
-      <header class="topbar">
-        <div class="topbar-left">
+    <!-- Tier 1: Committed Deep Pine Ink Editorial Masthead -->
+    <header class="masthead">
+      <div class="masthead-inner">
+        <div class="masthead-left">
           <button id="btn-mobile-menu" class="icon-btn mobile-only" aria-label="Open navigation menu" aria-expanded="false">
-            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="3" y1="6" x2="21" y2="6"/><line x1="3" y1="12" x2="21" y2="12"/><line x1="3" y1="18" x2="21" y2="18"/></svg>
           </button>
 
-          <span class="badge badge-neutral mono" style="font-size:10px; flex-shrink:0;" title="Simulated market prices for educational practice">SIMULATED</span>
-          <div id="market-tape" class="market-tape" aria-label="Simulated market ticker">
-            <!-- Populated by app.js -->
-          </div>
+          <a href="#dashboard" class="brand-lockup" id="brand-home-link">
+            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+              <circle cx="12" cy="12" r="9.5" stroke="#D4A143" stroke-width="1.4"/>
+              <line x1="12" y1="2" x2="12" y2="22" stroke="#ECE7DC" stroke-width="1.3"/>
+              <line x1="2" y1="12" x2="22" y2="12" stroke="#D4A143" stroke-width="1.1" stroke-dasharray="2 2"/>
+              <circle cx="12" cy="12" r="2.2" fill="#D4A143"/>
+            </svg>
+            <span class="brand-name">MERIDIAN</span>
+          </a>
+
+          <nav class="masthead-nav" role="navigation" aria-label="Primary sections">
+            <button class="nav-item active" data-view="dashboard" aria-current="page">Overview</button>
+            <button class="nav-item" data-view="academy">Academy</button>
+            <button class="nav-item" data-view="lab">Trading Lab</button>
+            <button class="nav-item" data-view="tools">Risk &amp; Edge</button>
+            <button class="nav-item" data-view="journal">Journal</button>
+            <button class="nav-item" data-view="drills">Drills</button>
+          </nav>
         </div>
 
-        <div class="topbar-right">
-          <div class="topbar-pill" title="Paper Trading Account Equity">
-            <span class="pill-label">EQUITY</span>
-            <span id="topbar-equity" class="pill-value mono">$100,000.00</span>
+        <div class="masthead-right">
+          <div class="masthead-stat">
+            <span class="stat-lbl">EQUITY</span>
+            <span id="topbar-equity" class="mono stat-val">$10,000.00</span>
           </div>
-          <div class="topbar-pill rank-pill" title="Current Mastery Rank">
+          <div class="masthead-stat hide-xs">
             <span class="rank-dot" aria-hidden="true"></span>
-            <span id="topbar-rank" class="pill-value">Apprentice</span>
+            <span id="topbar-rank" class="stat-val">Apprentice</span>
+            <span id="sidebar-xp-val" class="mono stat-xp">0 XP</span>
           </div>
-          <button id="btn-theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Toggle theme">
-            <svg id="icon-sun" class="hidden" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
-            <svg id="icon-moon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
+
+          <button id="btn-theme-toggle" class="icon-btn" aria-label="Toggle light and dark theme" title="Switch Vellum Light / Pine Dark theme">
+            <svg id="icon-sun" class="hidden" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="5"/><line x1="12" y1="1" x2="12" y2="3"/><line x1="12" y1="21" x2="12" y2="23"/><line x1="4.22" y1="4.22" x2="5.64" y2="5.64"/><line x1="18.36" y1="18.36" x2="19.78" y2="19.78"/><line x1="1" y1="12" x2="3" y2="12"/><line x1="21" y1="12" x2="23" y2="12"/><line x1="4.22" y1="19.78" x2="5.64" y2="18.36"/><line x1="18.36" y1="5.64" x2="19.78" y2="4.22"/></svg>
+            <svg id="icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12.79A9 9 0 1 1 11.21 3 7 7 0 0 0 21 12.79z"/></svg>
           </button>
+
+          <div class="account-menu-wrap">
+            <button id="btn-account-menu" class="icon-btn" aria-label="Account, demo mode, and backup menu" aria-expanded="false" title="Account &amp; Backup">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="1"/><circle cx="19" cy="12" r="1"/><circle cx="5" cy="12" r="1"/></svg>
+            </button>
+            <div id="account-popover" class="account-popover hidden" role="menu">
+              <div class="popover-meta">
+                <div id="sidebar-rank-name" class="mono" style="font-size:11px; color:var(--accent);">Level 1 · Apprentice</div>
+                <div id="sidebar-xp-next" class="muted" style="font-size:11.5px;">Next: Chartist (250 XP)</div>
+              </div>
+              <button id="btn-toggle-demo" class="popover-item js-toggle-demo" role="menuitem">Explore Demo Account</button>
+              <button id="btn-export-backup" class="popover-item js-export-backup" role="menuitem">Export JSON Backup</button>
+              <button id="btn-import-backup" class="popover-item js-import-backup" role="menuitem">Import JSON Backup</button>
+              <button id="btn-reset-demo" class="popover-item text-bear js-reset-account" role="menuitem">Reset Account</button>
+              <input id="backup-import-input" type="file" accept=".json,application/json" class="hidden" />
+            </div>
+          </div>
         </div>
-      </header>
-
-      <!-- Demo Account Banner -->
-      <div id="demo-banner" class="demo-banner hidden">
-        <span><strong>Demo Account Mode:</strong> Viewing sample trades &amp; stats. Your personal progress is safely preserved.</span>
-        <button id="btn-exit-demo" class="btn btn-sm btn-primary">Return to My Account</button>
       </div>
+    </header>
 
-      <!-- Active View Container -->
-      <main id="app-main" class="app-main" tabindex="-1">
-        <!-- Views render dynamically here -->
-      </main>
+    <!-- Tier 2: Recessed Simulated Market Tape Ribbon -->
+    <div class="tape-ribbon">
+      <div class="tape-ribbon-inner">
+        <span class="tape-tag mono">SIMULATED TAPE</span>
+        <div id="market-tape" class="market-tape" aria-label="Simulated market ticker"></div>
+      </div>
     </div>
+
+    <!-- Demo Account Banner -->
+    <div id="demo-banner" class="demo-banner hidden">
+      <span><strong>Demo Account Mode:</strong> Viewing sample trades &amp; stats. Your personal progress is preserved.</span>
+      <button id="btn-exit-demo" class="btn btn-sm btn-primary">Return to My Account</button>
+    </div>
+
+    <!-- Main Broadsheet Workspace -->
+    <main id="app-main" class="app-main" tabindex="-1"></main>
   </div>
 
-  <!-- Reusable Modal & Toast Roots -->
   <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true"></div>
   <div id="toast-root" class="toast-root" aria-live="polite"></div>
 
-  <!-- Ordered Scripts (Global Meridian Namespace, works on http:// and file://) -->
-  <script defer src="js/store.js"></script>
-  <script defer src="js/market-engine.js"></script>
-  <script defer src="js/chart-renderer.js"></script>
-  <script defer src="js/curriculum-foundations.js"></script>
-  <script defer src="js/curriculum-data.js"></script>
-  <script defer src="js/drills-data.js"></script>
-  <script defer src="js/views-dashboard.js"></script>
-  <script defer src="js/views-academy.js"></script>
-  <script defer src="js/views-lab.js"></script>
-  <script defer src="js/views-tools.js"></script>
-  <script defer src="js/views-journal.js"></script>
-  <script defer src="js/views-drills.js"></script>
-  <script defer src="js/app.js"></script>
+  <script defer src="js/store.js?v=4"></script>
+  <script defer src="js/market-engine.js?v=4"></script>
+  <script defer src="js/chart-renderer.js?v=4"></script>
+  <script defer src="js/curriculum-foundations.js?v=4"></script>
+  <script defer src="js/curriculum-data.js?v=4"></script>
+  <script defer src="js/drills-data.js?v=4"></script>
+  <script defer src="js/views-dashboard.js?v=4"></script>
+  <script defer src="js/views-academy.js?v=4"></script>
+  <script defer src="js/views-lab.js?v=4"></script>
+  <script defer src="js/views-tools.js?v=4"></script>
+  <script defer src="js/views-journal.js?v=4"></script>
+  <script defer src="js/views-drills.js?v=4"></script>
+  <script defer src="js/app.js?v=4"></script>
 </body>
 </html>

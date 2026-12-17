@@ -54,9 +54,6 @@ window.Meridian.App = (function () {
     const sideXp = document.getElementById('sidebar-xp-val');
     if (sideXp) sideXp.textContent = `${stats.xp} XP`;
 
-    const sideBar = document.getElementById('sidebar-xp-bar');
-    if (sideBar) sideBar.style.width = `${stats.rankProgressPct}%`;
-
     const sideNext = document.getElementById('sidebar-xp-next');
     if (sideNext) {
       sideNext.textContent = stats.nextRank
@@ -65,11 +62,11 @@ window.Meridian.App = (function () {
     }
 
     const demoBanner = document.getElementById('demo-banner');
-    const demoBtn = document.getElementById('btn-toggle-demo');
     if (demoBanner) demoBanner.classList.toggle('hidden', state.mode !== 'demo');
-    if (demoBtn) {
-      demoBtn.textContent = state.mode === 'demo' ? 'Return to My Account' : 'Explore Demo Account';
-    }
+
+    document.querySelectorAll('.js-toggle-demo').forEach(btn => {
+      btn.textContent = state.mode === 'demo' ? 'Return to My Account' : 'Explore Demo Account';
+    });
   }
 
   function applyTheme(theme) {
@@ -100,6 +97,13 @@ window.Meridian.App = (function () {
     const btn = document.getElementById('btn-mobile-menu');
     if (sb) sb.classList.remove('open');
     if (bd) bd.classList.remove('open');
+    if (btn) btn.setAttribute('aria-expanded', 'false');
+  }
+
+  function closeAccountPopover() {
+    const pop = document.getElementById('account-popover');
+    const btn = document.getElementById('btn-account-menu');
+    if (pop) pop.classList.add('hidden');
     if (btn) btn.setAttribute('aria-expanded', 'false');
   }
 
@@ -213,6 +217,7 @@ window.Meridian.App = (function () {
     });
 
     closeMobileDrawer();
+    closeAccountPopover();
     const main = document.getElementById('app-main');
     if (main) {
       viewMap[currentView].render(main, params);
@@ -234,6 +239,14 @@ window.Meridian.App = (function () {
       });
     });
 
+    const homeLink = document.getElementById('brand-home-link');
+    if (homeLink) {
+      homeLink.addEventListener('click', (e) => {
+        e.preventDefault();
+        navigate('dashboard');
+      });
+    }
+
     document.getElementById('btn-theme-toggle').addEventListener('click', () => {
       const next = Store.getState().theme === 'dark' ? 'light' : 'dark';
       Store.setTheme(next);
@@ -241,15 +254,33 @@ window.Meridian.App = (function () {
       navigate(currentView);
     });
 
-    document.getElementById('btn-toggle-demo').addEventListener('click', () => {
-      if (Store.getState().mode === 'demo') {
-        Store.exitDemoMode();
-        toast('Returned to your personal account.', 'bull');
-      } else {
-        Store.enterDemoMode();
-        toast('Switched to Demo Account.', 'bull');
-      }
-      navigate(currentView);
+    const accBtn = document.getElementById('btn-account-menu');
+    const accPop = document.getElementById('account-popover');
+    if (accBtn && accPop) {
+      accBtn.addEventListener('click', (e) => {
+        e.stopPropagation();
+        const opening = accPop.classList.contains('hidden');
+        accPop.classList.toggle('hidden', !opening);
+        accBtn.setAttribute('aria-expanded', String(opening));
+      });
+      document.addEventListener('click', (e) => {
+        if (!accPop.contains(e.target) && e.target !== accBtn) {
+          closeAccountPopover();
+        }
+      });
+    }
+
+    document.querySelectorAll('.js-toggle-demo').forEach(btn => {
+      btn.addEventListener('click', () => {
+        if (Store.getState().mode === 'demo') {
+          Store.exitDemoMode();
+          toast('Returned to your personal account.', 'bull');
+        } else {
+          Store.enterDemoMode();
+          toast('Switched to Demo Account.', 'bull');
+        }
+        navigate(currentView);
+      });
     });
 
     document.getElementById('btn-exit-demo').addEventListener('click', () => {
@@ -258,28 +289,34 @@ window.Meridian.App = (function () {
       navigate(currentView);
     });
 
-    document.getElementById('btn-reset-demo').addEventListener('click', () => {
-      Store.resetPersonalData();
-      applyTheme(Store.getState().theme);
-      toast('Account reset to clean slate.', 'bull');
-      navigate('dashboard');
-      openOnboardingModal();
+    document.querySelectorAll('.js-reset-account').forEach(btn => {
+      btn.addEventListener('click', () => {
+        Store.resetPersonalData();
+        applyTheme(Store.getState().theme);
+        toast('Account reset to clean slate.', 'bull');
+        navigate('dashboard');
+        openOnboardingModal();
+      });
     });
 
-    document.getElementById('btn-export-backup').addEventListener('click', () => {
-      const json = Store.exportBackupJSON();
-      const blob = new Blob([json], { type: 'application/json' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'meridian-backup.json';
-      a.click();
-      URL.revokeObjectURL(url);
-      toast('Exported MERIDIAN JSON backup.', 'bull');
+    document.querySelectorAll('.js-export-backup').forEach(btn => {
+      btn.addEventListener('click', () => {
+        const json = Store.exportBackupJSON();
+        const blob = new Blob([json], { type: 'application/json' });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'meridian-backup.json';
+        a.click();
+        URL.revokeObjectURL(url);
+        toast('Exported MERIDIAN JSON backup.', 'bull');
+      });
     });
 
     const importInput = document.getElementById('backup-import-input');
-    document.getElementById('btn-import-backup').addEventListener('click', () => importInput.click());
+    document.querySelectorAll('.js-import-backup').forEach(btn => {
+      btn.addEventListener('click', () => importInput.click());
+    });
     importInput.addEventListener('change', (e) => {
       const file = e.target.files[0];
       if (!file) return;
@@ -299,6 +336,7 @@ window.Meridian.App = (function () {
     });
 
     const menuBtn = document.getElementById('btn-mobile-menu');
+    const closeBtn = document.getElementById('btn-close-drawer');
     const sb = document.getElementById('app-sidebar');
     const bd = document.getElementById('sidebar-backdrop');
     if (menuBtn && sb && bd) {
@@ -309,6 +347,7 @@ window.Meridian.App = (function () {
         menuBtn.setAttribute('aria-expanded', String(open));
       });
       bd.addEventListener('click', closeMobileDrawer);
+      if (closeBtn) closeBtn.addEventListener('click', closeMobileDrawer);
     }
 
     document.addEventListener('keydown', (e) => {
@@ -322,6 +361,7 @@ window.Meridian.App = (function () {
           modal.innerHTML = '';
         }
         closeMobileDrawer();
+        closeAccountPopover();
         return;
       }
 

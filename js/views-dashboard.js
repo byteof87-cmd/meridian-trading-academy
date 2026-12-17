@@ -20,8 +20,6 @@ window.Meridian.Views.Dashboard = (function () {
     const totalLessons = Curriculum.LESSONS.length;
     const completedCount = state.completedLessons.length;
     const pctMastery = Math.round((completedCount / totalLessons) * 100);
-
-    // For Complete Beginner, recommend Level 0 first; otherwise first incomplete lesson
     const nextLesson = Curriculum.LESSONS.find(l => !state.completedLessons.includes(l.id)) || Curriculum.LESSONS[0];
     const recentTrades = state.trades.slice(0, 5);
     const isBeginner = state.profile && state.profile.level === 'beginner';
@@ -34,44 +32,43 @@ window.Meridian.Views.Dashboard = (function () {
     ];
 
     const primaryAction = missions.find(m => m.cur < m.target) || { view: 'lab' };
-
     const iconCheck = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--bull)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"/></svg>';
     const iconCircle = '<svg width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="var(--text-muted)" stroke-width="1.5" aria-hidden="true"><circle cx="8" cy="8" r="5"/></svg>';
 
     const pfText = stats.profitFactor !== null ? stats.profitFactor.toFixed(2) : '—';
-    const pfSub = stats.profitFactor !== null ? `Max DD: ${stats.maxDrawdownPct.toFixed(2)}%` : `Need 5+ trades & 1+ loss`;
+    const pfSub = stats.profitFactor !== null ? `Max DD: ${stats.maxDrawdownPct.toFixed(2)}%` : 'Need 5+ trades & 1+ loss';
     const expText = stats.expectancyR !== null ? `${stats.expectancyR >= 0 ? '+' : ''}${stats.expectancyR.toFixed(2)}R` : '—';
     const expSub = stats.expectancyR !== null ? `Avg Win +${stats.avgWinR.toFixed(2)}R` : `Insufficient Data (${stats.totalTrades}/5)`;
     const discText = stats.disciplineScore !== null ? `${stats.disciplineScore.toFixed(0)}%` : '—';
 
-    const kpiHtml = `
-      <section class="kpi-strip" aria-label="Account performance KPIs">
-        <div class="kpi-card">
+    const kpiLedgerHtml = `
+      <section class="broadsheet-kpi-bar" aria-label="Account performance ledger">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Virtual Equity</div>
           <div class="kpi-val">${fmtCurrency(stats.equity)}</div>
           <div class="kpi-sub">Start: ${fmtCurrency(stats.startingBalance)}</div>
         </div>
-        <div class="kpi-card">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Net P&amp;L</div>
           <div class="kpi-val ${stats.netPnl >= 0 ? 'text-bull' : 'text-bear'}">${stats.netPnl >= 0 ? '+' : ''}${fmtCurrency(stats.netPnl)}</div>
           <div class="kpi-sub mono">${stats.netReturnPct >= 0 ? '+' : ''}${stats.netReturnPct.toFixed(2)}% return</div>
         </div>
-        <div class="kpi-card">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Win Rate</div>
           <div class="kpi-val">${stats.totalTrades > 0 ? stats.winRate.toFixed(1) + '%' : '—'}</div>
           <div class="kpi-sub">${stats.wins}W / ${stats.losses}L (${stats.totalTrades})</div>
         </div>
-        <div class="kpi-card">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Discipline Score</div>
           <div class="kpi-val text-accent">${discText}</div>
-          <div class="kpi-sub">8-Factor Process Rubric</div>
+          <div class="kpi-sub">8-Factor Process</div>
         </div>
-        <div class="kpi-card">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Profit Factor</div>
           <div class="kpi-val">${pfText}</div>
           <div class="kpi-sub">${pfSub}</div>
         </div>
-        <div class="kpi-card">
+        <div class="broadsheet-kpi-cell">
           <div class="kpi-label">Expectancy</div>
           <div class="kpi-val ${stats.expectancyR !== null && stats.expectancyR >= 0 ? 'text-bull' : ''}">${expText}</div>
           <div class="kpi-sub">${expSub}</div>
@@ -80,25 +77,18 @@ window.Meridian.Views.Dashboard = (function () {
     `;
 
     container.innerHTML = `
-      <div class="view-header">
-        <div>
-          <h1 class="view-title">Welcome back, ${state.profile.name}</h1>
-          <p class="view-subtitle">Make your mistakes with virtual money. Learn. Practice. Review. Improve.</p>
-        </div>
-        <div class="hero-actions">
-          <button class="btn btn-primary" id="dash-start-training">Start Today's Training →</button>
-          <button class="btn" id="dash-go-lab">Open Trading Lab</button>
-        </div>
-      </div>
-
-      <section class="card hero-card">
-        <div class="hero-left">
-          <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center;">
-            <span class="badge badge-accent">Level ${stats.currentRank.tier} · ${stats.currentRank.name}</span>
-            <span class="badge badge-bull mono">Streak: ${dm.streakDays}d</span>
-            <span class="badge badge-neutral mono">${stats.xp} XP</span>
-            <span class="mono muted" style="font-size:12px;">${completedCount}/${totalLessons} Lessons (${pctMastery}%)</span>
+      <section class="broadsheet-hero">
+        <div class="broadsheet-hero-main">
+          <div>
+            <div style="display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+              <span class="badge badge-accent">Level ${stats.currentRank.tier} · ${stats.currentRank.name}</span>
+              <span class="badge badge-bull mono">Streak: ${dm.streakDays}d</span>
+              <span class="mono muted" style="font-size:12px;">${completedCount}/${totalLessons} Lessons · ${stats.xp} XP</span>
+            </div>
+            <h1 class="view-title">Welcome back, ${state.profile.name}.</h1>
+            <p class="view-subtitle" style="margin-top:6px;">Make your mistakes with virtual money. Learn, practice on charts, and audit every decision.</p>
           </div>
+
           <div class="vernier-wrap" aria-label="Curriculum mastery ${pctMastery}%">
             <div class="vernier-scale">
               <div class="vernier-fill" style="width:${pctMastery}%"></div>
@@ -108,14 +98,15 @@ window.Meridian.Views.Dashboard = (function () {
               <span>0%</span><span>25%</span><span>50%</span><span>75%</span><span>100%</span>
             </div>
           </div>
-          <p class="muted" style="font-size: 13px;">
-            ${stats.nextRank
-              ? `Earn ${stats.nextRank.minXp - stats.xp} more XP through lessons (80%+ quiz), drills, and disciplined trades to reach <strong>${stats.nextRank.name}</strong>.`
-              : 'Highest tier unlocked. Keep auditing your execution in the Journal.'}
-          </p>
+
+          <div class="hero-actions">
+            <button class="btn btn-primary" id="dash-start-training">Start Today's Training →</button>
+            <button class="btn" id="dash-go-lab">Open Trading Lab</button>
+          </div>
         </div>
-        <div style="display:flex; flex-direction:column; gap:6px; min-width:270px;">
-          <div class="field-label">Today's Training Missions</div>
+
+        <div class="broadsheet-hero-missions">
+          <div class="field-label" style="margin-bottom:4px;">Today's Training Missions</div>
           ${missions.map(m => `
             <div class="mission-row" data-mview="${m.view}">
               <span style="display:inline-flex; align-items:center; gap:7px;">${m.cur >= m.target ? iconCheck : iconCircle} ${m.label}</span>
@@ -125,14 +116,28 @@ window.Meridian.Views.Dashboard = (function () {
         </div>
       </section>
 
-      ${!isBeginner ? kpiHtml : ''}
+      ${!isBeginner ? kpiLedgerHtml : ''}
 
-      <div class="grid-2">
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <section class="card">
+      <div class="broadsheet-split">
+        <div class="broadsheet-col">
+          <section class="ledger-section" style="border-color: rgba(138, 93, 14, 0.35);">
+            <div class="card-header">
+              <h3 class="card-title">Behavioral Trading Coach</h3>
+              <span class="badge ${coach.hasEnoughData ? 'badge-accent' : 'badge-neutral'}">${coach.hasEnoughData ? 'Live Audit' : 'Need 5+ Trades'}</span>
+            </div>
+            <h4 style="font-size:15px; margin-bottom:8px;">${coach.headline}</h4>
+            <ul class="reader-bullets" style="margin-bottom:12px; font-size:13px;">
+              ${coach.bullets.map(b => `<li>${b}</li>`).join('')}
+            </ul>
+            <div class="ruled-inset" style="font-size:12.5px;">
+              <strong>Next Assignment:</strong> <span class="muted">${coach.assignment}</span>
+            </div>
+          </section>
+
+          <section class="ledger-section">
             <div class="card-header">
               <h3 class="card-title">Skill Assessment</h3>
-              <span class="muted" style="font-size:12px;">Requires 5+ samples per skill</span>
+              <span class="muted" style="font-size:12px;">Requires 5+ samples</span>
             </div>
             <div style="display:flex; flex-direction:column; gap:11px;">
               ${skills.map(sk => `
@@ -151,7 +156,7 @@ window.Meridian.Views.Dashboard = (function () {
             </div>
           </section>
 
-          <section class="card">
+          <section class="ledger-section">
             <div class="card-header">
               <h3 class="card-title">Educational Readiness Milestones</h3>
               <span class="badge badge-neutral">Practice Tracker</span>
@@ -171,43 +176,19 @@ window.Meridian.Views.Dashboard = (function () {
               }).join('')}
             </div>
             <p class="muted" style="font-size:11.5px; margin-top:10px;">
-              Educational milestones measure study and rule-practice completion; they do not establish future profitability or readiness for live capital.
+              Educational milestones measure study and rule-practice completion; they do not establish future profitability.
             </p>
-          </section>
-
-          <section class="card">
-            <div class="card-header">
-              <h3 class="card-title">Equity Curve</h3>
-              <span class="badge badge-neutral mono">${stats.totalTrades} Closed Trades</span>
-            </div>
-            <div style="height: 210px; width: 100%; position: relative;">
-              <canvas id="dash-equity-canvas"></canvas>
-            </div>
           </section>
         </div>
 
-        <div style="display:flex; flex-direction:column; gap:18px;">
-          <section class="card" style="border-color: rgba(217, 160, 54, 0.30);">
-            <div class="card-header">
-              <h3 class="card-title">Behavioral Trading Coach</h3>
-              <span class="badge ${coach.hasEnoughData ? 'badge-accent' : 'badge-neutral'}">${coach.hasEnoughData ? 'Live Audit' : 'Need 5+ Trades'}</span>
-            </div>
-            <h4 style="font-size:14.5px; margin-bottom:8px;">${coach.headline}</h4>
-            <ul class="reader-bullets" style="margin-bottom:12px; font-size:13px;">
-              ${coach.bullets.map(b => `<li>${b}</li>`).join('')}
-            </ul>
-            <div style="padding:9px 11px; background:var(--bg-elevated); border-radius:var(--radius-sm); font-size:12.5px;">
-              <strong>Next Assignment:</strong> <span class="muted">${coach.assignment}</span>
-            </div>
-          </section>
-
-          <section class="card">
+        <div class="broadsheet-col">
+          <section class="ledger-section">
             <div class="card-header">
               <h3 class="card-title">Next Recommended Lesson</h3>
               <span class="badge badge-accent">Level ${nextLesson.tier} · ${nextLesson.tierLabel}</span>
             </div>
-            <h4 style="font-size: 16px; margin-bottom: 6px;">${nextLesson.title}</h4>
-            <p class="muted" style="font-size: 13px; margin-bottom: 14px;">${nextLesson.summary}</p>
+            <h4 style="font-size: 17px; margin-bottom: 6px;">${nextLesson.title}</h4>
+            <p class="muted" style="font-size: 13.5px; margin-bottom: 14px;">${nextLesson.summary}</p>
             <div style="display:flex; align-items:center; justify-content:space-between; gap:10px;">
               <span class="mono muted" style="font-size:12px;">Est. ${nextLesson.duration} · +75 XP</span>
               <button class="btn btn-primary btn-sm" id="dash-start-next-lesson" data-lesson="${nextLesson.id}">
@@ -216,7 +197,17 @@ window.Meridian.Views.Dashboard = (function () {
             </div>
           </section>
 
-          <section class="card">
+          <section class="ledger-section">
+            <div class="card-header">
+              <h3 class="card-title">Equity Curve</h3>
+              <span class="badge badge-neutral mono">${stats.totalTrades} Closed Trades</span>
+            </div>
+            <div style="height: 210px; width: 100%; position: relative;">
+              <canvas id="dash-equity-canvas"></canvas>
+            </div>
+          </section>
+
+          <section class="ledger-section">
             <div class="card-header">
               <h3 class="card-title">Recent Executions</h3>
               <button class="btn btn-ghost btn-sm" id="dash-view-journal">View All →</button>
@@ -235,7 +226,7 @@ window.Meridian.Views.Dashboard = (function () {
                       <td class="mono ${t.pnl >= 0 ? 'text-bull' : 'text-bear'}">${t.pnl >= 0 ? '+' : ''}${fmtCurrency(t.pnl)}</td>
                       <td><span class="badge badge-accent">${t.grade || 'B'}</span></td>
                     </tr>
-                  `).join('') : '<tr><td colspan="5" class="muted">Clean slate! Execute your first trade in the Trading Lab.</td></tr>'}
+                  `).join('') : '<tr><td colspan="5" class="muted">Clean slate. Execute your first trade in the Trading Lab.</td></tr>'}
                 </tbody>
               </table>
             </div>
@@ -243,7 +234,7 @@ window.Meridian.Views.Dashboard = (function () {
         </div>
       </div>
 
-      ${isBeginner ? `<div style="margin-top:20px;">${kpiHtml}</div>` : ''}
+      ${isBeginner ? `<div style="margin-top:20px;">${kpiLedgerHtml}</div>` : ''}
     `;
 
     const App = window.Meridian.App;
